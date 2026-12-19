@@ -1,1 +1,52 @@
+name: Build Love Amaya APK
 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Put the files in their folders
+        run: |
+          mkdir -p lib assets/www
+          mv main.dart lib/main.dart
+          mv index.html assets/www/index.html
+          mv icon.png icon_fg.png icon_bg.png assets/
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Create the Android project around our code
+        run: |
+          flutter create . --platforms=android --project-name love_amaya --org com.rania.loveamaya
+          rm -rf test
+
+      - name: Set the app name and allow internet
+        run: |
+          sed -i 's/android:label="[^"]*"/android:label="Love Amaya"/' android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.INTERNET' android/app/src/main/AndroidManifest.xml || sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' android/app/src/main/AndroidManifest.xml
+
+      - run: flutter pub get
+
+      - name: Make the app icons
+        run: dart run flutter_launcher_icons
+
+      - name: Build the APK
+        run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: love-amaya-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
