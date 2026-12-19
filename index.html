@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Love Amaya</title>
+<meta name="claude:search" content="A colourful, caring daily companion app. It greets you by name, shows a big animated emoji for your mood, then answers with kind, evidence-informed words. Includes check-ins for sleep, energy and medication, small wins, notes that get a gentle reply, breathing and grounding tools, a nine-question mood questionnaire and a weekly summary. Bright violet, pink and pastel look with a bottom toolbar, like a wellbeing journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFF6EC;--ink:#2A2140;--muted:#5E5578;--violet:#5B3FD6;--pink:#B23AB0;--card:#FFFFFF;--line:#EADFCF;--rose:#FFDDE6;--mint:#CFF3E8;--sky:#D6E8FF;--butter:#FFEDB3;--lilac:#E6DDFF;--peach:#FFE0CC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:16px;line-height:1.4}
+button{font-family:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:480px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column}
+#view{flex:1;padding:20px 18px 18px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:28px;line-height:34px;font-weight:900}
+h2{margin:0;font-size:17px;line-height:22px;font-weight:800}
+h3{margin:0;font-size:15px;font-weight:800}
+p{margin:0}
+.sub{font-size:16px;line-height:23px;color:var(--muted)}
+.small{font-size:13px;line-height:19px;color:var(--muted)}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:24px 22px 26px;color:#fff;background:linear-gradient(135deg,#5B3FD6 0%,#B23AB0 100%)}
+.hero::before{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.16)}
+.hero::after{content:"";position:absolute;right:50px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(255,200,120,.35)}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:34px;line-height:40px}
+.hero p{font-size:19px;font-weight:700;margin-top:4px}
+.hero .small{color:rgba(255,255,255,.92);font-weight:700;margin-bottom:6px}
+.card{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.card.rose{background:var(--rose);border-color:transparent}.card.mint{background:var(--mint);border-color:transparent}.card.sky{background:var(--sky);border-color:transparent}.card.butter{background:var(--butter);border-color:transparent}.card.lilac{background:var(--lilac);border-color:transparent}.card.peach{background:var(--peach);border-color:transparent}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mood{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:8px 2px;border-radius:20px;font-size:13px;font-weight:800;border:3px solid transparent;color:var(--ink)}
+.mood .e{font-size:34px;line-height:38px}
+.mood.on{border-color:var(--violet);box-shadow:0 4px 0 var(--violet)}
+.opt{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 10px;border-radius:16px;font-size:14px;font-weight:800;background:#fff;border:2px solid transparent;color:var(--ink)}
+.opt.on{background:var(--violet);color:#fff}
+.seg{height:46px;border-radius:14px;background:#fff;border:2px solid transparent;font-size:15px;font-weight:900;color:var(--ink)}
+.seg.on{background:var(--violet);color:#fff}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:46px;height:46px;border-radius:50%;border:0;background:var(--violet);color:#fff;font-size:24px;font-weight:900}
+.val{min-width:72px;text-align:center;font-size:24px;font-weight:900}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 20px;border-radius:26px;border:2px solid var(--violet);background:var(--violet);color:#fff;font-size:16px;font-weight:800;text-align:center}
+.btn.ghost{background:transparent;color:var(--violet)}
+.btn.white{background:#fff;border-color:#fff;color:var(--violet)}
+.btn.small{min-height:44px;font-size:14px;padding:8px 14px}
+.btn.danger{background:transparent;border-color:#B4332F;color:#B4332F}
+.tap{width:150px;height:150px;margin:4px auto;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:46px;font-weight:900;box-shadow:0 6px 0 rgba(42,33,64,.15)}
+.ar{font-family:'Amiri',serif;font-size:38px;line-height:1.7;text-align:center;direction:rtl}
+.rania{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:26px;color:#fff;background:linear-gradient(135deg,#E0577F,#B23AB0)}
+.rania p.big{font-size:21px;line-height:28px;font-weight:900}
+.rd{flex-shrink:0;width:64px;height:64px;border-radius:50%;border:3px solid var(--violet);background:#fff;color:var(--violet);font:800 17px Nunito,sans-serif;display:flex;align-items:center;justify-content:center}.rd.fin{background:#fff;color:var(--violet)}.dusk{background:linear-gradient(145deg,#3B2F8F,#7B4FD6 60%,#C46BC9)!important;color:#fff;border-color:transparent!important}.dusk h2,.dusk b,.dusk .small{color:#fff!important}.dusk .item{color:#2A2147}.dusk .item .small{color:#4A4263!important}.dusk .item[aria-pressed=true],.dusk .item[aria-pressed=true] .small{color:#fff!important}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;border-radius:18px;background:#fff;border:2px solid var(--line);font-size:16px;font-weight:800;text-align:left}
+[hidden]{display:none!important}
+.btn:disabled{opacity:.5}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.btnrow .btn{flex:1 1 140px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:22px;font-size:14px;font-weight:800;background:#fff;border:2px solid transparent;text-align:left}
+.chip.on{background:var(--violet);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.say{display:flex;flex-direction:column;gap:10px}
+.say .big{font-size:20px;line-height:27px;font-weight:900}
+.why{font-size:13px;line-height:19px;color:var(--muted);padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.7)}
+.tip{font-size:14px;line-height:20px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.75)}
+.tile{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:24px;text-align:left;border:0;color:var(--ink)}
+.tile b{font-size:18px}.tile .e{font-size:30px}
+.check{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--violet);background:#fff;color:#fff}
+.chip.on .check{background:#fff;color:var(--violet)}
+#nav{position:sticky;bottom:0;display:flex;gap:2px;margin:0 10px calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:30px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(91,63,214,.15)}
+#nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:24px;border:0;background:transparent;font-size:12px;font-weight:800;color:var(--muted)}
+#nav button[aria-current=page]{background:var(--violet);color:#fff}
+body.hardmode{background:linear-gradient(180deg,#E6DDFF,#FFDDE6 70%,#FFF6EC)}
+.hardtask{display:flex;align-items:center;gap:16px;min-height:84px;padding:16px 20px;border-radius:26px;text-align:left;font-size:21px;line-height:27px;font-weight:800;background:#fff;border:3px solid #fff}
+.hardtask.on{border-color:#2E9E78}
+.hardtask .check{width:36px;height:36px;border-color:var(--violet)}
+.hardtask.on .check{background:#2E9E78;border-color:#2E9E78}
+textarea,input[type=text]{width:100%;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:120px;resize:vertical}
+.mic{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;border:0;background:var(--pink);color:#fff}
+.mic.rec{background:#C0392B;box-shadow:0 0 0 8px rgba(192,57,43,.25)}
+.note{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:22px;background:#fff;border:1px solid var(--line)}
+.note p.t{white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:16px;background:var(--lilac)}
+.reply p{white-space:pre-wrap;overflow-wrap:anywhere}
+.link{border:0;background:transparent;padding:6px 0;min-height:36px;font-size:13px;font-weight:800;color:var(--muted);text-decoration:underline}
+.crisis{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:20px;background:#FFE9E6;border:2px solid #C0392B;color:#4A1410}
+.crisis b{font-size:17px}
+.heat{display:grid;grid-template-columns:84px repeat(7,minmax(0,1fr));gap:5px;align-items:center}
+.heat .lbl{font-size:12px;font-weight:800}
+.heat .dayh{text-align:center;font-size:12px;font-weight:800;color:var(--muted)}
+.cell{height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.cell.none{border:2px dashed #9A92AE;color:var(--muted);font-weight:600}
+.disc{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:24px;background:var(--lilac)}
+.disc ul{margin:0;padding-left:20px}.disc li{margin:0 0 6px}
+.bring{display:flex;align-items:center;justify-content:center;width:190px;height:190px;margin:8px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#C9B8FF 55%,#8E6BF0);color:var(--ink);font-weight:900;font-size:18px;text-align:center;padding:20px}
+.bring.in{transform:scale(1.3);transition:transform 4s ease-in-out}
+.bring.hold{transform:scale(1.3)}
+.bring.out{transform:scale(.8);transition:transform 6s ease-in-out}
+#moodOv{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:1;transition:opacity .6s}
+#moodOv.fade{opacity:0}
+#moodOv .big{font-size:170px;line-height:1;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+#moodOv .w{font-size:28px;font-weight:900}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);max-width:86vw;padding:10px 18px;border-radius:20px;background:var(--ink);color:#fff;font-size:14px;font-weight:800;opacity:0;pointer-events:none;text-align:center;z-index:60}
+#toast.show{opacity:1}
+</style>
+
+<div id="app">
+  <main id="view"></main>
+  <nav id="nav" aria-label="Main">
+    <button data-act="tab" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
+    <button data-act="tab" data-tab="notes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Journal</button>
+    <button data-act="tab" data-tab="tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Calm</button>
+    <button data-act="tab" data-tab="faith"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Faith</button>
+    <button data-act="tab" data-tab="meds"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></svg>Meds</button>
+    <button data-act="tab" data-tab="progress"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>Progress</button>
+  </nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const KEY='careapp.v2';
+const MOODS=[{e:'😢',l:'Heavy',bg:'#FFD1DC'},{e:'😔',l:'Low',bg:'#DCD0FF'},{e:'🙂',l:'Okay',bg:'#C9EEDD'},{e:'😊',l:'Good',bg:'#FFE9A0'},{e:'🤩',l:'Bright',bg:'#FFD2AE'}];
+const FUNC=['Very little','A little','Most things','Everything I needed'];
+const BASE_WINS=[['bed','I got out of bed'],['shower','I showered'],['food','I prepared food'],['kids','I played with my children'],['out','I went outside']];
+const HARD=['Drink some water.','Eat something.','Do one small thing for yourself.'];
+const CHECK='<svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5l3.5 3.5L14 5.5"></path></svg>';
+const MICSVG='<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>';
+const SH=['','#FFE0EC','#FFC2D9','#E6A6F0','#B98CF2','#7A52E0'];
+
+/* ---- what the app says (evidence-informed, not a diagnosis) ---- */
+const MR={
+1:{t:"I'm so glad you told me, {n}.",x:"A heavy day is real, and it is not your fault. You don't have to fix anything today. Let's keep it very small: one slow breath, then one tiny step.",w:"Very small steps are the heart of behavioral activation, one of the best-studied treatments for depression. Doing a little, even when you don't feel like it, often lifts mood a bit afterwards.",care:"If this heaviness has lasted more than two weeks or is getting worse, please tell your psychiatrist or doctor.",a:[['Breathe with me','tool','breath'],['Make today easier','hard-on']]},
+2:{t:"Thank you for being honest, {n}.",x:"Low days happen, and they pass more often than they feel like they will. Let's pick one small thing that future-you will thank you for.",w:"Planning one small, doable activity is a core CBT skill. Mood often follows action, not the other way round.",care:"If low days are piling up, it is worth telling your psychiatrist.",a:[['Pick a tiny step','tool','steps'],['Breathe with me','tool','breath'],['Make today easier','hard-on']]},
+3:{t:"Okay is a good place to be, {n}.",x:"Steady days are worth protecting. Notice one thing that is working today, even something small.",w:"Regular routines for sleep, meals and daylight are known to help keep mood steady.",a:[['Pick a tiny step','tool','steps'],['Write a note','tab','notes']]},
+4:{t:"I love that for you, {n}!",x:"Pause for a moment and notice it. What is helping today?",w:"Savouring good moments, even for ten seconds, strengthens positive mood. It is a well-studied skill from positive psychology.",a:[['Write what helped','tab','notes']]},
+5:{t:"What a bright day, {n}!",x:"Enjoy it fully. A gentle reminder: steady sleep and routines are what protect good days.",w:"Writing down three good things from your day has been shown to raise wellbeing in trials.",a:[['Write 3 good things','three']]}
+};
+const MV={
+1:[["I'm so glad you told me, {n}.","A heavy day is real, and it is not your fault. You don't have to fix anything today. Let's keep it very small: one slow breath, then one tiny step."],["Thank you for trusting this space, {n}.","Heavy days feel endless, but they do move. For now you only need to get through the next small moment: a sip of water, a breath, a little light from a window."],["I'm here with you, {n}.","You are not weak for feeling this way. Heavy is a feeling, not a verdict. Let's do the gentlest thing possible, and let the rest wait."]],
+2:[["Thank you for being honest, {n}.","Low days happen, and they pass more often than they feel like they will. Let's pick one small thing that future-you will thank you for."],["It's okay to have a low day, {n}.","You don't have to be cheerful here. Let's find one small thing that is kind to future-you: a drink, a stretch, a message to someone."],["Low days are visitors, {n}, not residents.","They tend to pass, even when they feel permanent. Today, aim for one little thing and let that be enough."]],
+3:[["Okay is a good place to be, {n}.","Steady days are worth protecting. Notice one thing that is working today, even something small."],["A steady day, {n}.","Okay is worth celebrating, especially after harder days. What is one thing that went fine today?"],["Okay is enough, {n}.","You don't have to be happy to be doing well. Keep the basics gentle: food, water, a little daylight."]],
+4:[["I love that for you, {n}!","Pause for a moment and notice it. What is helping today?"],["A good day, {n}, how lovely!","Let it sink in for a moment. What made it good? A person, a moment, a small thing?"],["Yes! I'm smiling for you, {n}.","Good days are worth noticing out loud. Tell your notes about it, so you can come back to it on a harder day."]],
+5:[["What a bright day, {n}!","Enjoy it fully. A gentle reminder: steady sleep and routines are what protect good days."],["Look at you shining, {n}!","Soak it in. And keep the basics steady (sleep, food, rest) so the brightness has a safe home."],["MashaAllah, a bright day, {n}!","Enjoy every bit of it. Write down what made it bright, so you can remember it later."]]
+};
+const WHY=[
+{l:'Tired',t:"Feeling drained is exhausting in itself. Depression and poor sleep feed each other, so keep it steady: the same wake-up time, daylight in the first hour, and one five-minute task instead of a long list.",w:"Morning light and regular sleep timing support mood. If the tiredness is new or very heavy, tell your doctor, because it can have physical causes too.",a:['Pick a tiny step','tool','steps']},
+{l:'Worried',t:"That sounds like a lot to carry. When worry spins, slow breathing with a longer breath out can help your body settle. Do it for one or two minutes, then ask: what is one small thing I can do about this today?",w:"Slow breathing is a simple way to calm the body's stress response.",a:['Breathe with me','tool','breath']},
+{l:'Lonely',t:"Feeling alone hurts, and it makes everything heavier. Connection protects mood, and it can be tiny: one short message to someone safe counts.",w:"Social contact is one of the most consistent protective factors for mood.",a:['Pick a tiny step','tool','steps']},
+{l:'Sad for no reason',t:"Low mood doesn't need a reason. Depression often arrives without one, and it is not a weakness. Name it (\"this is low mood\"), let it be there, and still do one small kind thing for yourself.",w:"Acting in small ways despite low mood is behavioral activation.",a:['Pick a tiny step','tool','steps']},
+{l:'Guilty or failing',t:"Thank you for saying it. Thoughts like \"I'm failing\" feel like facts when we are low, but they are often a symptom of the low mood, not a verdict on you. Ask: what would I say to a friend who felt this way?",w:"Checking a harsh thought is a core CBT skill.",a:['Try a thought check','tool','thought']},
+{l:'In pain',t:"Pain and mood affect each other. Gentle warmth, a slow stretch or a short rest can help, and please mention the pain to your doctor if it keeps coming back.",w:"Body and mood are closely linked, and both deserve care.",a:['Breathe with me','tool','breath']},
+{l:'Overwhelmed',t:"When everything feels too much, choose one thing and let the rest wait. It is okay to do less today.",w:"Reducing demands on a hard day is a recognised way to keep going without burning out.",a:['Make today easier','hard-on']}
+];
+const STEPS={Body:['Drink a glass of water','Stretch for two minutes','Step outside for five minutes','Have a warm shower','Eat something with protein'],Home:['Make the bed','Wash one cup','Open a window for fresh air','Put on a clean top'],People:['Send one message to someone I like','Hug my child for ten seconds','Call someone for two minutes','Say thank you to someone'],Joy:['Read one dua I love','Do ten minutes of something creative','Sit in the sun for a few minutes','Smell a tea or coffee slowly']};
+const THEMES=[
+{re:/failure|useless|worthless|guilt|guilty|bad mother|burden|shame|nimeshindwa|sifai|waardeloos|nul\b|inutile/i,t:"Thoughts like \"I'm failing\" feel like facts when we are low, but they are often a symptom of the low mood, not a verdict on you. A good check is to ask what you would say to a friend who felt this way. Calm has a Thought check that walks you through it.",g:'CBT thought check'},
+{re:/anxious|anxiety|worry|worried|panic|scared|afraid|wasiwasi|hofu|bang|angoiss|peur|stress/i,t:"That sounds like a lot to carry. When worry spins, slow breathing with a longer breath out can help your body settle, and it works best when you do it for a minute or two. Then try one question: what is one small thing I can do about this today?",g:'Slow breathing and problem focus'},
+{re:/alone|lonely|nobody|no one|upweke|peke yangu|eenzaam|seul/i,t:"Feeling alone hurts, and it makes everything heavier. Connection protects mood, and it can be tiny: one short message to someone safe counts. Who is one person you could say hello to today?",g:'Social connection'},
+{re:/tired|exhaust|no energy|drained|choka|uchovu|moe\b|moe |fatigu/i,t:"Feeling this drained is exhausting in itself. Depression and poor sleep feed each other, so small steady things help: the same wake-up time, daylight in the first hour, and one five-minute task instead of a long list. If the tiredness is new or very heavy, mention it to your doctor, because it can have physical causes too.",g:'Behavioral activation and sleep rhythm'},
+{re:/sleep|insomnia|awake all night|usingizi|slapen|dormir|nightmare/i,t:"Sleep and mood affect each other. A steady wake-up time, daylight early in the day and no caffeine in the afternoon can help. If sleep trouble lasts more than a couple of weeks, tell your doctor, because there are good treatments.",g:'Sleep routine'},
+{re:/angry|rage|furious|irritat|hasira|boos|colère/i,t:"Anger often sits on top of exhaustion, hurt or feeling unheard. Give it a safe outlet first: slow breathing, a short walk, or writing it all out before you decide what to do with it.",g:'Calming the body first'},
+{re:/sad|cry|crying|empty|numb|hopeless|huzuni|kulia|verdriet|triste/i,t:"I'm sorry it hurts today. Sadness doesn't need a reason, and you don't have to push it away. Let it be there, and add one small kind act for yourself, like warmth, water or a few minutes outside. If this low mood has lasted more than two weeks, please share it with your psychiatrist.",g:'Behavioral activation'},
+{re:/kids|children|baby|toddler|watoto|mtoto|kinderen|enfants/i,t:"Caring for children while you are struggling is a lot, and it says nothing bad about you as a parent. Small shared moments count: a hug, a snack together, a short walk. And it is okay to ask for practical help.",g:'Small shared moments'},
+{re:/happy|grateful|proud|better|good day|furaha|shukrani|blij|content/i,t:"I'm really glad to read this. Take ten seconds to notice what helped, because savouring good moments makes them last a little longer.",g:'Savouring'}
+];
+const CRISIS_RE=/kill myself|suicid|end my life|want to die|wanna die|better off dead|hurt myself|harm myself|self[- ]?harm|no reason to live|don'?t want to (live|be here|wake up)|take my life|kujiua|najiua|nataka kufa|sitaki kuishi|zelfmoord|zelfdoding|niet meer leven|me tuer|veux mourir|en finir avec/i;
+const PHQ=['Little interest or pleasure in doing things','Feeling down, depressed, or hopeless','Trouble falling or staying asleep, or sleeping too much','Feeling tired or having little energy','Poor appetite or overeating','Feeling bad about yourself, or that you are a failure, or have let yourself or your family down','Trouble concentrating on things, such as reading or watching television','Moving or speaking so slowly that others could have noticed, or being so fidgety or restless that you have been moving around a lot more than usual','Thoughts that you would be better off dead, or of hurting yourself in some way'];
+const PHQA=['Not at all','Several days','More than half the days','Nearly every day'];
+function band(s){return s<=4?'Minimal':s<=9?'Mild':s<=14?'Moderate':s<=19?'Moderately severe':'Severe'}
+
+let S=load();
+const ui={tab:'home',tool:null,draft:'',partial:'',listening:false,confirmErase:false,phq:null,tc:{a:'',b:'',c:''},br:null,gr:0,cat:'Body',busy:null,adh:null,jt:'notes',dump:'',dopen:null,ddel:null,aff:0,unlocked:false,lk:null,hidAt:0};
+let dict=null,dl=null,smp=null,bt=null;
+const view=document.getElementById('view');
+
+function load(){const base={name:'Amira',days:{},custom:[],notes:[],meds:[],phq:[],dumps:[],plans:{},chat:[],ai:true};try{const r=localStorage.getItem(KEY);if(r)return Object.assign(base,JSON.parse(r))}catch(e){}return base}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dkey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function day(k){k=k||dkey();return S.days[k]||(S.days[k]={})}
+function peek(k){return S.days[k||dkey()]||{}}
+function nm(){return esc(S.name||'Amira')}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
+function raniaCard(){return `<section class="rania"><h2 style="color:#fff">Need to talk to someone?</h2><p class="big">Talk to me, your sister Rania, anytime. I'm always here for you!! 💜</p><a class="btn white" href="https://wa.me/32465818943?text=Hi%20Rania%2C%20I%20would%20like%20to%20talk." target="_blank" rel="noopener" style="text-decoration:none">Message Rania on WhatsApp</a></section>`}
+function crisisCard(al){return `<div class="crisis" role="${al===false?'note':'alert'}"><b>You matter, and your safety comes first.</b><p>If you might act on thoughts of ending your life, or you are in danger, please call your local emergency number now, or go to the nearest hospital, and tell someone near you right now.</p><p>You can also talk to me, your sister Rania, anytime. I am always here for you!!</p><p>Free listening lines for many countries are listed at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p></div>`}
+
+/* ---------- HOME ---------- */
+const AFF=["I am allowed to rest. Resting is not failing.", "I do not have to earn my place in this world.", "Some days, getting through is enough, and today that counts.", "I would never speak to a friend the way I speak to myself. I deserve the same kindness.", "Not getting up on time does not make me a bad person.", "My worth does not go up and down with how much I did today.", "Feeling guilty does not mean I did something wrong. It is often the low mood talking.", "I am doing the best I can with what I have today, and that is enough.", "Healing is not a straight line. A hard day does not undo my progress.", "I forgive myself for what I could not do yesterday.", "I am loved by the people who know me, exactly as I am.", "Small steps are still steps.", "I can feel sad and still be worthy of love.", "It is okay to ask for help. Asking is strength, not weakness.", "My feelings are real and they are allowed. They will change.", "I am more than my hardest days.", "I give myself permission to do less today.", "Every gentle thought I have about myself counts.", "Allah is merciful with me. I can be merciful with myself.", "Even on days when I do nothing, I am still worthy.", "I did not choose to feel this way, and it is not my fault.", "My body and mind need care, not criticism.", "I am allowed to take up space.", "I let go of the voice that says I am not enough. I am enough as I am.", "Mistakes do not define me. They are part of being human.", "Getting through today is something brave.", "I can be proud of one small thing today.", "I deserve patience, from others and from myself.", "Good things are allowed to come to me.", "Tomorrow is a new page. I do not have to carry today's guilt into it.", "I am not behind. I am on my own path, at my own pace.", "My presence matters to the people who love me.", "I can rest and say no without guilt.", "This heaviness will lift, even if I cannot see it yet.", "I choose to speak to myself like someone I love.", "I am allowed to feel okay again.", "Allah sees my effort, even the small things nobody notices.", "I do not need to be perfect to be loved.", "I put down the guilt that is not mine to carry.", "I am a good person who is having a hard time.", "Today my only job is to be gentle with myself.", "One kind thought about myself is a small victory.", "I am worthy of love, even on the days I feel empty.", "I am not my thoughts. I can notice them and let them pass.", "I am allowed to start again, as many times as I need.", "It is safe for me to feel what I feel.", "I trust myself to take one step at a time.", "I am grateful for my body, even when it feels tired.", "I deserve good things without having to earn them first.", "I do not have to prove anything to anyone today.", "I am not a failure. I am a person going through something hard.", "I accept myself as I am, and I grow at my own pace.", "My mistakes do not cancel my goodness.", "Allah knows my heart, and He knows how hard I try.", "Today I choose rest over self-blame.", "I am worthy of the same love I give to others.", "I can let this day be imperfect.", "I am learning to treat myself with care.", "I am allowed to be proud of getting through a hard day.", "The way I feel right now is not the way I will feel forever.", "I do enough just by being here.", "I do not need to be productive to be valuable.", "I deserve peace.", "I am surrounded by people who want good for me.", "I breathe in calm and breathe out the guilt.", "I do not need permission to rest.", "I am kind to myself, especially when it is hard.", "Today I let myself off the hook.", "I am proud of the small effort I made.", "I belong, just as I am.", "My healing matters, and I am doing it in my own time.", "I am enough, even when I did very little."];
+const AFFM={"1": ["I do not have to fix anything today.", "It is okay that today is heavy.", "I am allowed to cry.", "Getting through this hour is enough.", "I am not weak for feeling this much.", "I do not have to be strong right now.", "This pain is real, and I deserve care.", "I can ask someone to sit with me.", "I am not alone, even if it feels that way.", "Heavy days are not my fault.", "I only need to take the next slow breath.", "I am allowed to do nothing today.", "My worth has not gone anywhere.", "This feeling is a wave. It will move, even slowly.", "I do not need to explain my sadness to deserve comfort.", "Being gentle with myself is my only task.", "I am doing something hard just by being here.", "It is okay to need more rest than usual.", "I do not have to feel better right now.", "I can let someone help me carry this.", "I am loved, even when I cannot feel it.", "Water, food and rest are enough for today.", "I am not a burden for being sad.", "Allah is close to me when I am hurting.", "I give myself the tenderness I would give a hurting child.", "I do not have to carry tomorrow today.", "My tears are not a failure.", "I can be held by the people who love me.", "It is okay to say I am not okay.", "I let this heavy day be what it is, without blaming myself.", "I am worthy of comfort right now.", "I do not owe anyone a smile today.", "One slow breath is a good thing to do.", "I am allowed to rest my mind.", "The heaviness is not the whole of me.", "I will be kind to myself in the smallest ways.", "I do not have to understand why I feel this way.", "I deserve to be treated gently, by myself most of all.", "It is safe to feel this and still be here.", "Hard days end, and I will still be here.", "I forgive myself for everything I could not do today.", "I can lie down and be loved anyway.", "I do not need to earn rest.", "There is no deadline on healing.", "Reaching out is brave, not needy.", "I am worth the effort it takes to care for me.", "I can take this one moment at a time.", "Nothing is wrong with me for feeling this.", "Sadness is not a flaw in my character.", "I let go of the guilt for being tired.", "A warm drink and a quiet moment are enough care for now.", "I can be hurting and hopeful at the same time.", "I trust that help exists, and I am allowed to ask for it.", "I do not have to do this alone.", "I give myself permission to feel low without a reason.", "My feelings are valid, even the heavy ones.", "I am still me, underneath all of this.", "I do not have to be useful to be loved.", "The only thing I must do is keep being gentle.", "It is okay to close my eyes and rest.", "I have survived every hard day so far.", "I am doing the best I can with very little energy.", "This moment will pass, and I can meet the next one softly.", "I am worthy of rest, comfort and care.", "I forgive myself for not being okay.", "I do not need to push through. I can soften.", "There is room for my pain, and room for my healing.", "I am held by a mercy bigger than this pain.", "It is brave to stay when it hurts.", "I will speak to myself softly tonight.", "I can let the day end, even if I did not do much.", "I am cared for, and I can let myself be."], "2": ["Low days are part of the journey, not the end of it.", "I can do one small thing, and that is enough.", "I am not lazy. I am tired in a way that is real.", "I let go of comparing myself to my best days.", "It is okay to move slowly today.", "My low mood is not a measure of my worth.", "I do not have to feel motivated to take a small step.", "One small action can shift how I feel.", "I am allowed to go at my own pace.", "I speak to myself with patience today.", "I do not need a reason to feel low.", "I am still a good person on days I do little.", "I can start with just five minutes.", "I forgive myself for the things I put off.", "I am doing better than my mind tells me.", "This low mood is temporary, even when it feels permanent.", "I deserve a little care today: water, food, light.", "It is enough to try, even if it is not perfect.", "I can step outside for a minute of fresh air.", "I do not have to explain my low days to be understood.", "I am allowed to rest and begin again.", "I choose one kind thing to do for myself.", "My efforts count, even when they are small.", "I can reach out to one person today.", "I am stronger than I feel right now.", "My thoughts are not always facts, especially on low days.", "I do not have to do everything, only something.", "I give myself credit for showing up.", "Today I will ask for what I need.", "I let myself be a beginner at feeling better.", "I am not behind in life. I am healing.", "A little progress is still progress.", "I do not have to be cheerful to be accepted.", "I let myself be exactly where I am today.", "I can do hard things in small pieces.", "I deserve the same compassion I give others.", "Low energy is not a lack of character.", "I trust that my mood can lift again.", "I do not need to be productive to be worthy.", "My body needs gentleness, and I can give it.", "I do one thing, then I rest, and that is a good day.", "I can feel low and still hope.", "I release the pressure to feel better quickly.", "A short walk, a glass of water, a kind word: these count.", "I am proud of myself for continuing.", "I choose to be on my own side today.", "I do not owe the world a perfect version of me.", "I will notice one thing that is okay today.", "I can cry, and still keep going gently.", "The voice of self-criticism is louder when I am low, and it is not right.", "I am learning that rest is part of recovery.", "I do not need to have it all figured out.", "Allah does not ask more of me than I can bear.", "I am enough for today.", "I let small joys in, even for a moment.", "I can take breaks without feeling guilty.", "There is nothing wrong with needing extra support.", "I give myself the grace of an ordinary, quiet day.", "My feelings change, and so will this one.", "I take care of myself the way I would care for someone I love.", "I can try again tomorrow without punishing myself today.", "I am worthy, even when I do not feel like it.", "I make room for gentleness today.", "I do not need to be at my best to be loved.", "It is brave to keep going on a low day.", "I am allowed to want more for myself.", "I will not let one low day define my week.", "Little by little, I am finding my way back.", "I acknowledge what I feel, and I treat it kindly.", "I can accept help and still be capable.", "Today I focus on what I can do, not what I cannot.", "I am slowly, gently getting through this."], "3": ["A steady day is a good day.", "I am grateful for the calm I feel.", "Ordinary days are worth protecting.", "I notice what is working in my life.", "I keep my routines gentle and steady.", "I am proud of how far I have come.", "I am allowed to simply be okay.", "I can enjoy today without expecting more.", "My small habits are building something good.", "I take care of myself, even when things are fine.", "I do not need a big day to feel proud.", "I pause and notice one thing I am thankful for.", "Today I keep the balance I have worked for.", "I am growing, even in quiet times.", "I give my body what it needs: sleep, food, daylight.", "I stay kind to myself on average days too.", "I welcome this steady feeling.", "I am not rushing. I am moving at the right pace.", "It is enough to have a calm, simple day.", "I use this steady time to look after my future self.", "I am allowed to enjoy small pleasures.", "I celebrate small wins today.", "My routines are an act of self-love.", "I am learning what keeps me balanced.", "I notice how far I have come since the hard days.", "I stay close to the people who lift me.", "I make space for rest, even on a good day.", "I am becoming gentler with myself.", "This is a good time to build small, kind habits.", "I trust myself to handle what comes.", "I treat myself with respect today.", "I do not need to be extraordinary. Being myself is plenty.", "I let peace be enough.", "I can plan something small to look forward to.", "I give thanks for what is steady and good.", "I take things one day at a time.", "I am worthy of calm days.", "Staying steady is a quiet strength.", "I listen to what I need, and I answer it.", "I allow myself to feel content.", "I remember to drink water, eat well and breathe deeply.", "I keep doing the little things that help me.", "I am enough, today and every day.", "Allah has given me blessings, and I can notice them today.", "I let go of worries that are not mine to hold today.", "I check in with myself kindly.", "I do what I can, and I leave the rest.", "I honour my own pace.", "I am building a life that feels safe and soft.", "I give myself credit for the effort behind a calm day.", "It is okay if nothing special happens today.", "I welcome rest, joy and routine in equal measure.", "I speak to myself with warmth.", "I stay present for the small moments.", "I trust that I can handle a hard day if it comes.", "My peace is worth protecting.", "I give myself permission to enjoy this moment.", "I am proud of the steadiness I have found.", "I choose small acts of care today.", "I can feel okay and still be growing.", "I thank myself for continuing to try.", "I take a moment to breathe and appreciate.", "I keep my heart open to good things.", "I set a small, kind goal for today.", "I let the day be simple.", "My progress is real, even when it is quiet.", "I look after my body and my mind with equal care.", "I notice the light in ordinary things.", "I stay gentle with myself as I move forward.", "I trust the process of my healing.", "I am safe, I am steady, I am enough.", "I carry today's calm into tomorrow."], "4": ["I allow myself to enjoy this good day fully.", "I deserve the happiness I feel.", "I do not have to feel guilty for feeling good.", "I notice this feeling and let it fill me up.", "Good days are real, and I let myself have them.", "I am grateful for this lightness.", "I am proud of myself for getting here.", "I share my joy with someone I love.", "I am worthy of good days.", "I let myself smile without explaining it.", "I remember this feeling for the harder days.", "I use this energy gently, not all at once.", "I celebrate how far I have come.", "I do something I enjoy today.", "My happiness does not need to be earned.", "I am allowed to laugh and feel light.", "I thank Allah for this good day.", "I take a moment to savour what feels good.", "I let myself feel proud.", "I can enjoy today without fearing tomorrow.", "A good mood is not just luck. It is part of me.", "I am allowed to feel joy, fully.", "I spread kindness, starting with myself.", "I enjoy small pleasures without apology.", "I notice three good things from today.", "I trust that good days will come again.", "I deserve rest as much on good days as on hard ones.", "My smile is real, and I let it stay.", "I am growing, and it shows.", "I celebrate my own effort.", "I let myself receive compliments warmly.", "I am worthy of love, joy and peace.", "I use today to do something kind for myself.", "I let the good moments sink in.", "I keep my routines, because they protect good days.", "I am happy to be me.", "I let gratitude fill my heart.", "I have a lot of love to give, and I give some to myself.", "I can enjoy a good day and still be gentle with myself.", "My good days are part of my story too.", "I dance, sing or laugh a little today.", "I let the sunshine in.", "I am proud of the little steps that brought me here.", "I accept this happiness with an open heart.", "I am allowed to want more joy.", "I reach out and share a good moment with someone.", "I am proud of my resilience.", "I store this feeling in my heart.", "Today I let myself shine a little.", "I remember who I am on my best days, and she is always me.", "I do not need to rush through this good day.", "I feel thankful for the people who care for me.", "I enjoy my own company today.", "I take a deep breath and feel how good this is.", "I savour my food, my tea and my time.", "I celebrate being alive today.", "I carry this lightness with me.", "I give myself credit for the good I did today.", "I believe in my ability to feel good again.", "I take time to do something I love.", "I am worth the good things coming my way.", "I am a gift to the people around me.", "I choose joy in small ways.", "My heart is open, and it feels good.", "I am proud of my own heart.", "I treat this good day as a gift.", "I can be happy and still care for myself.", "I allow good things to last.", "I rest in this peace.", "My happiness matters.", "I will carry this brightness into tomorrow.", "Alhamdulillah for this day, and for me."], "5": ["I enjoy this bright feeling and let it light up my day.", "I am excited about life, and that is wonderful.", "I use my energy with care, so it lasts.", "I remember to rest, even when I feel full of energy.", "I celebrate this wonderful day.", "I let myself feel bright, without holding back.", "I protect my sleep so my good days last.", "I share my sparkle with someone I love.", "I am proud of the joy I feel.", "I do something creative today.", "I let myself be proud and happy.", "I move my body in a way that feels fun.", "I let this brightness remind me of who I really am.", "I keep my routines, because they carry my joy.", "I thank Allah for this wonderful day.", "I am full of life and I welcome it.", "I do not rush. I let good things unfold.", "I enjoy this moment completely.", "I write down what makes me feel this alive.", "I am allowed to feel amazing.", "I stay grounded and still shine.", "I choose to spread kindness today.", "My energy is a gift, and I spend it wisely.", "I eat, drink and rest, even when I feel unstoppable.", "I am free to feel happy without a reason.", "I celebrate my own beauty and strength.", "I let this day be a memory I can return to.", "I am excited about what I can create.", "I carry hope with me.", "I treat myself to something I truly enjoy.", "I feel gratitude from head to toe.", "I let joy move through me.", "I take a moment to breathe and appreciate this.", "I recognise how far I have come.", "I do not need to prove anything. I just enjoy.", "I am a bright light, and I can also rest.", "I am thankful for my body, which carries me.", "I allow myself to dream a little.", "I enjoy my own happiness, and I let others share it.", "I am proud of the person I am becoming.", "I plan one small, lovely thing for tomorrow.", "I listen to my body so my energy stays steady.", "I welcome this wave of joy.", "I keep my promises to myself, even on high-energy days.", "I do one thing at a time, and I enjoy each of them.", "I let people love me in this moment.", "I give thanks for every small bright thing.", "I am proud to be alive today.", "I let my laughter fill the room.", "I save some of today's energy for tomorrow.", "I notice how good it feels to feel good.", "I trust myself to keep my balance.", "I smile at myself in the mirror.", "I let my heart celebrate.", "I take a photo or a note so I can remember this day.", "I enjoy what I have, right here, right now.", "I allow myself to be seen as I am.", "I make today a happy page in my story.", "I share kind words with someone who needs them.", "I stay gentle with myself even in joy.", "I am radiant, and I will rest well tonight.", "I sleep well so I can wake up well.", "I honour this feeling with gratitude.", "I am blessed, and I know it.", "I use this energy for something that matters to me.", "I am so glad to be me today.", "I give myself a big hug in my heart.", "I hold my joy close and share it freely.", "I believe in good days, and today is one.", "I let today's light stay with me tonight.", "I thank myself for every step that led here.", "Alhamdulillah, my heart is full today."]};
+function affNow(){const n=new Date();const doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);const mo=peek().mood;const L=(mo&&AFFM[mo])||AFF;return [0,1,2].map(i=>L[(doy*3+i)%L.length])}
+function vHome(){
+  const d=peek();
+  if(d.hard)return vHard(d);
+  const h=new Date().getHours();
+  const hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const date=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const moods=MOODS.map((m,i)=>`<button class="mood ${d.mood===i+1?'on':''}" style="background:${m.bg}" data-act="mood" data-v="${i+1}" data-fk="mood${i+1}" aria-pressed="${d.mood===i+1}"><span class="e" aria-hidden="true">${m.e}</span>${m.l}</button>`).join('');
+  let resp='';
+  if(d.mood){
+    const r=MR[d.mood],m=MOODS[d.mood-1];
+    const mv=(MV[d.mood]||[])[d.mv||0]||[r.t,r.x];resp=`<section class="card say" style="background:${m.bg};border-color:transparent" aria-live="polite"><p class="big">${mv[0].replace('{n}',nm())}</p><p>${mv[1]}</p><p class="why"><b>Why this helps:</b> ${r.w}</p><div class="btnrow">${r.a.map(a=>`<button class="btn small" data-act="${a[1]}" data-a="${a[2]||''}" data-tab="${a[2]||''}">${a[0]}</button>`).join('')}</div></section>`;
+    if(d.mood<=2){
+      const wh=d.why!=null?WHY[d.why]:null;
+      resp+=`<section class="card sky"><h2>What is weighing on you most?</h2><div class="chips">${WHY.map((w,i)=>`<button class="chip ${d.why===i?'on':''}" data-act="why" data-v="${i}" data-fk="why${i}" aria-pressed="${d.why===i}">${w.l}</button>`).join('')}</div>${wh?`<div class="say" aria-live="polite"><p>${wh.t}</p><p class="why"><b>Why this helps:</b> ${wh.w}</p><div class="btnrow"><button class="btn small" data-act="${wh.a[1]}" data-a="${wh.a[2]||''}" data-tab="${wh.a[2]||''}">${wh.a[0]}</button></div></div>`:''}</section>`;
+    }
+  }
+  const tips=[];
+  if(d.sleep!=null&&d.sleep<6)tips.push('Short night. Today try daylight within an hour of waking, caffeine only in the morning, and a regular bedtime tonight. If poor sleep goes on for weeks, tell your doctor.');
+  if(d.sleep!=null&&d.sleep>9)tips.push('Long sleep can come with low mood. A steady wake-up time, then daylight and a short walk, can help.');
+  if(d.energy!=null&&d.energy<=2)tips.push('Low energy: lower the bar. One five-minute task, then rest without guilt. Energy often follows action.');
+  if(d.func!=null&&d.func<=2)tips.push('A limited day is information, not failure. Keep tomorrow to three things.');
+  const en=[1,2,3,4,5].map(v=>`<button class="seg ${d.energy>=v?'on':''}" data-act="energy" data-v="${v}" data-fk="en${v}" aria-label="Energy ${v} of 5" aria-pressed="${d.energy===v}">${v}</button>`).join('');
+  const fn=FUNC.map((t,i)=>`<button class="opt ${d.func===i+1?'on':''}" data-act="func" data-v="${i+1}" data-fk="fn${i+1}" aria-pressed="${d.func===i+1}">${t}</button>`).join('');
+  const wins=d.wins||[];
+  const all=BASE_WINS.concat(S.custom.map(c=>[c.id,c.label]));
+  const wc=all.map(w=>{const on=wins.includes(w[0]);return `<button class="chip ${on?'on':''}" data-act="win" data-id="${esc(w[0])}" data-fk="w-${esc(w[0])}" aria-pressed="${on}">${on?'<span class="check">'+CHECK+'</span>':''}${esc(w[1])}</button>`}).join('');
+  return `<section class="hero"><p class="small">${hi} · ${date}</p><h1>Hi ${nm()} 🌸</h1><p>How is your day?</p></section>
+
+  <section class="card"><div class="grid5">${moods}</div></section>
+  ${resp}
+  <section class="card" style="background:linear-gradient(135deg,#FFE3EC,#E6DAFF);border-color:transparent;text-align:center"><p class="small" style="font-weight:800;letter-spacing:.04em">READ THESE TODAY 💜</p>${affNow().map(t=>`<p style="font-size:19px;line-height:28px;font-weight:800;color:#3A2A8A;margin:6px 0">${esc(t)}</p>`).join('')}<button class="btn small" data-act="affread" data-fk="affread" aria-pressed="${!!d.affread}" style="align-self:center;${d.affread?'background:var(--violet);color:#fff':''}">${d.affread?'I read them ✓':'I read them'}</button></section>
+  <section class="card mint"><h2>Body and day</h2>
+    <div class="row"><h3>Sleep last night</h3><div class="step"><button data-act="sleep" data-d="-0.5" data-fk="sm" aria-label="Less sleep">−</button><span class="val">${d.sleep==null?'–':d.sleep+' h'}</span><button data-act="sleep" data-d="0.5" data-fk="sp" aria-label="More sleep">+</button></div></div>
+    <h3>Energy <span class="small">(1 low, 5 high)</span></h3><div class="grid5">${en}</div>
+    <h3>How much did you manage today?</h3><div class="grid2">${fn}</div>
+    ${tips.map(t=>`<p class="tip" aria-live="polite">${t}</p>`).join('')}</section>
+  <section class="card butter"><h2>Small wins today</h2><p class="small">Tap what you did. Every one counts, however small.</p><div class="chips">${wc}</div>${homePlan()}<div class="row" style="gap:8px"><input type="text" id="winInput" maxlength="40" placeholder="Add your own…" aria-label="Add your own small win"><button class="btn small" data-act="addwin" style="flex-shrink:0">Add</button></div></section>
+  ${raniaCard()}`;
+}
+function vHard(d){
+  const ht=d.ht||[false,false,false];const n=ht.filter(Boolean).length;
+  const msg=n===0?'Nothing else is needed today. Resting is okay too.':n<3?'That counts. Thank you for looking after yourself.':'That is more than enough. Well done. Rest now.';
+  const tasks=HARD.map((t,i)=>`<button class="hardtask ${ht[i]?'on':''}" data-act="hardtask" data-i="${i}" data-fk="ht${i}" aria-pressed="${!!ht[i]}"><span class="check">${ht[i]?CHECK:''}</span><span>${t}</span></button>`).join('');
+  return `<div style="height:6px"></div><h1 style="font-size:36px;line-height:42px;color:#3A2A8A">Today, let's make things easier, ${nm()}.</h1><p class="sub">Only three small things. That is enough.</p><p class="sub" style="font-weight:800;color:#3A2A8A">${esc(affNow()[0])}</p>${tasks}<p class="sub" style="padding:4px 4px 0" aria-live="polite">${msg}</p><div style="flex:1;min-height:12px"></div><div class="btnrow"><button class="btn white" data-act="tool" data-a="breath">Breathe with me</button><button class="btn white" data-act="tab" data-tab="notes">Write or talk</button></div><button class="btn ghost" style="border-color:#3A2A8A;color:#3A2A8A" data-act="hard-off">I feel okay now</button>`;
+}
+
+/* ---------- NOTES ---------- */
+const OPEN=['Thank you for sharing this.','I hear you.','I am here with you.','Thank you for writing this down.'];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function localReply(text){for(const t of THEMES){if(t.re.test(text))return{text:pick(OPEN)+' '+t.t,by:'Gentle guide in the app · '+t.g}}return{text:"Thank you for writing this down, "+(S.name||'Amira')+". Putting feelings into words is a helpful step, because it makes them a little easier to look at. What do you need most right now: rest, company, or one small step forward? If you want, write a few more lines.",by:'Gentle guide in the app'}}
+function micLabel(){return ui.listening?'Listening… tap to stop':'Tap and talk'}
+function vNotesMain(){
+  const old=S.notes.map(n=>`<article class="note"><span class="small" style="font-weight:800">${fmtTs(n.ts)}</span><p class="t">${esc(n.text)}</p>${n.crisis?crisisCard():''}${n.reply?`<div class="reply"><h3>A reply for you</h3><p>${esc(n.reply)}</p></div>`:''}<button class="link" data-act="delnote" data-id="${esc(n.id)}">Delete this note</button></article>`).join('');
+  const msgs=(S.chat||[]).map(m=>m.role==='me'
+    ?`<div style="align-self:flex-end;max-width:86%;background:var(--violet);color:#fff;border-radius:20px 20px 6px 20px;padding:10px 14px;font-size:16px;line-height:23px;white-space:pre-wrap">${esc(m.text)}</div>`
+    :`<div style="align-self:flex-start;max-width:90%"><div style="background:#fff;border:2px solid var(--line);border-radius:20px 20px 20px 6px;padding:10px 14px;font-size:16px;line-height:23px;white-space:pre-wrap">${esc(m.text)}</div>${m.crisis?crisisCard():''}<span class="small">${esc(m.by||'')}</span></div>`).join('');
+  const typing=ui.busy==='chat'?`<div style="align-self:flex-start;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 14px" aria-live="polite">Typing…</div>`:'';
+  const mic=dict?`<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button id="micBtn" class="mic ${ui.listening?'rec':''}" data-act="mic" aria-label="${micLabel()}" style="width:64px;height:64px">${MICSVG}</button><span id="micTxt" class="small" style="font-weight:800">${micLabel()}</span></div>`:'';
+  const ai=smp?`<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:19px;color:var(--muted)"><input type="checkbox" id="aiSwitch" ${S.ai?'checked':''} style="width:22px;height:22px;flex-shrink:0;accent-color:#5B3FD6"><span>Chat with Claude, an AI companion. Only what you write here is sent, when you tap Send.</span></label>`:'';
+  return `<section class="card lilac"><h2>${smp&&S.ai?'Talk to Claude':'Talk to me'}</h2><p class="small">${smp&&S.ai?'Claude is an AI that listens and answers kindly. It is not a doctor and it is not Rania. For medicine questions, ask your psychiatrist or pharmacist.':'Tell me how you feel. I answer with kind words and small steps. I am an app, not a doctor. For medicine questions, ask your psychiatrist or pharmacist.'}</p>
+  <div style="display:flex;flex-direction:column;gap:10px">${msgs||'<p class="small">Say hello, or tell me how today is going.</p>'}${typing}</div>
+  ${mic}<p id="partial" class="small" aria-live="polite">${esc(ui.partial)}</p><textarea id="noteText" aria-label="Your message" placeholder="Write here, in English or Swahili…" style="min-height:90px">${esc(ui.draft)}</textarea>${ai}<button class="btn" data-act="chatsend" ${ui.busy?'disabled':''}>Send</button>${(S.chat||[]).length?'<button class="link" data-act="chatclear" style="align-self:center">Clear this conversation</button>':''}</section>
+  ${old?'<h2 style="padding:4px 4px 0">Earlier notes</h2>'+old:''}`;
+}
+async function chatSend(){
+  const text=(ui.draft||'').trim();if(!text){toast('Write or say something first.');return}
+  S.chat=S.chat||[];const me={id:'c'+Date.now(),ts:Date.now(),role:'me',text};S.chat.push(me);ui.draft='';ui.partial='';
+  const fin=()=>{S.chat=S.chat.slice(-60);ui.busy=null;save();render();window.scrollTo(0,document.body.scrollHeight)};
+  if(CRISIS_RE.test(text)){S.chat.push({id:'c'+Date.now()+'a',ts:Date.now(),role:'ai',crisis:true,by:'Safety message',text:"I'm really glad you told me, and I'm worried about you. Please reach out to a person right now, and tell someone near you. You can talk to your sister Rania anytime."});fin();return}
+  if(smp&&S.ai){
+    ui.busy='chat';save();render();window.scrollTo(0,document.body.scrollHeight);
+    const mood=peek().mood?MOODS[peek().mood-1].l:'not logged';
+    const hist=S.chat.slice(-11,-1).map(m=>(m.role==='me'?'Amira: ':'Claude: ')+m.text).join('\n');
+    const prompt=`You are Claude, an AI companion inside a private wellbeing app used by ${S.name||'Amira'}, an adult who lives with depression and works with a psychiatrist. Her sister Rania built the app for her; you are not Rania and you are not a doctor, and you never pretend to be either. This is a chat, so answer like a warm, calm friend would: natural, short (30 to 90 words), in the same language she writes in (English or Swahili, mixed is fine). Reflect what she feels without judging, ask at most one gentle question, and only when it fits offer one small, evidence-based idea (behavioral activation, slow breathing, grounding, a thought check, sleep routine, contacting one person). Do not diagnose. Never give medication advice: for medicine questions say to ask her psychiatrist or pharmacist. Do not promise outcomes. No lists, headings or emojis. If she mentions wanting to die or to hurt herself, respond with care, urge her to contact a person and local emergency services now, and mention her sister Rania. Today's mood in the app: ${mood}.\n\nConversation so far:\n${hist||'(none)'}\n\nAmira's new message:\n${text}\n\nReply as Claude.`;
+    try{const r=await smp(prompt,{cache:false});S.chat.push({id:'c'+Date.now()+'a',ts:Date.now(),role:'ai',text:r.text.trim(),by:'Claude · AI support, not medical care'})}
+    catch(e){const l=localReply(text);S.chat.push({id:'c'+Date.now()+'a',ts:Date.now(),role:'ai',text:l.text,by:l.by})}
+  }else{const l=localReply(text);S.chat.push({id:'c'+Date.now()+'a',ts:Date.now(),role:'ai',text:l.text,by:l.by})}
+  fin();
+}
+function homePlan(){const T=dkey(),P=(S.plans||{})[T],Q=(S.plans||{})[tkey()];let h='';
+  if(P){const c=[];P.top.forEach((t,i)=>{if(t.trim())c.push(`<button class="chip ${P.td[i]?'on':''}" data-act="tmtop" data-k="${T}" data-i="${i}" data-fk="hp-t${i}" aria-pressed="${!!P.td[i]}">${P.td[i]?'<span class="check">'+CHECK+'</span>':''}${esc(t)}</button>`)});P.items.forEach((it,i)=>c.push(`<button class="chip ${it.done?'on':''}" data-act="tmtoggle" data-k="${T}" data-i="${i}" data-fk="hp-i${i}" aria-pressed="${it.done}">${it.done?'<span class="check">'+CHECK+'</span>':''}${esc(it.t)}</button>`));
+    if(c.length)h+=`<p class="small" style="font-weight:800;margin-top:8px">From your plan for today</p><div class="chips">${c.join('')}</div>`+((P.nice||'').trim()?`<p class="small">Looking forward to: <b>${esc(P.nice)}</b></p>`:'')}
+  if(Q&&(Q.top.some(t=>t.trim())||Q.items.length))h+=`<p class="small">Tomorrow's plan is ready. It will show here tomorrow.</p>`;
+  return h}
+function tkey(){const d=new Date();d.setDate(d.getDate()+1);return dkey(d)}
+function ens(k){S.plans=S.plans||{};return S.plans[k]=S.plans[k]||{top:['','',''],td:[false,false,false],items:[],nice:''}}
+function fmtTs(ts){return esc(new Date(ts).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}
+function vDump(){
+  const list=(S.dumps||[]).map(n=>{const mo=(S.days[dkey(new Date(n.ts))]||{}).mood;const em=mo?MOODS[mo-1].e:'📝';const open=ui.dopen===n.id;const ask=ui.ddel===n.id;return `<article class="note"><div style="display:flex;gap:8px;align-items:stretch"><button class="item" style="flex:1" data-act="dumpopen" data-id="${esc(n.id)}" data-fk="do-${esc(n.id)}" aria-expanded="${open}"><span style="display:flex;align-items:center;gap:12px"><span style="font-size:30px" aria-hidden="true">${em}</span><span>${fmtTs(n.ts)}<br><span class="small">${open?'Tap to close':'Tap to open'}</span></span></span></button><button class="btn small" style="flex-shrink:0;min-width:84px;${ask?'background:#C0392B;color:#fff':'background:#fff;color:#C0392B;border:2px solid #C0392B'}" data-act="${ask?'dumpdel':'dumpask'}" data-id="${esc(n.id)}" data-fk="dd-${esc(n.id)}">${ask?'Sure?':'Delete'}</button></div>${open?`<p class="t">${esc(n.text)}</p>`:''}</article>`}).join('');
+  return `<section class="card butter"><h2>Brain dump</h2><p class="small">Put everything that is in your head here, in any order. Worries, to-dos, random thoughts. Messy is fine. Nobody is grading this.</p><textarea id="dumpText" aria-label="Brain dump" placeholder="Everything on my mind…" style="min-height:160px">${esc(ui.dump)}</textarea><p class="small" style="text-align:center">To talk instead of typing, tap the microphone on your keyboard, next to the space bar.</p><button class="btn" data-act="dumpsave">Save my brain dump</button></section>
+  <h2 style="padding:4px 4px 0">Saved brain dumps</h2>${list||'<p class="small" style="padding:0 4px">Nothing here yet.</p>'}`;
+}
+function vTomorrow(){
+  const tk=tkey(),T=dkey(),P=ens(tk),TP=(S.plans||{})[T];
+  const tick=(on,act,k,i,txt)=>`<button class="item" style="${on?'background:var(--violet);color:#fff;border-color:var(--violet)':''}" data-act="${act}" data-k="${k}" data-i="${i}" data-fk="${act}-${k}-${i}" aria-pressed="${on}"><span>${esc(txt)}</span><span class="check" style="${on?'':'background:#fff'}">${on?CHECK:''}</span></button>`;
+  let today='';
+  if(TP){const tops=TP.top.map((t,i)=>t.trim()?tick(!!TP.td[i],'tmtop',T,i,t):'').join('');const its=TP.items.map((it,i)=>tick(it.done,'tmtoggle',T,i,it.t)).join('');
+    if(tops||its||(TP.nice||'').trim())today=`<section class="card mint"><h2>Today's plan</h2><p class="small">You prepared this yesterday. Tap what you have done.</p><div style="display:flex;flex-direction:column;gap:8px">${tops}${its}</div>${(TP.nice||'').trim()?`<p style="font-weight:800">Looking forward to: ${esc(TP.nice)}</p>`:''}</section>`}
+  const ins=[0,1,2].map(i=>`<input type="text" id="tmTop${i}" maxlength="80" value="${esc(P.top[i]||'')}" placeholder="${i+1}." aria-label="Important thing ${i+1}">`).join('');
+  const items=P.items.map((it,i)=>`<div class="row" style="gap:8px"><span style="font-weight:700">${esc(it.t)}</span><button class="link" data-act="tmdel" data-k="${tk}" data-i="${i}" data-fk="tmdel-${i}">Remove</button></div>`).join('');
+  return `${today}<section class="card sky"><h2>Prepare your brain for tomorrow</h2><p class="small">Write it down now, so your mind can rest tonight.</p>
+  <p style="font-weight:800;margin:6px 0 0">The 3 most important things</p><div style="display:flex;flex-direction:column;gap:8px">${ins}</div>
+  <p style="font-weight:800;margin:10px 0 0">Do not forget</p>${items||'<p class="small">Nothing added yet.</p>'}<div class="row" style="gap:8px"><input type="text" id="tmItem" maxlength="80" placeholder="Add something…" aria-label="Add something not to forget"><button class="btn small" data-act="tmadd" data-k="${tk}" style="flex-shrink:0">Add</button></div>
+  <p style="font-weight:800;margin:10px 0 0">One thing I am looking forward to</p><input type="text" id="tmNice" maxlength="80" value="${esc(P.nice||'')}" placeholder="Something nice…" aria-label="Something I am looking forward to">
+  <p class="small" style="text-align:center;margin-top:8px">It is saved as you type. Tomorrow-you has a plan, so you can rest now. 🌙</p></section>`;
+}
+function vNotes(){
+  const T=[['notes','Notes'],['dump','Brain dump'],['tomorrow','Tomorrow']];
+  const bar=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${T.map(x=>`<button class="seg ${ui.jt===x[0]?'on':''}" data-act="jt" data-v="${x[0]}" data-fk="jt-${x[0]}" aria-pressed="${ui.jt===x[0]}">${x[1]}</button>`).join('')}</div>`;
+  const body=ui.jt==='dump'?vDump():ui.jt==='tomorrow'?vTomorrow():vNotesMain();
+  return `<section class="hero" style="background:linear-gradient(135deg,#B23AB0,#E0577F)"><h1>Journal</h1><p>Your notes, your brain dump and tomorrow's plan, all in one place.</p></section>${bar}${body}`;
+}
+async function saveNote(){
+  const text=(ui.draft||'').trim();if(!text){toast('Write or say something first.');return}
+  const n={id:'n'+Date.now(),ts:Date.now(),text};
+  S.notes.unshift(n);ui.draft='';ui.partial='';
+  if(CRISIS_RE.test(text)){n.crisis=true;n.reply="I'm really glad you wrote this, and I'm worried about you. Please reach out to a person right now, and tell someone near you. You can talk to your sister Rania anytime.";n.by='Safety message';save();render();return}
+  if(smp&&S.ai){
+    ui.busy=n.id;save();render();
+    const mood=peek().mood?MOODS[peek().mood-1].l:'not logged';
+    const prompt=`You are the caring voice inside a private wellbeing app used by ${S.name||'Amira'}, an adult who lives with depression and works with a psychiatrist. She wrote this private note (today's mood: ${mood}). Reply in 80 to 130 words, in the same language she wrote in (English or Swahili). Warm, plain, human. First reflect what she is feeling, without judging. Then offer ONE small evidence-based idea she can do in five minutes (for example behavioral activation, slow breathing, grounding, a CBT thought check, a sleep routine, or reaching out to one person). Do not diagnose. Do not give any medication advice; for medicine questions say to ask her psychiatrist or pharmacist. Do not promise outcomes. No lists, no headings. If she sounds hopeless for a long time, gently suggest telling her psychiatrist. If anything suggests thoughts of suicide or self-harm, say you are worried, tell her to call her local emergency number now, to tell someone near her, and to reach out to her sister Rania who is always there for her.\n\nHer note:\n"""\n${text.slice(0,4000)}\n"""`;
+    try{const r=await smp(prompt,{cache:false});n.reply=r.text.trim();n.by='Written by Claude · support, not medical care'}
+    catch(e){const l=localReply(text);n.reply=l.text;n.by=l.by}
+    ui.busy=null;
+  }else{const l=localReply(text);n.reply=l.text;n.by=l.by}
+  save();render();
+}
+
+/* ---------- CALM tools ---------- */
+function vTools(){
+  const back=`<button class="btn ghost small" data-act="tool" data-a="" style="align-self:flex-start">← All tools</button>`;
+  if(ui.tool==='breath'){const b=ui.br||{phase:'Ready when you are.',cls:'',running:false};return `${back}<h1>Breathe with me</h1><p class="sub">In for 4, hold for 4, out for 6. A longer breath out helps your body settle.</p><div id="bCircle" class="bring ${b.cls||''}"><span id="bLabel" aria-live="polite">${b.phase}</span></div><button class="btn" data-act="breathgo">${b.running?'Stop':'Start (about one minute)'}</button>`}
+  if(ui.tool==='ground'){const P=['Name 5 things you can see.','Name 4 things you can feel or touch.','Name 3 things you can hear.','Name 2 things you can smell.','Name 1 thing you can taste, or one kind thing about yourself.','Feel your feet on the floor. Take one slow breath. Well done.'];return `${back}<h1>5-4-3-2-1</h1><p class="sub">A grounding exercise to bring you back to the present when your mind is racing.</p><section class="card sky" style="min-height:160px;justify-content:center;text-align:center"><p style="font-size:24px;line-height:31px;font-weight:900" aria-live="polite">${P[ui.gr]}</p><p class="small">${ui.gr<5?'Step '+(ui.gr+1)+' of 5':''}</p></section><div class="btnrow"><button class="btn ghost" data-act="grback" ${ui.gr===0?'disabled':''}>Back</button><button class="btn" data-act="grnext">${ui.gr<5?'Next':'Start again'}</button></div>`}
+  if(ui.tool==='steps'){const cats=Object.keys(STEPS).map(c=>`<button class="chip ${ui.cat===c?'on':''}" data-act="cat" data-a="${c}" aria-pressed="${ui.cat===c}">${c}</button>`).join('');const items=STEPS[ui.cat].map((s,i)=>`<button class="item" data-act="addstep" data-a="${esc(s)}">${esc(s)}<span aria-hidden="true">＋</span></button>`).join('');return `${back}<h1>One tiny step</h1><p class="sub">Choose something so small it is almost easy. It will be added to today's small wins so you can tick it off.</p><div class="chips">${cats}</div><div style="display:flex;flex-direction:column;gap:8px">${items}</div><p class="why">Why this helps: planning one small activity is the core of behavioral activation, which has strong evidence for depression.</p>`}
+  if(ui.tool==='thought'){return `${back}<h1>Thought check</h1><p class="sub">A CBT skill. When a harsh thought shows up, look at it as a thought, not a fact.</p><section class="card peach"><label for="tcA"><b>1. The thought</b></label><textarea id="tcA" style="min-height:70px" placeholder="For example: I'm failing everyone">${esc(ui.tc.a)}</textarea><label for="tcB"><b>2. What is true, and what is not?</b> What would I say to a friend?</label><textarea id="tcB" style="min-height:90px">${esc(ui.tc.b)}</textarea><label for="tcC"><b>3. A kinder, more balanced thought</b></label><textarea id="tcC" style="min-height:70px">${esc(ui.tc.c)}</textarea><button class="btn" data-act="tcsave">Save to my notes</button></section>`}
+  const T=[['breath','🌬️','Breathe with me','One minute of slow breathing','mint'],['ground','🌿','5-4-3-2-1','Come back to the present','sky'],['steps','🌱','One tiny step','Small things that lift the day','butter'],['thought','💭','Thought check','Be kinder to your thoughts','peach']];
+  return `<section class="hero" style="background:linear-gradient(135deg,#1E9E8A,#5B3FD6)"><h1>Calm</h1><p>Quick tools that are known to help.</p></section><div class="grid2">${T.map(t=>`<button class="tile card ${t[4]}" data-act="tool" data-a="${t[0]}"><span class="e" aria-hidden="true">${t[1]}</span><b>${t[2]}</b><span class="small" style="color:#4A4263">${t[3]}</span></button>`).join('')}</div>${raniaCard()}`;
+}
+function stopBreath(){clearTimeout(bt);bt=null;if(ui.br&&ui.br.running)ui.br={phase:'Ready when you are.',cls:'',running:false}}
+function updBreath(){const c=document.getElementById('bCircle'),l=document.getElementById('bLabel');if(c)c.className='bring '+(ui.br.cls||'');if(l)l.textContent=ui.br.phase}
+function breathGo(){
+  if(ui.br&&ui.br.running){stopBreath();render();return}
+  const steps=[['Breathe in…',4000,'in'],['Hold…',4000,'hold'],['Breathe out slowly…',6000,'out']];let c=0,i=0;
+  ui.br={phase:'Get ready…',cls:'',running:true};render();
+  const run=()=>{if(!ui.br||!ui.br.running)return;if(c>=4){ui.br={phase:'Well done. Notice how you feel.',cls:'',running:false};render();return}
+    const s=steps[i];ui.br.phase=s[0];ui.br.cls=s[2];updBreath();bt=setTimeout(()=>{i++;if(i>=3){i=0;c++}run()},s[1])};
+  bt=setTimeout(run,1200);
+}
+
+/* ---------- FAITH ---------- */
+const SALAH=[['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']];
+const DHIKR=[["«اللهُمَّ! رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً، وَفِي الْآخِرَةِ حَسَنَةً، وَقِنَا عَذَابَ النَّارِ».", "", ""], ["اللهُمَّ! إِنِّي أَسْأَلُكَ الْهدَى، وَالتُّقَى، وَالْعَفَافَ (والعِفَّة)، وَالْغِنَى».", "", ""], ["اللهُمَّ! اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي، وَارْزُقْنِي».", "", ""], ["«رَبِّ اغْفِرْ لِي خَطِيئَتِي، وَجَهْلِي، وَإِسْرَافِي فِي أَمْرِي كُلِّهِ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، اللَّهمَّ! اغْفِرْ لِي خَطَايَايَ، وَعَمْدِي وَجَهْلِي، (وجِدِّي)، وَهَزْلِي، وَكُلُّ ذَلِكَ عِنْدِي، اللهُمَّ! اغْفِرْ لِي مَا قَدَّمْتُ، وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ، وَمَا أَعْلَنْتُ، أَنْتَ الْمُقَدِّمُ، وَأَنْتَ الْمؤَخِّرُ، وَأَنْتَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ».", "", ""], ["«اللَّهمَّ! أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ».", "", ""], ["«اللهُمَّ! بَارِكْ لِي في دِينِي الَّذِي هوَ عِصْمَةُ أَمْرِي، وَفِي آخِرَتِي الَّتِي فِيهَا مَصِيْرِي، وفي دُنْيَايَ التي فِيْها بَلاغِي، وَاجْعَلْ حَيَاتِي زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ».", "", ""], ["«رَبِّ أَعِنِّي، وَلَا تُعِنْ عَلَيَّ، وَانْصُرْنِي، وَلَا تَنْصُرْ عَلَيَّ، وَامْكُرْ لِي، وَلَا تَمْكُرْ عَلَيَّ، وَاهْدِنِي، وَيَسِّرْ هُدَايَ إِلَيَّ، وَانْصُرْنِي عَلَى مَنْ بَغَى عَلَيَّ، اللَّهمَّ! اجْعَلْنِي لَكَ شَاكِرًا، لَكَ ذَاكِرًا، لَكَ رَاهِبًا، لَكَ مِطْوَاعًا، إِلَيْكَ مُخْبِتًا (مُنِيبًا)، رَبِّ تَقَبَّلْ تَوْبَتِي، وَاغْسِلْ حَوْبَتِي، وَأَجِبْ دَعْوَتِي، وَثَبِّتْ حُجَّتِي، وَاهْدِ قَلْبِي، وَسَدِّدْ لِسَانِي، وَاسْلُلْ سَخِيمَةَ قَلْبِي».", "", ""], ["«اللَّهمَّ! إِنِّي أَسْألُكَ الرِّضَاءَ بَعْدَ الْقَضَاءِ، وبَرْدَ الْعَيْشِ بَعْدَ الْمَوْتِ، ولَذَّةَ النَّظَرِ إِلَى وَجْهِكَ، وَالشَّوْقَ إِلَى لِقَائِكَ فِي غَيْرِ ضَرَّاءَ مضِرَّةٍ، وَلَا فِتْنَةٍ مُضِلَّةٍ».", "", ""], ["يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، يَا ذَا الْجَلَالِ وَالْإِكْرَامِ", "", ""], ["اللَّهمَّ! إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ»", "", ""], ["«اللَّهمَّ! إِنِّي أَعُوذُ بِكَ مِنْ جَهْدِ الْبَلَاءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الْأَعْدَاءِ»", "", ""], ["«اللهُمَّ! إِنِّي أَعُوذُ بِكَ مِنَ الْفَقْر، وَالْقِلَّةِ، وَالذِّلَّةِ، وَأَعُوذُ بِكَ مِنْ أَنْ أَظْلِمَ، أَوْ أُظْلَمَ».", "", ""], ["«اللهُمَّ! إِنِّي أَعُوذُ بِكَ مِنَ الْهَدْمِ، وَأَعُوذُ بِكَ مِنَ التَّرَدِّي، وَأَعُوذُ بِكَ مِنَ الْغَرَقِ، وَالْحَرَقِ، وَالْهَرَمِ، وَأَعُوذُ بِكَ أَنْ يَتَخَبَّطَنِي الشَّيْطَانُ عِنْدَ الْمَوْتِ، وَأَعُوذُ بِكَ أَنْ أَمُوتَ فِي سَبِيلِكَ مدْبِرًا، وَأَعُوذُ بِكَ أَنْ أَمُوتَ لَدِيغًا».", "", ""], ["«اللهُمَّ! إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ، وَالْكَسَلِ، وَالْجبْنِ، وَالْبُخْلِ، وَالْهَرَمِ، وَعَذَابِ الْقَبْرِ، اللهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا، اللَّهمَّ! إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا».", "", ""], ["اللهُمَّ! إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدَ، لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ، لَا شَرِيكَ لَكَ، الْمَنَّانُ بَدِيعُ السَّمَوَاتِ وَالْأَرْضِ، ذُو الْجَلَالِ وَالْإِكْرَامِ", "", ""], ["اللَّهمَّ! إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ، وَمِنْ شَرِّ مَا لَمْ أَعْمَلْ»", "", ""], ["اللَّهمَّ! إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي، وَمِنْ شَرِّ بَصَرِي، وَمِنْ شَرِّ لِسَانِي، وَمِنْ شَرِّ قَلْبِي، وَمِنْ شَرِّ مَنِيِّيْ».", "", ""], ["اللهُمَّ! أَحْسَنْتَ خَلْقِي، فَأَحْسِنْ خُلُقِي»", "", ""], ["اللهُمَّ! جَنِّبْنِي مُنْكَرَاتِ الأَخْلاقِ، وَالأَعْمَالِ، وَالأَهْوَاءِ، وَالأَدْوَاءِ».", "", ""], ["«اللهُمَّ! إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ، وَالْجُنُونِ، وَالْجُذَامِ، وَمِنْ سِيِئِ الْأَسْقَامِ».", "", ""], ["«اللهُمَّ! إِنِّي أَعُوْذُ بِكَ مِنَ العَجْزِ، وَالكَسَلِ، وَالبُخْلِ، وَالهَرَمِ، وَالقَسْوَةِ، وَالغَفْلَةِ، وَالذِّلَّةِ، وَالمَسْكَنَةِ، وَأَعُوْذُ بِكَ مِنَ الفَقْرِ، وَالكُفْرِ، وَالشِّرْكِ، وَالنِّفَاقِ، وَالسُّمْعَةِ، وَالرِّيَاءِ، وَأَعُوْذُ بِكَ مِنَ الصَّمَمِ، وَالبَكَمِ، وَالجُنُوْنِ، وَالبَرَصِ، وَالجُذَامِ، وَسِيْئِ الأَسْقَامِ».", "", ""], ["اللهُمَّ! إِنِّي أَسْألُكَ الْجَنَّةَ، اللَّهمَّ! إِنِّي أَسْألُكَ الْجَنَّةَ، اللهُمَّ! إِنِّي أَسْألُكَ الْجَنَّةَ، اللهُمَّ! أَجِرْني مِنَ النَّارِ، اللهُمَّ! أَجِرْني مِنَ النَّارِ، اللهُمَّ! أَجِرْني مِنَ النَّار", "", ""], ["اللهُمَّ! أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ».", "", ""]];
+const ADHKAR={"sabah": [{"id": "s1", "ar": "آيَةُ الْكُرْسِيِّ"}, {"id": "s13", "ar": "«لَا إِلَهَ إِلَّا اللهُ، وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ» (مِائةَ مرَّةٍ)", "c": 100}, {"id": "s16", "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "c": 100}, {"id": "s4", "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ", "o": 1, "c": 3}, {"id": "s3", "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ", "o": 1, "c": 3}, {"id": "s2", "ar": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ", "o": 1, "c": 3}, {"id": "s5", "ar": "اللَّهمَّ! أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي؛ فَاغْفِرْ لِي؛ فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ"}, {"id": "s6", "ar": "«أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ، وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ، وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ، (والهَرَمِ)، وَسُوءِ الْكِبَرِ، (وفِتْنَةِ الدُّنْيَا)، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ، وَعَذَابٍ فِي الْقَبْرِ»."}, {"id": "s7", "ar": "«اللهُمَّ! بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ»."}, {"id": "s8", "ar": "اللَّهمَّ! فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَشَرِّ الشَّيْطَانِ وَشِرْكِهِ"}, {"id": "s9", "ar": "بِسْمِ اللهِ، الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ، وَلَا فِي السَّمَاءِ، وَهوَ السَّمِيعُ الْعَلِيمُ». (ثَلَاثَ مَرَّاتٍ)"}, {"id": "s10", "ar": "«اللهُمَّ! إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهمَّ! اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللهُمَّ! احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي»."}, {"id": "s11", "ar": "«أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمَاً، وَمَا كَانَ مِنَ الْمُشْرِكِينَ»."}, {"id": "s12", "ar": "أَصْبَحْتُ أُثْنِي عَلَيْكَ حَمْدًا، وَأَشْهَدُ أَنْ لا إِلَهَ إِلا الله» (ثَلاثًا)"}, {"id": "s14", "ar": "«سُبْحَانَ اللهِ عَدَدَ خَلْقِهِ، سبْحَانَ اللهِ رِضَا نَفْسِهِ، سُبْحَانَ اللهِ زِنَةَ عَرْشِهِ، سُبْحَانَ اللهِ مِدَادَ كَلِمَاتِهِ» (ثَلاثَ مَرَّات في الصباح) وفي روايةٍ: «سُبْحَانَ اللهِ وبحمده عَدَدَ خَلْقِهِ، ورِضَا نَفْسِهِ، وزِنَةَ عَرْشِهِ، ومِدَادَ كَلِمَاتِهِ»"}, {"id": "s15", "ar": "«أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ» (ثَلَاثَ مَرَّاتٍ إِذَا أَمْسَى)"}], "masa": [{"id": "m1", "ar": "آيَةُ الْكُرْسِيِّ"}, {"id": "m11", "ar": "«لَا إِلَهَ إِلَّا اللهُ، وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ» (مِائةَ مرَّةٍ)", "c": 100}, {"id": "m18", "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "c": 100}, {"id": "m4", "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ", "o": 1, "c": 3}, {"id": "m3", "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ", "o": 1, "c": 3}, {"id": "m2", "ar": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ", "o": 1, "c": 3}, {"id": "m5", "ar": "اللَّهمَّ! أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي؛ فَاغْفِرْ لِي؛ فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ"}, {"id": "m6", "ar": "«أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ، وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ، وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ، (والهَرَمِ)، وَسُوءِ الْكِبَرِ، (وفِتْنَةِ الدُّنْيَا)، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ، وَعَذَابٍ فِي الْقَبْرِ»."}, {"id": "m7", "ar": "«اللهُمَّ! بِكَ أَمْسَيْنَا، وبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ المَصِيْرُ»"}, {"id": "m8", "ar": "اللَّهمَّ! فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَشَرِّ الشَّيْطَانِ وَشِرْكِهِ"}, {"id": "m9", "ar": "بِسْمِ اللهِ، الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ، وَلَا فِي السَّمَاءِ، وَهوَ السَّمِيعُ الْعَلِيمُ». (ثَلَاثَ مَرَّاتٍ)"}, {"id": "m10", "ar": "«اللهُمَّ! إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهمَّ! اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللهُمَّ! احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي»."}, {"id": "m14", "ar": "«أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمَاً، وَمَا كَانَ مِنَ الْمُشْرِكِينَ»."}, {"id": "m15", "ar": "أَمْسَيْتُ أُثْنِي عَلَيْكَ حَمْدًا، وَأَشْهَدُ أَنْ لا إِلَهَ إِلا الله» (ثَلاثًا)"}, {"id": "m16", "ar": "«سُبْحَانَ اللهِ عَدَدَ خَلْقِهِ، سبْحَانَ اللهِ رِضَا نَفْسِهِ، سُبْحَانَ اللهِ زِنَةَ عَرْشِهِ، سُبْحَانَ اللهِ مِدَادَ كَلِمَاتِهِ» (ثَلاثَ مَرَّات في الصباح) وفي روايةٍ: «سُبْحَانَ اللهِ وبحمده عَدَدَ خَلْقِهِ، ورِضَا نَفْسِهِ، وزِنَةَ عَرْشِهِ، ومِدَادَ كَلِمَاتِهِ»"}, {"id": "m12", "ar": "«أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ» (ثَلَاثَ مَرَّاتٍ إِذَا أَمْسَى)"}, {"id": "m13", "ar": "وإذا دخل الليل يَقْرَأُ: الآيَتَيْنِ الأَخِيْرَتَيْنِ مِنْ سوْرَةِ البَقَرَةِ: ﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللهِ وَمَلائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ وَقَالُوا سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ * لا يُكَلِّفُ اللهُ نَفْسًا إِلَّا وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا رَبَّنَا وَلا تُحَمِّلْنَا مَا لا طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا أَنْتَ مَوْلانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾ [البقرة: 285-286]"}]};
+/* Prayer times: Dar es Salaam, Muslim World League (Fajr 18, Isha 17), standard Asr, UTC+3 */
+const PRAY=(function(){const R=Math.PI/180,sin=x=>Math.sin(x*R),cos=x=>Math.cos(x*R),tan=x=>Math.tan(x*R),asin=x=>Math.asin(x)/R,acos=x=>Math.acos(x)/R,atan2=(y,x)=>Math.atan2(y,x)/R,acot=x=>Math.atan(1/x)/R;
+const fa=a=>{a=a-360*Math.floor(a/360);return a},fh=h=>{h=h-24*Math.floor(h/24);return h};
+function julian(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(jd){const D=jd-2451545.0,g=fa(357.529+0.98560028*D),q=fa(280.459+0.98564736*D),L=fa(q+1.915*sin(g)+0.020*sin(2*g)),e=23.439-0.00000036*D,RA=atan2(cos(e)*sin(L),cos(L))/15;return{decl:asin(sin(e)*sin(L)),eqt:q/15-fh(RA)}}
+function prayerTimes(y,m,d,lat,lng,tz,fajrA,ishaA,asrF){
+  const jd=julian(y,m,d)-lng/(15*24);
+  const mid=t=>fh(12-sunPos(jd+t).eqt);
+  const sat=(ang,t,ccw)=>{const dec=sunPos(jd+t).decl,noon=mid(t),x=1/15*acos((-sin(ang)-sin(dec)*sin(lat))/(cos(dec)*cos(lat)));return noon+(ccw?-x:x)};
+  const asr=(f,t)=>{const dec=sunPos(jd+t).decl;return sat(-acot(f+tan(Math.abs(lat-dec))),t,false)};
+  let T={fajr:5,sunrise:6,dhuhr:12,asr:13,maghrib:18,isha:18};
+  for(let k=0;k<2;k++){const n={};for(const key in T)T[key]/=24;
+    n.fajr=sat(fajrA,T.fajr,true);n.sunrise=sat(0.833,T.sunrise,true);n.dhuhr=mid(T.dhuhr);n.asr=asr(asrF,T.asr);n.maghrib=sat(0.833,T.maghrib,false);n.isha=sat(ishaA,T.isha,false);T=n}
+  for(const k in T)T[k]=T[k]+tz-lng/15;
+  return T}
+const fmt=h=>{h=fh(h+0.5/60);const H=Math.floor(h),M=Math.floor((h-H)*60);return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')};
+
+return{prayerTimes,fmt}})();
+function dsmToday(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Dar_es_Salaam',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).reduce((o,x)=>(o[x.type]=x.value,o),{});return{y:+p.year,m:+p.month,d:+p.day,min:(+p.hour%24)*60+ +p.minute}}
+function salahTimes(){const t=dsmToday();const T=PRAY.prayerTimes(t.y,t.m,t.d,-6.7924,39.2083,3,18,17,1);const o={};for(const k of ['fajr','dhuhr','asr','maghrib','isha'])o[k]={s:PRAY.fmt(T[k]),m:Math.floor(T[k]*60+0.5)};return{o,now:t.min}}
+function vFaith(){
+  const d=peek();const sal=d.salah||{};const ns=SALAH.filter(x=>sal[x[0]]).length;let st={o:{},now:0};try{st=salahTimes()}catch(e){}const nx=SALAH.find(x=>st.o[x[0]]&&st.o[x[0]].m>st.now);
+  const now=new Date();const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);const dk=DHIKR[doy%DHIKR.length];
+  const cnt=d.dhikr||0;const q=d.quran||0;const ad=d.adh||{sabah:[],masa:[]};
+  const sc=SALAH.map(x=>{const on=!!sal[x[0]];return `<button class="chip ${on?'on':''}" data-act="salah" data-id="${x[0]}" data-fk="sal-${x[0]}" aria-pressed="${on}">${on?'<span class="check">'+CHECK+'</span>':''}${x[1]}${st.o[x[0]]?' · '+st.o[x[0]].s:''}</button>`}).join('');
+  const qc=[1,2].map(n=>`<button class="chip ${q===n?'on':''}" data-act="quran" data-v="${n}" data-fk="q${n}" aria-pressed="${q===n}">${n} page${n>1?'s':''}</button>`).join('');
+  const sets=[['sabah','Adhkar as-Sabah','sky'],['masa','Adhkar al-Masa','rose']];
+  const tiles=sets.map(x=>`<button class="tile card ${x[2]}" data-act="adh" data-id="${x[0]}" data-fk="adh-${x[0]}" aria-expanded="${ui.adh===x[0]}"><b>${x[1]}</b><span class="small" style="color:#4A4263">${(ad[x[0]]||[]).length}/${ADHKAR[x[0]].length} done · tap to ${ui.adh===x[0]?'close':'open'}</span></button>`).join('');
+  let list='';
+  if(ui.adh){const set=ui.adh;const done=ad[set]||[];list=`<section class="card ${set==='sabah'?'sky':'rose'}"><h2>${set==='sabah'?'Adhkar as-Sabah':'Adhkar al-Masa'}</h2><div style="display:flex;flex-direction:column;gap:8px">${ADHKAR[set].map(a=>{const on=done.includes(a.id);if(a.c){const n=(d.adhc||{})[a.id]||0;return `<div class="item" style="${on?'background:var(--violet);color:#fff;border-color:var(--violet)':''}"><span class="ar" lang="ar" dir="rtl" style="font-size:21px;line-height:2;text-align:right;display:block;flex:1">${esc(a.ar)}${a.o?' …':''}</span><span style="display:flex;flex-direction:column;align-items:center;gap:4px"><button class="rd" data-act="adhcount" data-set="${set}" data-id="${a.id}" data-c="${a.c}" data-fk="ac-${a.id}" aria-label="Count. ${n} of ${a.c}">${n}/${a.c}</button>${n?`<button class="link" style="${on?'color:#fff':''}" data-act="adhcreset" data-set="${set}" data-id="${a.id}" data-fk="ar-${a.id}">Reset</button>`:''}</span></div>`}return `<button class="item" style="${on?'background:var(--violet);color:#fff;border-color:var(--violet)':''}" data-act="adhtick" data-set="${set}" data-id="${a.id}" data-fk="at-${a.id}" aria-pressed="${on}"><span class="ar" lang="ar" dir="rtl" style="font-size:21px;line-height:2;text-align:right;display:block">${esc(a.ar)}${a.o?' …':''}</span><span class="check" style="${on?'':'background:#fff'}">${on?CHECK:''}</span></button>`}).join('')}</div><button class="btn small" data-act="adhall" data-id="${set}">Mark all done</button></section>`}
+  return `<section class="hero" style="background:linear-gradient(135deg,#0E7C6B,#5B3FD6)"><h1>Faith</h1><p>Whatever you manage today is enough.</p></section>
+  <section class="card butter"><div class="row"><h2>Salah</h2><span class="small" style="font-weight:800">${ns} of 5</span></div><p class="small">Dar es Salaam times (Muslim World League). ${nx?'Next: <b>'+nx[1]+' '+st.o[nx[0]].s+'</b>':'All five prayers for today have begun.'}</p><div class="chips">${sc}</div></section>
+  <section class="card" style="background:linear-gradient(145deg,#6B4FE0 0%,#B23AB0 55%,#E0577F 100%);color:#fff;border:0;box-shadow:0 10px 26px rgba(107,79,224,.28)"><h2 style="color:#fff;text-align:center">Dua of the day ✨</h2><div style="background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:20px;padding:16px 14px"><p class="ar" lang="ar" dir="rtl" style="color:#fff;font-size:23px;line-height:2.1;text-align:center;margin:0">${esc(dk[0])}</p></div></section>
+  <section class="card peach"><div class="row"><h2>Wird (Quran)</h2><span class="small" style="font-weight:800">Today: ${q} page${q===1?'':'s'}</span></div><div class="row" style="flex-wrap:wrap"><div class="chips">${qc}</div><div class="step"><button data-act="qstep" data-d="-1" data-fk="qm" aria-label="One page less">−</button><span class="val" style="min-width:36px">${q}</span><button data-act="qstep" data-d="1" data-fk="qp" aria-label="One page more">+</button></div></div></section>
+  <div class="grid2">${tiles}</div>${list}`;
+}
+
+/* ---------- MEDS ---------- */
+function vMeds(){
+  const d=peek();const tk=d.medTaken||{};
+  const list=S.meds.map(m=>{const on=!!tk[m.id];return `<div class="card ${on?'mint':''}"><div class="row"><div><h2>${esc(m.name)}</h2><p class="small">${m.time?'At '+esc(m.time):'No time set'}</p></div><button class="chip ${on?'on':''}" data-act="medtake" data-id="${esc(m.id)}" data-fk="mt-${esc(m.id)}" aria-pressed="${on}">${on?'Taken ✓':'Mark taken'}</button></div><button class="link" data-act="meddel" data-id="${esc(m.id)}">Remove</button></div>`}).join('');
+  return `<section class="hero" style="background:linear-gradient(135deg,#2C74D6,#5B3FD6)"><h1>Medication</h1><p>Your medicines, in one place.</p></section>
+  ${list||'<section class="card sky"><p>Add your medicines here and tick them off each day. This also feeds your weekly report.</p></section>'}
+  <section class="card sky"><h2>Add a medicine</h2><input type="text" id="medName" maxlength="40" placeholder="Name, as on the box" aria-label="Medicine name"><input type="text" id="medTime" maxlength="20" placeholder="Time, for example 08:00 (optional)" aria-label="Time"><button class="btn" data-act="medadd">Add</button></section>
+  <p class="tip" style="background:#fff">Questions about doses, side effects or missed doses? Ask your psychiatrist or pharmacist. Please never stop a medicine suddenly on your own.</p>
+  <p class="small">Reminders at the right time will come in the Android app. In this preview you tick them yourself.</p>`;
+}
+
+/* ---------- PROGRESS ---------- */
+function last7(){const a=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);a.push({k:dkey(d),d})}return a}
+function logged(x){return x.quran||x.dhikr||(x.salah&&Object.values(x.salah).some(Boolean))||(x.adh&&(x.adh.sabah.length||x.adh.masa.length))||x.mood!=null||x.sleep!=null||x.energy!=null||x.func!=null||x.hard||(x.wins&&x.wins.length)||(x.medTaken&&Object.values(x.medTaken).some(Boolean))}
+function sleepLevel(v){return v<5?1:v<6?2:v<7?3:v<8?4:5}
+const FLEV=[0,1,2,4,5];
+function mcell(v,level){if(v==null)return '<div class="cell none">–</div>';const l=level(v);return `<div class="cell" style="background:${SH[l]};color:${l>=5?'#fff':'#2A2140'}">${v}</div>`}
+function insights(days){
+  const L=days.filter(x=>logged(peek(x.k)));
+  if(L.length<2)return ['Log a few more days and this summary will fill in.'];
+  const D=L.map(x=>peek(x.k));const out=[];
+  const sl=D.filter(x=>x.sleep!=null);
+  if(sl.length){const avg=(sl.reduce((a,x)=>a+x.sleep,0)/sl.length).toFixed(1);const low=sl.filter(x=>x.sleep<6).length;out.push(low?`Sleep was under 6 hours on ${low} of ${sl.length} logged nights (average ${avg} h).`:`Sleep averaged ${avg} h.`)}
+  const en=D.filter(x=>x.energy!=null&&x.energy<=2).length;if(en)out.push(`Energy was low (1 or 2) on ${en} day${en>1?'s':''}.`);
+  const mo=D.filter(x=>x.mood!=null&&x.mood<=2).length;if(mo)out.push(`Mood was heavy or low on ${mo} day${mo>1?'s':''}.`);
+  const fu=D.filter(x=>x.func!=null&&x.func<=2).length;if(fu)out.push(`Daily functioning was limited on ${fu} day${fu>1?'s':''}.`);
+  const hd=D.filter(x=>x.hard).length;if(hd)out.push(`Hard-day mode was used on ${hd} day${hd>1?'s':''}.`);
+  if(S.meds.length){const due=D.length*S.meds.length;const took=D.reduce((a,x)=>a+Object.values(x.medTaken||{}).filter(Boolean).length,0);if(took<due)out.push(`Medication: ${took} of ${due} doses were marked as taken on logged days.`)}
+  const sp=D.reduce((a,x)=>a+Object.values(x.salah||{}).filter(Boolean).length,0);const qp=D.reduce((a,x)=>a+(x.quran||0),0);if(sp||qp)out.push(`Spiritual routine: ${sp} prayers marked${qp?`, ${qp} Quran page${qp>1?'s':''} read`:''} on logged days.`);
+  const lp=S.phq[S.phq.length-1];if(lp)out.push(`Latest mood questionnaire (PHQ-9): ${lp.score} of 27, ${band(lp.score).toLowerCase()}.`);
+  if(!out.length)out.push('Nothing stood out this week from what you logged.');
+  return out;
+}
+function vProgress(){
+  if(ui.phq)return vPhq();
+  const days=last7();
+  const head='<div></div>'+days.map(x=>`<div class="dayh">${'SMTWTFS'[x.d.getDay()]}</div>`).join('');
+  const metric=(label,get,level)=>`<div class="lbl">${label}</div>`+days.map(x=>mcell(get(peek(x.k)),level)).join('');
+  const medRow=`<div class="lbl">Medication</div>`+days.map(x=>{const p=peek(x.k);if(!S.meds.length)return '<div class="cell none">–</div>';if(!logged(p))return '<div class="cell none">–</div>';const n=Object.values(p.medTaken||{}).filter(Boolean).length;const all=n>=S.meds.length;return `<div class="cell" style="background:${all?'#2E9E78':n?'#9AD8C0':'#FFF'};border:2px solid #2E9E78;color:${all?'#fff':'#14503C'}">${n}/${S.meds.length}</div>`}).join('');
+  const salRow=`<div class="lbl">Salah</div>`+days.map(x=>{const n=Object.values(peek(x.k).salah||{}).filter(Boolean).length;return mcell(n||null,v=>v)}).join('');
+  const qRow=`<div class="lbl">Quran (pages)</div>`+days.map(x=>mcell(peek(x.k).quran||null,v=>Math.min(5,v))).join('');
+  const winRow=`<div class="lbl">Wins</div>`+days.map(x=>{const n=(peek(x.k).wins||[]).length;return n?`<div class="cell" style="background:#FFE9A0">${n}</div>`:'<div class="cell none">–</div>'}).join('');
+  const hardRow=`<div class="lbl">Hard day</div>`+days.map(x=>peek(x.k).hard?'<div class="cell" style="background:#CFC6EA;color:#3A2A8A">H</div>':'<div class="cell" style="visibility:hidden">·</div>').join('');
+  const lp=S.phq[S.phq.length-1];
+  const hasSample=Object.values(S.days).some(x=>x.sample);
+  const range=days[0].d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' – '+days[6].d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  const erase=ui.confirmErase?`<div class="card"><p><b>Erase everything saved in this browser?</b> This cannot be undone.</p><button class="btn danger" data-act="erase-yes">Yes, erase everything</button><button class="btn ghost" data-act="erase-no">Cancel</button></div>`:`<button class="link" data-act="erase">Erase all my data</button>`;
+  return `<section class="hero" style="background:linear-gradient(135deg,#E0577F,#F08A3C)"><h1>Your week</h1><p>${range}</p></section>
+  <section class="card"><div class="heat">${head}${metric('Mood',x=>x.mood,v=>v)}${metric('Sleep (h)',x=>x.sleep,sleepLevel)}${metric('Energy',x=>x.energy,v=>v)}${metric('Daily life',x=>x.func,v=>FLEV[v])}${medRow}${salRow}${qRow}${winRow}${hardRow}</div><p class="small">Mood and energy 1 to 5, daily life 1 to 4, sleep in hours, salah out of 5, Quran in pages. Darker is higher. A dash means nothing logged. H marks a hard day.</p>${hasSample?'<p class="small"><b>Sample days are included.</b></p>':''}</section>
+  <section class="card butter"><h2>Mood questionnaire (PHQ-9)</h2><p>${lp?`Last result: <b>${lp.score} of 27, ${band(lp.score).toLowerCase()}</b> on ${esc(new Date(lp.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}.`:'Nine short questions that doctors use to follow depression symptoms. It takes about two minutes. Many clinicians suggest repeating it every two weeks.'}</p><button class="btn" data-act="phqstart">${lp?'Take it again':'Start the questionnaire'}</button></section>
+  <section class="disc"><h2>Worth discussing with your psychiatrist</h2><ul>${insights(days).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>
+  <button class="btn" data-act="download" ${dl?'':'hidden'}>Download report</button>
+  <button class="btn ghost" data-act="copy">Copy summary</button>
+  <button class="btn ghost" data-act="${hasSample?'unsample':'sample'}">${hasSample?'Remove sample days':'Show me with a sample week'}</button>
+  <p class="small">This is a summary of what you logged. It is not a diagnosis or medical advice. Everything stays in this browser only.</p><section class="card"><h2>App lock</h2><p class="small">Your PIN keeps your notes private.</p><div class="btnrow"><button class="btn small" data-act="locknow">Lock now</button><button class="btn small ghost" data-act="lockchange">Change PIN</button></div></section>${erase}`;
+}
+function vPhq(){
+  const p=ui.phq;
+  if(p.done){const s=p.score;return `<section class="hero" style="background:linear-gradient(135deg,#E0577F,#F08A3C)"><h1>Thank you, ${nm()}</h1><p>Your result</p></section><section class="card butter"><p style="font-size:34px;line-height:40px;font-weight:900">${s} <span style="font-size:18px">of 27</span></p><h2>${band(s)}</h2><p>${s<5?'Few symptoms in the last two weeks. Keep looking after yourself.':s<10?'Some symptoms. Keep using the tools that help, and keep tracking.':s<15?'Symptoms in this range are worth discussing with your psychiatrist or doctor soon.':'Symptoms in this range deserve attention. Please share this result with your psychiatrist or doctor soon.'}</p><p class="why">This is a screening questionnaire that clinicians use. It is <b>not a diagnosis</b>. Only a doctor can interpret it with you.</p></section>${(p.a[8]>0||s>=20)?crisisCard():''}<button class="btn" data-act="phqclose">Back to my week</button>`}
+  const i=p.i;
+  return `<section class="hero" style="background:linear-gradient(135deg,#E0577F,#F08A3C)"><h1>Mood questionnaire</h1><p>Question ${i+1} of 9</p></section><section class="card butter"><p class="small">Over the last 2 weeks, how often have you been bothered by:</p><h2 style="font-size:20px;line-height:27px">${PHQ[i]}</h2><div style="display:flex;flex-direction:column;gap:8px">${PHQA.map((t,v)=>`<button class="opt ${p.a[i]===v?'on':''}" data-act="phqans" data-v="${v}" data-fk="pa${v}" aria-pressed="${p.a[i]===v}">${t}</button>`).join('')}</div></section><div class="btnrow"><button class="btn ghost" data-act="phqback">${i===0?'Cancel':'Back'}</button></div>`;
+}
+function reportText(){
+  const days=last7();const ML=['','Heavy','Low','Okay','Good','Bright'];
+  const lines=days.map(x=>{const p=peek(x.k);const lab=x.d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});if(!logged(p))return lab+': no entries';const b=[];if(p.mood!=null)b.push('mood '+ML[p.mood]);if(p.sleep!=null)b.push('sleep '+p.sleep+' h');if(p.energy!=null)b.push('energy '+p.energy+'/5');if(p.func!=null)b.push('daily life: '+FUNC[p.func-1]);if(S.meds.length)b.push('medication '+Object.values(p.medTaken||{}).filter(Boolean).length+'/'+S.meds.length+' taken');const pr=Object.values(p.salah||{}).filter(Boolean).length;if(pr)b.push('prayers '+pr+'/5');if(p.quran)b.push('Quran '+p.quran+' p.');if(p.hard)b.push('hard day');return lab+': '+b.join(', ')});
+  const lp=S.phq[S.phq.length-1];
+  return 'Weekly summary ('+days[0].d.toLocaleDateString('en-GB')+' to '+days[6].d.toLocaleDateString('en-GB')+')\n\n'+lines.join('\n')+'\n\nWorth discussing:\n'+insights(days).map(t=>'- '+t).join('\n')+(lp?'\n\nPHQ-9 (screening, not a diagnosis): '+lp.score+'/27, '+band(lp.score)+', '+new Date(lp.ts).toLocaleDateString('en-GB'):'')+'\n\nThis is a summary of what was logged. It is not a diagnosis or medical advice.';
+}
+function reportHtml(){
+  const t=reportText().split('\n');
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Weekly summary</title><style>body{font-family:system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;line-height:1.5;color:#222}h1{font-size:24px}li{margin:4px 0}</style></head><body><h1>'+esc(t[0])+'</h1><ul>'+t.slice(2).filter(l=>/^[A-Z][a-z]{2} /.test(l)).map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul><h2>Worth discussing</h2><ul>'+insights(last7()).map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul><p><small>This is a summary of what was logged. It is not a diagnosis or medical advice.</small></p></body></html>';
+}
+function addSample(){
+  const M=[3,3,2,2,3,4],SL=[7.5,7,5,4.5,6,7.5],E=[3,2,2,1,2,3],F=[3,3,2,1,2,3],MD=[1,1,1,0,1,1];
+  for(let i=0;i<6;i++){const d=new Date();d.setDate(d.getDate()-(6-i));const k=dkey(d);if(S.days[k]&&logged(S.days[k]))continue;const mt={};if(MD[i])S.meds.forEach(m=>mt[m.id]=true);S.days[k]={sample:true,mood:M[i],sleep:SL[i],energy:E[i],func:F[i],medTaken:mt,hard:i===3,ht:[false,false,false],wins:i%2?['bed','out']:['bed'],salah:{fajr:i!==3,dhuhr:true,asr:i%2===0,maghrib:true,isha:i!==3},quran:i===3?0:(i%2?2:1)}}
+}
+
+/* ---------- mood overlay ---------- */
+function moodOverlay(i){
+  const m=MOODS[i-1];const old=document.getElementById('moodOv');if(old)old.remove();
+  const o=document.createElement('div');o.id='moodOv';o.setAttribute('aria-hidden','true');o.style.background=m.bg;
+  o.innerHTML='<div class="big">'+m.e+'</div><div class="w">'+m.l+'</div>';
+  document.body.appendChild(o);
+  setTimeout(()=>o.classList.add('fade'),1600);setTimeout(()=>o.remove(),2300);
+}
+
+/* ---------- render + events ---------- */
+
+/* ---------- APP LOCK ---------- */
+const LQ=['What was the name of my first school?','What was my favourite food as a child?','What was the name of my best friend growing up?','In which town was I born?'];
+async function hsh(t){const x='ac1:'+t;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x));return Array.from(new Uint8Array(b)).map(v=>v.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381,g=52711;for(let i=0;i<x.length;i++){h=(h*33)^x.charCodeAt(i);g=(g*31+x.charCodeAt(i))|0}return 'f'+(h>>>0).toString(16)+(g>>>0).toString(16)}}
+function lkMode(){if(ui.lk&&(ui.lk.mode==='change'||ui.lk.mode==='newpin'))return ui.lk.mode;if(!S.lock)return 'setup';if(!ui.unlocked)return ui.lk&&ui.lk.mode==='forgot'?'forgot':'enter';return null}
+function vLock(){
+  const m=lkMode();const lk=ui.lk=ui.lk||{mode:m,step:1,pin:'',first:'',err:'',eraseAsk:false};lk.mode=lk.mode==='forgot'||lk.mode==='newpin'||lk.mode==='change'?lk.mode:m;
+  const dots=[0,1,2,3].map(i=>`<span style="width:18px;height:18px;border-radius:50%;border:3px solid var(--violet);${i<lk.pin.length?'background:var(--violet)':'background:#fff'}"></span>`).join('');
+  const pad=['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k===''?'<span></span>':`<button class="seg" style="height:64px;font-size:24px" data-act="pin" data-d="${k}" data-fk="pin-${k}" aria-label="${k==='⌫'?'Delete':k}">${k}</button>`).join('');
+  const keypad=`<div style="display:flex;gap:14px;justify-content:center;margin:18px 0" aria-label="PIN, ${lk.pin.length} of 4 digits">${dots}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto">${pad}</div>`;
+  const err=lk.err?`<p style="color:#C0392B;font-weight:800;text-align:center" role="alert">${esc(lk.err)}</p>`:'';
+  let title='',sub='',body='';
+  if(lk.mode==='setup'||lk.mode==='newpin'||lk.mode==='change'){
+    if(lk.step===3){title='One last step';sub='If you ever forget your PIN, this question lets you get back in. Only you should know the answer.';
+      body=`<section class="card lilac"><label class="small" for="lkQ"><b>Choose a question</b></label><select id="lkQ" style="min-height:48px;border-radius:14px;border:2px solid var(--line);padding:0 12px;font:inherit">${LQ.map((q,i)=>`<option value="${i}">${esc(q)}</option>`).join('')}</select><label class="small" for="lkA"><b>Your answer</b></label><input type="text" id="lkA" maxlength="40" autocomplete="off" aria-label="Your answer"><button class="btn" data-act="lksave">Save and open the app</button></section>`}
+    else{title=lk.mode==='setup'?'Choose your PIN':lk.mode==='change'?'Choose a new PIN':'Choose a new PIN';sub=lk.step===1?'Pick 4 numbers you will remember. This keeps your notes private on this phone.':'Type the same 4 numbers again.';body=keypad}
+  }else if(lk.mode==='forgot'){
+    if(lk.step===9){title='Start again?';sub='This erases everything saved in the app, including your PIN. It cannot be undone.';body=`<button class="btn danger" data-act="lkwipe">Yes, erase everything</button><button class="btn ghost" data-act="lkback">No, go back</button>`}
+    else{title='Forgot your PIN?';sub=esc(LQ[S.lock.q]||'');body=`<section class="card lilac"><input type="text" id="lkA" maxlength="40" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><button class="btn" data-act="lkcheck">Check my answer</button></section><button class="link" data-act="lkback" style="align-self:center">Back to PIN</button><button class="link" data-act="lkforgot2" style="align-self:center">I forgot the answer too</button>`}
+  }else{title='Welcome back'+(S.name?', '+esc(S.name):'');sub='Enter your PIN.';body=keypad+`<button class="link" data-act="lkforgot" style="align-self:center;margin-top:14px">I forgot my PIN</button>`}
+  const back=(lk.mode==='change'||lk.mode==='newpin')&&lk.mode!=='forgot'?`<button class="link" data-act="lkcancel" style="align-self:center">Cancel</button>`:'';
+  return `<div style="height:24px"></div><h1 style="text-align:center;color:#3A2A8A">${title}</h1><p class="sub" style="text-align:center">${sub}</p>${err}${body}${back}`;
+}
+async function lkPin(d){
+  const lk=ui.lk;if(!lk)return;
+  if(d==='⌫'){lk.pin=lk.pin.slice(0,-1);lk.err='';render();return}
+  if(lk.pin.length>=4)return;lk.pin+=d;render();if(lk.pin.length<4)return;
+  const pin=lk.pin;lk.pin='';
+  if(lk.mode==='enter'){if(S.lock&&await hsh(pin)===S.lock.h){ui.unlocked=true;ui.lk=null;render();window.scrollTo(0,0)}else{lk.err='That PIN is not right. Try again.';render()}return}
+  if(lk.step===1){lk.first=pin;lk.step=2;lk.err='';render();return}
+  if(lk.step===2){if(pin!==lk.first){lk.step=1;lk.first='';lk.err='The two PINs did not match. Start again.';render();return}
+    if(lk.mode==='setup'){lk.h=await hsh(pin);lk.step=3;lk.err='';render();return}
+    S.lock.h=await hsh(pin);save();ui.unlocked=true;ui.lk=null;toast('PIN changed.');render();window.scrollTo(0,0)}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){ui.hidAt=Date.now()}else if(S.lock&&ui.hidAt&&Date.now()-ui.hidAt>60000){ui.unlocked=false;ui.lk=null;render()}});
+function render(){
+  if(lkMode()){document.body.classList.remove('hardmode');view.innerHTML=vLock();document.getElementById('nav').style.display='none';return}
+  const a=document.activeElement;const fk=a&&a.dataset&&a.dataset.fk;
+  const hardNow=ui.tab==='home'&&peek().hard;
+  document.body.classList.toggle('hardmode',!!hardNow);
+  view.innerHTML=ui.tab==='notes'?vNotes():ui.tab==='tools'?vTools():ui.tab==='meds'?vMeds():ui.tab==='faith'?vFaith():ui.tab==='progress'?vProgress():vHome();
+  document.getElementById('nav').style.display=hardNow?'none':'flex';
+  document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.tab===ui.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(fk){const n=view.querySelector('[data-fk="'+fk+'"]');if(n)n.focus()}
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const a=t.dataset.act,ds=t.dataset;
+  if(a==='mic'){if(!dict)return;if(ui.listening){dict.stop().catch(()=>{})}else{dict.start().catch(()=>toast('Voice typing was not allowed. You can type instead.'))}return}
+  if(a==='tab'){stopBreath();ui.adh=null;ui.tab=ds.tab;ui.tool=null;ui.confirmErase=false;ui.phq=null;render();window.scrollTo(0,0);
+    if(ds.a==='three'){}return}
+  if(a==='three'){ui.draft='Three good things today:\n1. \n2. \n3. ';ui.tab='notes';ui.jt='notes';render();window.scrollTo(0,0);return}
+  if(a==='tool'){stopBreath();ui.tab='tools';ui.tool=ds.a||null;ui.gr=0;ui.br=null;render();window.scrollTo(0,0);return}
+  if(a==='breathgo'){breathGo();return}
+  if(a==='grnext'){ui.gr=ui.gr<5?ui.gr+1:0;render();return}
+  if(a==='grback'){ui.gr=Math.max(0,ui.gr-1);render();return}
+  if(a==='cat'){ui.cat=ds.a;render();return}
+  if(a==='tcsave'){const A=ui.tc.a.trim(),B=ui.tc.b.trim(),C=ui.tc.c.trim();if(!A&&!B&&!C){toast('Write at least one box first.');return}S.notes.unshift({id:'n'+Date.now(),ts:Date.now(),text:'Thought check\nThe thought: '+A+'\nWhat is true, and what is not: '+B+'\nA kinder, balanced thought: '+C,reply:'Well done for slowing down and looking at your thought. That is exactly how this skill works. Come back to your kinder thought when the harsh one returns.',by:'Gentle guide in the app · CBT thought check'});ui.tc={a:'',b:'',c:''};save();ui.tool=null;ui.tab='notes';render();toast('Saved to your notes');return}
+  if(a==='jt'){ui.jt=ds.v;render();return}
+  if(a==='dumpsave'){const t=(ui.dump||'').trim();if(!t){toast('Write something first.');return}S.dumps.unshift({id:'d'+Date.now(),ts:Date.now(),text:t});ui.dump='';save();render();toast('Saved. Your head is a little lighter.');return}
+  if(a==='dumpopen'){ui.dopen=ui.dopen===ds.id?null:ds.id;render();return}
+  if(a==='dumpask'){ui.ddel=ds.id;render();return}
+  if(a==='dumpdel'){ui.ddel=null;S.dumps=S.dumps.filter(n=>n.id!==ds.id);save();render();return}
+  if(a==='tmadd'){const el=document.getElementById('tmItem');const v=((el&&el.value)||'').trim().slice(0,80);if(!v){toast('Write it first.');return}ens(ds.k).items.push({t:v,done:false});save();render();return}
+  if(a==='tmtoggle'){const it=ens(ds.k).items[+ds.i];if(it)it.done=!it.done;save();render();return}
+  if(a==='tmtop'){const P=ens(ds.k);P.td[+ds.i]=!P.td[+ds.i];save();render();return}
+  if(a==='tmdel'){ens(ds.k).items.splice(+ds.i,1);save();render();return}
+  if(a==='pin'){await lkPin(ds.d);return}
+  if(a==='lksave'){const q=+document.getElementById('lkQ').value,ans=(document.getElementById('lkA').value||'').trim().toLowerCase();if(ans.length<2){toast('Write an answer first.');return}S.lock={h:ui.lk.h,q,a:await hsh(ans)};save();ui.unlocked=true;ui.lk=null;render();window.scrollTo(0,0);return}
+  if(a==='lkforgot'){ui.lk={mode:'forgot',step:1,pin:'',first:'',err:''};render();return}
+  if(a==='lkback'){ui.lk=null;render();return}
+  if(a==='lkforgot2'){ui.lk.step=9;render();return}
+  if(a==='lkcheck'){const ans=(document.getElementById('lkA').value||'').trim().toLowerCase();if(S.lock&&await hsh(ans)===S.lock.a){ui.lk={mode:'newpin',step:1,pin:'',first:'',err:''};render()}else{ui.lk.err='That answer is not right.';render()}return}
+  if(a==='lkwipe'){S={name:S.name||'Amira',days:{},custom:[],notes:[],meds:[],phq:[],dumps:[],plans:{},chat:[],ai:S.ai};save();ui.unlocked=false;ui.lk=null;render();return}
+  if(a==='lkcancel'){ui.lk=null;render();return}
+  if(a==='locknow'){ui.unlocked=false;ui.lk=null;render();window.scrollTo(0,0);return}
+  if(a==='lockchange'){ui.lk={mode:'change',step:1,pin:'',first:'',err:''};render();return}
+  if(a==='savenote'){await saveNote();return}
+  if(a==='chatsend'){await chatSend();return}
+  if(a==='chatclear'){S.chat=[];save();render();return}
+  if(a==='delnote'){S.notes=S.notes.filter(n=>n.id!==ds.id);save();render();return}
+  if(a==='medadd'){const n=(document.getElementById('medName').value||'').trim();if(!n){toast('Write the medicine name first.');return}S.meds.push({id:'m'+Date.now(),name:n.slice(0,40),time:(document.getElementById('medTime').value||'').trim().slice(0,20)});save();render();return}
+  if(a==='meddel'){S.meds=S.meds.filter(m=>m.id!==ds.id);save();render();return}
+  if(a==='phqstart'){ui.phq={i:0,a:[],done:false};render();window.scrollTo(0,0);return}
+  if(a==='phqans'){const p=ui.phq;p.a[p.i]=+ds.v;if(p.i<8){p.i++}else{p.score=p.a.reduce((x,y)=>x+y,0);p.done=true;S.phq.push({ts:Date.now(),score:p.score,a:p.a.slice()});save()}render();window.scrollTo(0,0);return}
+  if(a==='phqback'){const p=ui.phq;if(p.i===0)ui.phq=null;else p.i--;render();return}
+  if(a==='phqclose'){ui.phq=null;render();return}
+  if(a==='copy'){try{await navigator.clipboard.writeText(reportText());toast('Summary copied')}catch(err){toast('Could not copy here')}return}
+  if(a==='download'){if(!dl)return;try{await dl.save({filename:'weekly-summary-'+dkey()+'.html',data:reportHtml()});toast('Report ready')}catch(err){if(!err||err.code!=='declined')toast('Could not save the file')}return}
+  if(a==='erase'){ui.confirmErase=true;render();return}
+  if(a==='erase-no'){ui.confirmErase=false;render();return}
+  const d=day();
+  if(a==='mood'){d.mood=+ds.v;d.why=null;const L=MV[d.mood].length;let nv;do{nv=Math.floor(Math.random()*L)}while(L>1&&nv===d.mv);d.mv=nv;moodOverlay(d.mood)}
+  else if(a==='why')d.why=+ds.v;
+  else if(a==='sleep'){d.sleep=d.sleep==null?7:Math.min(14,Math.max(0,d.sleep+ +ds.d))}
+  else if(a==='energy')d.energy=+ds.v;
+  else if(a==='func')d.func=+ds.v;
+  else if(a==='hard-on'){d.hard=true;d.ht=[false,false,false]}
+  else if(a==='hard-off')d.hard=false;
+  else if(a==='hardtask'){d.ht=d.ht||[false,false,false];d.ht[+ds.i]=!d.ht[+ds.i]}
+  else if(a==='win'){d.wins=d.wins||[];const i=d.wins.indexOf(ds.id);if(i>=0)d.wins.splice(i,1);else d.wins.push(ds.id)}
+  else if(a==='addwin'){const inp=document.getElementById('winInput');const v=(inp.value||'').trim().slice(0,40);if(!v){toast('Write what you did first.');return}const id='c'+Date.now();S.custom.push({id,label:v});d.wins=d.wins||[];d.wins.push(id)}
+  else if(a==='addstep'){const id='c'+Date.now();S.custom.push({id,label:ds.a});toast('Added to today\'s small wins. Tick it when done.')}
+  else if(a==='salah'){d.salah=d.salah||{};d.salah[ds.id]=!d.salah[ds.id]}
+  else if(a==='dhikr'){d.dhikr=(d.dhikr||0)+1;if(d.dhikr===100)toast('MashaAllah, 100. Well done.')}
+  else if(a==='dhikrreset')d.dhikr=0;
+  else if(a==='quran')d.quran=d.quran===+ds.v?0:+ds.v;
+  else if(a==='qstep')d.quran=Math.max(0,Math.min(99,(d.quran||0)+ +ds.d));
+  else if(a==='adh'){ui.adh=ui.adh===ds.id?null:ds.id}
+  else if(a==='adhcount'){d.adhc=d.adhc||{};const c=+ds.c;const n=Math.min(c,(d.adhc[ds.id]||0)+1);d.adhc[ds.id]=n;d.adh=d.adh||{sabah:[],masa:[]};const L=d.adh[ds.set]=d.adh[ds.set]||[];if(n>=c){if(!L.includes(ds.id)){L.push(ds.id);toast('MashaAllah, done.')}}else{const i=L.indexOf(ds.id);if(i>=0)L.splice(i,1)}}
+  else if(a==='adhcreset'){d.adhc=d.adhc||{};d.adhc[ds.id]=0;d.adh=d.adh||{sabah:[],masa:[]};const L=d.adh[ds.set]=d.adh[ds.set]||[];const i=L.indexOf(ds.id);if(i>=0)L.splice(i,1)}
+  else if(a==='affread'){d.affread=!d.affread}
+  else if(a==='adhtick'){d.adh=d.adh||{sabah:[],masa:[]};const L=d.adh[ds.set]=d.adh[ds.set]||[];const i=L.indexOf(ds.id);if(i>=0)L.splice(i,1);else L.push(ds.id)}
+  else if(a==='adhall'){d.adh=d.adh||{sabah:[],masa:[]};d.adh[ds.id]=ADHKAR[ds.id].map(x=>x.id);d.adhc=d.adhc||{};ADHKAR[ds.id].forEach(x=>{if(x.c)d.adhc[x.id]=x.c})}
+  else if(a==='medtake'){d.medTaken=d.medTaken||{};d.medTaken[ds.id]=!d.medTaken[ds.id]}
+  else if(a==='sample')addSample();
+  else if(a==='unsample'){for(const k of Object.keys(S.days))if(S.days[k].sample)delete S.days[k]}
+  else if(a==='erase-yes'){S={name:S.name||'Amira',days:{},custom:[],notes:[],meds:[],phq:[],dumps:[],plans:{},chat:[],lock:S.lock,ai:S.ai};ui.confirmErase=false;ui.draft='';toast('Everything erased')}
+  else return;
+  save();render();
+});
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='noteText')ui.draft=e.target.value;else if(id==='dumpText')ui.dump=e.target.value;else if(/^tmTop[012]$/.test(id)){ens(tkey()).top[+id.slice(-1)]=e.target.value;save()}else if(id==='tmNice'){ens(tkey()).nice=e.target.value;save()}else if(id==='tcA')ui.tc.a=e.target.value;else if(id==='tcB')ui.tc.b=e.target.value;else if(id==='tcC')ui.tc.c=e.target.value});
+document.addEventListener('change',e=>{if(e.target.id==='aiSwitch'){S.ai=e.target.checked;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='winInput'||e.target.id==='tmItem')){e.preventDefault();const b=document.querySelector(e.target.id==='tmItem'?'[data-act="tmadd"]':'[data-act="addwin"]');if(b)b.click()}});
+
+function updateMic(){const b=document.getElementById('micBtn'),t=document.getElementById('micTxt');if(b){b.classList.toggle('rec',ui.listening);b.setAttribute('aria-label',micLabel())}if(t)t.textContent=micLabel()}
+async function initCaps(){
+  const has=window.claude&&claude.use;
+  try{if(has)dl=await claude.use('downloads')}catch(e){dl=null}
+  try{if(has)dict=await claude.use('dictation')}catch(e){dict=null}
+  try{if(has)smp=await claude.use('sample')}catch(e){smp=null}
+  if(dict){
+    dict.onFinal(({text})=>{ui.draft+=(ui.draft&&!/\s$/.test(ui.draft)?' ':'')+text;ui.partial='';const ta=document.getElementById('noteText');if(ta)ta.value=ui.draft;const p=document.getElementById('partial');if(p)p.textContent=''});
+    dict.onPartial(({text})=>{ui.partial=text;const p=document.getElementById('partial');if(p)p.textContent=text});
+    dict.onState(({state})=>{ui.listening=state==='listening';updateMic()});
+  }
+  if(!ui.busy&&!(document.activeElement&&/TEXTAREA|INPUT/.test(document.activeElement.tagName)))render();
+}
+function start(d){
+  if(d&&d.tab)ui.tab=d.tab;if(d&&d.draft)ui.draft=d.draft;if(d&&d.tc)ui.tc=d.tc;
+  render();initCaps();
+  try{window.claude&&claude.hot&&claude.hot.snapshot&&claude.hot.snapshot(()=>({tab:ui.tab,draft:ui.draft,tc:ui.tc}))}catch(e){}
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+</script>
+</body>
+</html>
