@@ -69,9 +69,26 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: WebViewWidget(controller: _controller),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        // Ask the app to go back one step (tool -> Home, tab -> Home).
+        // If it is already on Home, close the app as usual.
+        var handled = false;
+        try {
+          final r = await _controller.runJavaScriptReturningResult(
+              'window.appBack ? window.appBack() : false');
+          handled = r.toString() == 'true';
+        } catch (_) {}
+        if (!handled) {
+          SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: WebViewWidget(controller: _controller),
+        ),
       ),
     );
   }

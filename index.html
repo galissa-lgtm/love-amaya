@@ -26,6 +26,35 @@ h3{margin:0;font-size:15px;font-weight:800}
 p{margin:0}
 .sub{font-size:16px;line-height:23px;color:var(--muted)}
 .small{font-size:13px;line-height:19px;color:var(--muted)}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:rgba(42,33,64,.45)}
+.modal .sheet{width:100%;max-width:560px;display:flex;flex-direction:column;gap:12px;padding:24px 20px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:#fff;box-shadow:0 -8px 30px rgba(42,33,64,.2)}
+.winsline{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 18px;border-radius:20px;background:#FFF4D6;border:0;font-size:17px;font-weight:700;color:#5A3A00}
+.anytime{align-self:center;background:transparent;border:0;color:var(--violet);font-weight:800;font-size:16px;padding:10px 14px;text-decoration:underline}
+.folders{display:flex;flex-direction:column;gap:12px}
+.folder{flex-direction:row;align-items:center;gap:14px;text-align:left;border:0;width:100%;padding:18px}
+.folder .fe{font-size:38px;line-height:1}.folder .ft{flex:1;display:flex;flex-direction:column;gap:2px}.folder .ft b{font-size:19px}
+.folder .cnt{min-width:38px;height:38px;border-radius:19px;background:#fff;color:var(--violet);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.entry{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:14px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.entry .em{font-size:30px;line-height:36px}.entry .eb{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.entry .ttl{font-size:16px;line-height:22px}.entry .pv{font-size:14px;line-height:20px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.welcome{position:relative;overflow:hidden;border-radius:32px;padding:26px 22px 22px;background:linear-gradient(160deg,#FFF0DC 0%,#FFE1EB 55%,#EBE0FF 100%);color:var(--ink)}
+.welcome::before{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.55)}
+.welcome::after{content:"";position:absolute;left:-40px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:rgba(255,196,140,.28)}
+.welcome>*{position:relative;z-index:1}
+.welcome h1{font-size:31px;line-height:38px;color:#3A2A8A;margin-top:2px}
+.welcome .lead{font-size:18px;line-height:26px;font-weight:700;margin-top:6px;color:#4B3D78}
+.welcome .ask{font-size:16px;font-weight:800;margin-top:16px;color:#6A5A9A}
+.moodcard{padding:14px;border-radius:28px}
+.weigh{display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:14px;border-top:1px solid rgba(58,42,138,.15)}
+.aff{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 12px 4px}
+.aff .lab{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.aff .q{font-size:21px;line-height:30px;font-weight:800;color:#3A2A8A;max-width:26em}
+.heart{min-height:44px;padding:8px 16px;border-radius:22px;background:transparent;border:0;font-size:14px;font-weight:800;color:var(--violet)}
+.heart.on{background:#fff}
+.quiet{align-self:center;min-height:44px;padding:8px 16px;border-radius:22px;background:transparent;border:0;color:var(--violet);font-size:14px;font-weight:800}
+.card.soft{background:#FFFFFFB8;border-color:var(--line)}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .hero{position:relative;overflow:hidden;border-radius:30px;padding:24px 22px 26px;color:#fff;background:linear-gradient(135deg,#5B3FD6 0%,#B23AB0 100%)}
 .hero::before{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.16)}
 .hero::after{content:"";position:absolute;right:50px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(255,200,120,.35)}
@@ -117,7 +146,6 @@ textarea{min-height:120px;resize:vertical}
   <nav id="nav" aria-label="Main">
     <button data-act="tab" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
     <button data-act="tab" data-tab="notes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Journal</button>
-    <button data-act="tab" data-tab="tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Calm</button>
     <button data-act="tab" data-tab="faith"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Faith</button>
     <button data-act="tab" data-tab="meds"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></svg>Meds</button>
     <button data-act="tab" data-tab="progress"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>Progress</button>
@@ -137,9 +165,9 @@ const SH=['','#FFE0EC','#FFC2D9','#E6A6F0','#B98CF2','#7A52E0'];
 
 /* ---- what the app says (evidence-informed, not a diagnosis) ---- */
 const MR={
-1:{t:"I'm so glad you told me, {n}.",x:"A heavy day is real, and it is not your fault. You don't have to fix anything today. Let's keep it very small: one slow breath, then one tiny step.",w:"Very small steps are the heart of behavioral activation, one of the best-studied treatments for depression. Doing a little, even when you don't feel like it, often lifts mood a bit afterwards.",care:"If this heaviness has lasted more than two weeks or is getting worse, please tell your psychiatrist or doctor.",a:[['Breathe with me','tool','breath'],['Make today easier','hard-on']]},
-2:{t:"Thank you for being honest, {n}.",x:"Low days happen, and they pass more often than they feel like they will. Let's pick one small thing that future-you will thank you for.",w:"Planning one small, doable activity is a core CBT skill. Mood often follows action, not the other way round.",care:"If low days are piling up, it is worth telling your psychiatrist.",a:[['Pick a tiny step','tool','steps'],['Breathe with me','tool','breath'],['Make today easier','hard-on']]},
-3:{t:"Okay is a good place to be, {n}.",x:"Steady days are worth protecting. Notice one thing that is working today, even something small.",w:"Regular routines for sleep, meals and daylight are known to help keep mood steady.",a:[['Pick a tiny step','tool','steps'],['Write a note','tab','notes']]},
+1:{t:"I'm so glad you told me, {n}.",x:"A heavy day is real, and it is not your fault. You don't have to fix anything today. Let's keep it very small: one slow breath, then one tiny step.",w:"Very small steps are the heart of behavioral activation, one of the best-studied treatments for depression. Doing a little, even when you don't feel like it, often lifts mood a bit afterwards.",care:"If this heaviness has lasted more than two weeks or is getting worse, please tell your psychiatrist or doctor.",a:[['Breathe with me','tool','breath'],['5-4-3-2-1 grounding','tool','ground'],['Make today easier','hard-on']]},
+2:{t:"Thank you for being honest, {n}.",x:"Low days happen, and they pass more often than they feel like they will. Let's pick one small thing that future-you will thank you for.",w:"Planning one small, doable activity is a core CBT skill. Mood often follows action, not the other way round.",care:"If low days are piling up, it is worth telling your psychiatrist.",a:[['Pick a tiny step','tool','steps'],['Thought check','tool','thought'],['Make today easier','hard-on']]},
+3:{t:"Okay is a good place to be, {n}.",x:"Steady days are worth protecting. Notice one thing that is working today, even something small.",w:"Regular routines for sleep, meals and daylight are known to help keep mood steady.",a:[['Pick a tiny step','tool','steps'],['Thought check','tool','thought'],['Write a note','tab','notes']]},
 4:{t:"I love that for you, {n}!",x:"Pause for a moment and notice it. What is helping today?",w:"Savouring good moments, even for ten seconds, strengthens positive mood. It is a well-studied skill from positive psychology.",a:[['Write what helped','tab','notes']]},
 5:{t:"What a bright day, {n}!",x:"Enjoy it fully. A gentle reminder: steady sleep and routines are what protect good days.",w:"Writing down three good things from your day has been shown to raise wellbeing in trials.",a:[['Write 3 good things','three']]}
 };
@@ -177,7 +205,7 @@ const PHQA=['Not at all','Several days','More than half the days','Nearly every 
 function band(s){return s<=4?'Minimal':s<=9?'Mild':s<=14?'Moderate':s<=19?'Moderately severe':'Severe'}
 
 let S=load();
-const ui={tab:'home',tool:null,draft:'',partial:'',listening:false,confirmErase:false,phq:null,tc:{a:'',b:'',c:''},br:null,gr:0,cat:'Body',busy:null,adh:null,jt:'notes',dump:'',dopen:null,ddel:null,aff:0,unlocked:false,lk:null,hidAt:0};
+const ui={tab:'home',tool:null,draft:'',partial:'',listening:false,confirmErase:false,phq:null,tc:{a:'',b:'',c:''},br:null,gr:0,cat:'Body',busy:null,adh:null,jt:'notes',jf:null,je:null,jed:false,jdel:null,jtitle:'',jtext:'',pk:null,hidesel:false,dump:'',dopen:null,ddel:null,aff:0,unlocked:false,lk:null,hidAt:0};
 let dict=null,dl=null,smp=null,bt=null;
 const view=document.getElementById('view');
 
@@ -195,51 +223,91 @@ function crisisCard(al){return `<div class="crisis" role="${al===false?'note':'a
 /* ---------- HOME ---------- */
 const AFF=["I am allowed to rest. Resting is not failing.", "I do not have to earn my place in this world.", "Some days, getting through is enough, and today that counts.", "I would never speak to a friend the way I speak to myself. I deserve the same kindness.", "Not getting up on time does not make me a bad person.", "My worth does not go up and down with how much I did today.", "Feeling guilty does not mean I did something wrong. It is often the low mood talking.", "I am doing the best I can with what I have today, and that is enough.", "Healing is not a straight line. A hard day does not undo my progress.", "I forgive myself for what I could not do yesterday.", "I am loved by the people who know me, exactly as I am.", "Small steps are still steps.", "I can feel sad and still be worthy of love.", "It is okay to ask for help. Asking is strength, not weakness.", "My feelings are real and they are allowed. They will change.", "I am more than my hardest days.", "I give myself permission to do less today.", "Every gentle thought I have about myself counts.", "Allah is merciful with me. I can be merciful with myself.", "Even on days when I do nothing, I am still worthy.", "I did not choose to feel this way, and it is not my fault.", "My body and mind need care, not criticism.", "I am allowed to take up space.", "I let go of the voice that says I am not enough. I am enough as I am.", "Mistakes do not define me. They are part of being human.", "Getting through today is something brave.", "I can be proud of one small thing today.", "I deserve patience, from others and from myself.", "Good things are allowed to come to me.", "Tomorrow is a new page. I do not have to carry today's guilt into it.", "I am not behind. I am on my own path, at my own pace.", "My presence matters to the people who love me.", "I can rest and say no without guilt.", "This heaviness will lift, even if I cannot see it yet.", "I choose to speak to myself like someone I love.", "I am allowed to feel okay again.", "Allah sees my effort, even the small things nobody notices.", "I do not need to be perfect to be loved.", "I put down the guilt that is not mine to carry.", "I am a good person who is having a hard time.", "Today my only job is to be gentle with myself.", "One kind thought about myself is a small victory.", "I am worthy of love, even on the days I feel empty.", "I am not my thoughts. I can notice them and let them pass.", "I am allowed to start again, as many times as I need.", "It is safe for me to feel what I feel.", "I trust myself to take one step at a time.", "I am grateful for my body, even when it feels tired.", "I deserve good things without having to earn them first.", "I do not have to prove anything to anyone today.", "I am not a failure. I am a person going through something hard.", "I accept myself as I am, and I grow at my own pace.", "My mistakes do not cancel my goodness.", "Allah knows my heart, and He knows how hard I try.", "Today I choose rest over self-blame.", "I am worthy of the same love I give to others.", "I can let this day be imperfect.", "I am learning to treat myself with care.", "I am allowed to be proud of getting through a hard day.", "The way I feel right now is not the way I will feel forever.", "I do enough just by being here.", "I do not need to be productive to be valuable.", "I deserve peace.", "I am surrounded by people who want good for me.", "I breathe in calm and breathe out the guilt.", "I do not need permission to rest.", "I am kind to myself, especially when it is hard.", "Today I let myself off the hook.", "I am proud of the small effort I made.", "I belong, just as I am.", "My healing matters, and I am doing it in my own time.", "I am enough, even when I did very little."];
 const AFFM={"1": ["I do not have to fix anything today.", "It is okay that today is heavy.", "I am allowed to cry.", "Getting through this hour is enough.", "I am not weak for feeling this much.", "I do not have to be strong right now.", "This pain is real, and I deserve care.", "I can ask someone to sit with me.", "I am not alone, even if it feels that way.", "Heavy days are not my fault.", "I only need to take the next slow breath.", "I am allowed to do nothing today.", "My worth has not gone anywhere.", "This feeling is a wave. It will move, even slowly.", "I do not need to explain my sadness to deserve comfort.", "Being gentle with myself is my only task.", "I am doing something hard just by being here.", "It is okay to need more rest than usual.", "I do not have to feel better right now.", "I can let someone help me carry this.", "I am loved, even when I cannot feel it.", "Water, food and rest are enough for today.", "I am not a burden for being sad.", "Allah is close to me when I am hurting.", "I give myself the tenderness I would give a hurting child.", "I do not have to carry tomorrow today.", "My tears are not a failure.", "I can be held by the people who love me.", "It is okay to say I am not okay.", "I let this heavy day be what it is, without blaming myself.", "I am worthy of comfort right now.", "I do not owe anyone a smile today.", "One slow breath is a good thing to do.", "I am allowed to rest my mind.", "The heaviness is not the whole of me.", "I will be kind to myself in the smallest ways.", "I do not have to understand why I feel this way.", "I deserve to be treated gently, by myself most of all.", "It is safe to feel this and still be here.", "Hard days end, and I will still be here.", "I forgive myself for everything I could not do today.", "I can lie down and be loved anyway.", "I do not need to earn rest.", "There is no deadline on healing.", "Reaching out is brave, not needy.", "I am worth the effort it takes to care for me.", "I can take this one moment at a time.", "Nothing is wrong with me for feeling this.", "Sadness is not a flaw in my character.", "I let go of the guilt for being tired.", "A warm drink and a quiet moment are enough care for now.", "I can be hurting and hopeful at the same time.", "I trust that help exists, and I am allowed to ask for it.", "I do not have to do this alone.", "I give myself permission to feel low without a reason.", "My feelings are valid, even the heavy ones.", "I am still me, underneath all of this.", "I do not have to be useful to be loved.", "The only thing I must do is keep being gentle.", "It is okay to close my eyes and rest.", "I have survived every hard day so far.", "I am doing the best I can with very little energy.", "This moment will pass, and I can meet the next one softly.", "I am worthy of rest, comfort and care.", "I forgive myself for not being okay.", "I do not need to push through. I can soften.", "There is room for my pain, and room for my healing.", "I am held by a mercy bigger than this pain.", "It is brave to stay when it hurts.", "I will speak to myself softly tonight.", "I can let the day end, even if I did not do much.", "I am cared for, and I can let myself be."], "2": ["Low days are part of the journey, not the end of it.", "I can do one small thing, and that is enough.", "I am not lazy. I am tired in a way that is real.", "I let go of comparing myself to my best days.", "It is okay to move slowly today.", "My low mood is not a measure of my worth.", "I do not have to feel motivated to take a small step.", "One small action can shift how I feel.", "I am allowed to go at my own pace.", "I speak to myself with patience today.", "I do not need a reason to feel low.", "I am still a good person on days I do little.", "I can start with just five minutes.", "I forgive myself for the things I put off.", "I am doing better than my mind tells me.", "This low mood is temporary, even when it feels permanent.", "I deserve a little care today: water, food, light.", "It is enough to try, even if it is not perfect.", "I can step outside for a minute of fresh air.", "I do not have to explain my low days to be understood.", "I am allowed to rest and begin again.", "I choose one kind thing to do for myself.", "My efforts count, even when they are small.", "I can reach out to one person today.", "I am stronger than I feel right now.", "My thoughts are not always facts, especially on low days.", "I do not have to do everything, only something.", "I give myself credit for showing up.", "Today I will ask for what I need.", "I let myself be a beginner at feeling better.", "I am not behind in life. I am healing.", "A little progress is still progress.", "I do not have to be cheerful to be accepted.", "I let myself be exactly where I am today.", "I can do hard things in small pieces.", "I deserve the same compassion I give others.", "Low energy is not a lack of character.", "I trust that my mood can lift again.", "I do not need to be productive to be worthy.", "My body needs gentleness, and I can give it.", "I do one thing, then I rest, and that is a good day.", "I can feel low and still hope.", "I release the pressure to feel better quickly.", "A short walk, a glass of water, a kind word: these count.", "I am proud of myself for continuing.", "I choose to be on my own side today.", "I do not owe the world a perfect version of me.", "I will notice one thing that is okay today.", "I can cry, and still keep going gently.", "The voice of self-criticism is louder when I am low, and it is not right.", "I am learning that rest is part of recovery.", "I do not need to have it all figured out.", "Allah does not ask more of me than I can bear.", "I am enough for today.", "I let small joys in, even for a moment.", "I can take breaks without feeling guilty.", "There is nothing wrong with needing extra support.", "I give myself the grace of an ordinary, quiet day.", "My feelings change, and so will this one.", "I take care of myself the way I would care for someone I love.", "I can try again tomorrow without punishing myself today.", "I am worthy, even when I do not feel like it.", "I make room for gentleness today.", "I do not need to be at my best to be loved.", "It is brave to keep going on a low day.", "I am allowed to want more for myself.", "I will not let one low day define my week.", "Little by little, I am finding my way back.", "I acknowledge what I feel, and I treat it kindly.", "I can accept help and still be capable.", "Today I focus on what I can do, not what I cannot.", "I am slowly, gently getting through this."], "3": ["A steady day is a good day.", "I am grateful for the calm I feel.", "Ordinary days are worth protecting.", "I notice what is working in my life.", "I keep my routines gentle and steady.", "I am proud of how far I have come.", "I am allowed to simply be okay.", "I can enjoy today without expecting more.", "My small habits are building something good.", "I take care of myself, even when things are fine.", "I do not need a big day to feel proud.", "I pause and notice one thing I am thankful for.", "Today I keep the balance I have worked for.", "I am growing, even in quiet times.", "I give my body what it needs: sleep, food, daylight.", "I stay kind to myself on average days too.", "I welcome this steady feeling.", "I am not rushing. I am moving at the right pace.", "It is enough to have a calm, simple day.", "I use this steady time to look after my future self.", "I am allowed to enjoy small pleasures.", "I celebrate small wins today.", "My routines are an act of self-love.", "I am learning what keeps me balanced.", "I notice how far I have come since the hard days.", "I stay close to the people who lift me.", "I make space for rest, even on a good day.", "I am becoming gentler with myself.", "This is a good time to build small, kind habits.", "I trust myself to handle what comes.", "I treat myself with respect today.", "I do not need to be extraordinary. Being myself is plenty.", "I let peace be enough.", "I can plan something small to look forward to.", "I give thanks for what is steady and good.", "I take things one day at a time.", "I am worthy of calm days.", "Staying steady is a quiet strength.", "I listen to what I need, and I answer it.", "I allow myself to feel content.", "I remember to drink water, eat well and breathe deeply.", "I keep doing the little things that help me.", "I am enough, today and every day.", "Allah has given me blessings, and I can notice them today.", "I let go of worries that are not mine to hold today.", "I check in with myself kindly.", "I do what I can, and I leave the rest.", "I honour my own pace.", "I am building a life that feels safe and soft.", "I give myself credit for the effort behind a calm day.", "It is okay if nothing special happens today.", "I welcome rest, joy and routine in equal measure.", "I speak to myself with warmth.", "I stay present for the small moments.", "I trust that I can handle a hard day if it comes.", "My peace is worth protecting.", "I give myself permission to enjoy this moment.", "I am proud of the steadiness I have found.", "I choose small acts of care today.", "I can feel okay and still be growing.", "I thank myself for continuing to try.", "I take a moment to breathe and appreciate.", "I keep my heart open to good things.", "I set a small, kind goal for today.", "I let the day be simple.", "My progress is real, even when it is quiet.", "I look after my body and my mind with equal care.", "I notice the light in ordinary things.", "I stay gentle with myself as I move forward.", "I trust the process of my healing.", "I am safe, I am steady, I am enough.", "I carry today's calm into tomorrow."], "4": ["I allow myself to enjoy this good day fully.", "I deserve the happiness I feel.", "I do not have to feel guilty for feeling good.", "I notice this feeling and let it fill me up.", "Good days are real, and I let myself have them.", "I am grateful for this lightness.", "I am proud of myself for getting here.", "I share my joy with someone I love.", "I am worthy of good days.", "I let myself smile without explaining it.", "I remember this feeling for the harder days.", "I use this energy gently, not all at once.", "I celebrate how far I have come.", "I do something I enjoy today.", "My happiness does not need to be earned.", "I am allowed to laugh and feel light.", "I thank Allah for this good day.", "I take a moment to savour what feels good.", "I let myself feel proud.", "I can enjoy today without fearing tomorrow.", "A good mood is not just luck. It is part of me.", "I am allowed to feel joy, fully.", "I spread kindness, starting with myself.", "I enjoy small pleasures without apology.", "I notice three good things from today.", "I trust that good days will come again.", "I deserve rest as much on good days as on hard ones.", "My smile is real, and I let it stay.", "I am growing, and it shows.", "I celebrate my own effort.", "I let myself receive compliments warmly.", "I am worthy of love, joy and peace.", "I use today to do something kind for myself.", "I let the good moments sink in.", "I keep my routines, because they protect good days.", "I am happy to be me.", "I let gratitude fill my heart.", "I have a lot of love to give, and I give some to myself.", "I can enjoy a good day and still be gentle with myself.", "My good days are part of my story too.", "I dance, sing or laugh a little today.", "I let the sunshine in.", "I am proud of the little steps that brought me here.", "I accept this happiness with an open heart.", "I am allowed to want more joy.", "I reach out and share a good moment with someone.", "I am proud of my resilience.", "I store this feeling in my heart.", "Today I let myself shine a little.", "I remember who I am on my best days, and she is always me.", "I do not need to rush through this good day.", "I feel thankful for the people who care for me.", "I enjoy my own company today.", "I take a deep breath and feel how good this is.", "I savour my food, my tea and my time.", "I celebrate being alive today.", "I carry this lightness with me.", "I give myself credit for the good I did today.", "I believe in my ability to feel good again.", "I take time to do something I love.", "I am worth the good things coming my way.", "I am a gift to the people around me.", "I choose joy in small ways.", "My heart is open, and it feels good.", "I am proud of my own heart.", "I treat this good day as a gift.", "I can be happy and still care for myself.", "I allow good things to last.", "I rest in this peace.", "My happiness matters.", "I will carry this brightness into tomorrow.", "Alhamdulillah for this day, and for me."], "5": ["I enjoy this bright feeling and let it light up my day.", "I am excited about life, and that is wonderful.", "I use my energy with care, so it lasts.", "I remember to rest, even when I feel full of energy.", "I celebrate this wonderful day.", "I let myself feel bright, without holding back.", "I protect my sleep so my good days last.", "I share my sparkle with someone I love.", "I am proud of the joy I feel.", "I do something creative today.", "I let myself be proud and happy.", "I move my body in a way that feels fun.", "I let this brightness remind me of who I really am.", "I keep my routines, because they carry my joy.", "I thank Allah for this wonderful day.", "I am full of life and I welcome it.", "I do not rush. I let good things unfold.", "I enjoy this moment completely.", "I write down what makes me feel this alive.", "I am allowed to feel amazing.", "I stay grounded and still shine.", "I choose to spread kindness today.", "My energy is a gift, and I spend it wisely.", "I eat, drink and rest, even when I feel unstoppable.", "I am free to feel happy without a reason.", "I celebrate my own beauty and strength.", "I let this day be a memory I can return to.", "I am excited about what I can create.", "I carry hope with me.", "I treat myself to something I truly enjoy.", "I feel gratitude from head to toe.", "I let joy move through me.", "I take a moment to breathe and appreciate this.", "I recognise how far I have come.", "I do not need to prove anything. I just enjoy.", "I am a bright light, and I can also rest.", "I am thankful for my body, which carries me.", "I allow myself to dream a little.", "I enjoy my own happiness, and I let others share it.", "I am proud of the person I am becoming.", "I plan one small, lovely thing for tomorrow.", "I listen to my body so my energy stays steady.", "I welcome this wave of joy.", "I keep my promises to myself, even on high-energy days.", "I do one thing at a time, and I enjoy each of them.", "I let people love me in this moment.", "I give thanks for every small bright thing.", "I am proud to be alive today.", "I let my laughter fill the room.", "I save some of today's energy for tomorrow.", "I notice how good it feels to feel good.", "I trust myself to keep my balance.", "I smile at myself in the mirror.", "I let my heart celebrate.", "I take a photo or a note so I can remember this day.", "I enjoy what I have, right here, right now.", "I allow myself to be seen as I am.", "I make today a happy page in my story.", "I share kind words with someone who needs them.", "I stay gentle with myself even in joy.", "I am radiant, and I will rest well tonight.", "I sleep well so I can wake up well.", "I honour this feeling with gratitude.", "I am blessed, and I know it.", "I use this energy for something that matters to me.", "I am so glad to be me today.", "I give myself a big hug in my heart.", "I hold my joy close and share it freely.", "I believe in good days, and today is one.", "I let today's light stay with me tonight.", "I thank myself for every step that led here.", "Alhamdulillah, my heart is full today."]};
+
+/* ---------- VOICE (read aloud) ---------- */
+let spkId=0;
+function stopSpeak(){spkId++;try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel()}catch(e){}ui.speaking=false}
+function pickVoice(){try{const v=(speechSynthesis.getVoices()||[]).filter(x=>/^en/i.test(x.lang));return v.find(x=>/google uk english female|google us english|female|samantha|karen|moira|serena|libby|sonia|jenny|aria/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v[0]||null}catch(e){return null}}
+function speak(text){
+  if(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined'){toast('Reading aloud is not available on this phone.');return}
+  stopSpeak();const id=++spkId;
+  const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
+  u.rate=.8;u.pitch=.95;u.volume=1;
+  u.onend=u.onerror=()=>{if(id===spkId){ui.speaking=false;render()}};
+  ui.speaking=true;ui.spkMood=peek().mood;
+  try{speechSynthesis.speak(u)}catch(e){ui.speaking=false;toast('Reading aloud did not start.')}
+}
+function moodSpeech(){const d=peek();if(!d.mood)return '';const r=MR[d.mood];const mv=(MV[d.mood]||[])[d.mv||0]||[r.t,r.x];return (mv[0]+' ... '+mv[1]).replace('{n}',nm()).replace('{n}',nm())}
 function affNow(){const n=new Date();const doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);const mo=peek().mood;const L=(mo&&AFFM[mo])||AFF;return [0,1,2].map(i=>L[(doy*3+i)%L.length])}
+
+/* ---------- MOOD FLOW (inline exercises) ---------- */
+const FLOW={1:['breath','ground','tasks','wins'],2:['steps','thought','wins'],3:['journal'],4:['journal'],5:['journal']};
+const CHIPS=['Good sleep','Family time','Salah or Quran','Fresh air','Someone kind','Got something done','Good food','Rest'];
+const GROUND=['Name 5 things you can see.','Name 4 things you can feel or touch.','Name 3 things you can hear.','Name 2 things you can smell.','Name 1 thing you can taste, or one kind thing about yourself.','Feel your feet on the floor. Take one slow breath. Well done.'];
+const EXN={tasks:'3 tiny tasks',breath:'Breathing',ground:'5-4-3-2-1',steps:'Tiny step',thought:'Thought check',wins:'Small wins',journal:'Journal note'};
+function flowTail(m){return m<=1?"Let's try three small things together, only if you want to.":m===2?"Let's try two small things that can lift the day a little.":m===3?"What is one thing that went fine today, or helped a little?":m===4?"What made today good? Write it down, so you can have more of it.":"What made today bright? Write it down, so next time you know what helps."}
+function flowEnd(m){return m<=2?'You did something kind for yourself today. That is enough for now.':m===3?'Saved. Thank you for sharing your day.':'Saved. Now you know what helped, and you can bring more of it.'}
+function stepPicks(){const n=new Date(),doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);return ['Body','Home','People'].map((c,k)=>STEPS[c][(doy+k)%STEPS[c].length])}
+function flowSpeech(){
+  const f=ui.flow,d=peek();if(!f||!d.mood)return '';
+  const r=MR[d.mood],mv=(MV[d.mood]||[])[d.mv||0]||[r.t,r.x];
+  if(f.st==='intro')return (mv[0]+' ... '+flowTail(d.mood)).replace('{n}',nm());
+  if(f.st==='end')return flowEnd(d.mood);
+  const id=FLOW[d.mood][f.i];
+  if(id==='tasks')return 'Only three small things. Drink some water. Eat something. Do one small thing for yourself. That is enough.';
+  if(id==='breath')return 'Breathe in for four. Hold for four. Breathe out slowly for six. Press start when you are ready.';
+  if(id==='ground')return GROUND[ui.gr];
+  if(id==='wins')return 'Look at what you have already done today. Tap anything that is true. Every small thing counts.';
+  if(id==='steps')return 'Choose one small thing, so small it is almost easy.';
+  if(id==='thought')return 'Write the harsh thought. Then write what you would say to a friend. Then a kinder thought.';
+  return '';
+}
+function exHtml(id){
+  if(id==='tasks'){const d=peek(),ht=d.ht||[false,false,false];return `<p class="big">Only three small things. That is enough.</p><div style="display:flex;flex-direction:column;gap:8px">${HARD.map((t,i)=>`<button class="item" data-act="hardtask" data-i="${i}" data-fk="ht${i}" aria-pressed="${!!ht[i]}" style="${ht[i]?'background:var(--violet);color:#fff;border-color:var(--violet)':''}"><span>${t}</span><span class="check" style="${ht[i]?'':'background:#fff'}">${ht[i]?CHECK:''}</span></button>`).join('')}</div><p class="small">Nothing else is needed today. Resting is okay too.</p>`}
+  if(id==='wins'){const d=peek(),wins=d.wins||[];const all=BASE_WINS.concat(S.custom.map(c=>[c.id,c.label]));return `<p class="big">Look at what you have already done today.</p><p class="small">Tap anything that is true. Every small thing counts.</p><div class="chips">${all.map(w=>{const on=wins.includes(w[0]);return `<button class="chip ${on?'on':''}" data-act="win" data-id="${esc(w[0])}" data-fk="fw-${esc(w[0])}" aria-pressed="${on}">${on?'<span class="check">'+CHECK+'</span>':''}${esc(w[1])}</button>`}).join('')}</div>`}
+  if(id==='breath'){const b=ui.br||{phase:'Ready when you are.',cls:'',running:false};return `<p class="small">In for 4, hold for 4, out for 6. A long breath out helps your body settle.</p><div id="bCircle" class="bring ${b.cls||''}"><span id="bLabel" aria-live="polite">${b.phase}</span></div><button class="btn small ghost" data-act="breathgo" data-fk="bgo">${b.running?'Pause':'Start (about one minute)'}</button>`}
+  if(id==='ground')return `<p class="big" aria-live="polite">${GROUND[ui.gr]}</p><p class="small">${ui.gr<5?'Step '+(ui.gr+1)+' of 5':''}</p><div class="btnrow"><button class="btn small ghost" data-act="grback" ${ui.gr===0?'disabled':''}>Back</button><button class="btn small ghost" data-act="grnext" ${ui.gr>=5?'disabled':''}>Next</button></div>`;
+  if(id==='steps'){const add=(ui.flow&&ui.flow.added)||[];return `<p class="big">Pick something so small it is almost easy.</p><div style="display:flex;flex-direction:column;gap:8px">${stepPicks().map(t=>`<button class="item" data-act="fstep" data-a="${esc(t)}" data-fk="fs-${esc(t)}" aria-pressed="${add.includes(t)}">${esc(t)}<span aria-hidden="true">${add.includes(t)?'✓':'＋'}</span></button>`).join('')}</div><p class="small">What you pick is added to Small wins, to tick later.</p>`}
+  if(id==='thought')return `<p class="big">Look at the thought, not the fact.</p><label for="tcA"><b>1. The harsh thought</b></label><textarea id="tcA" style="min-height:64px" placeholder="For example: I'm failing everyone">${esc(ui.tc.a)}</textarea><label for="tcB"><b>2. What would I say to a friend?</b></label><textarea id="tcB" style="min-height:64px">${esc(ui.tc.b)}</textarea><label for="tcC"><b>3. A kinder thought</b></label><textarea id="tcC" style="min-height:64px">${esc(ui.tc.c)}</textarea><p class="small">Saved in your Journal when you finish.</p>`;
+  return '';
+}
+function vFlow(d){
+  const f=ui.flow;if(!f||!d.mood||f.mood!==d.mood)return '';
+  const m=MOODS[d.mood-1],r=MR[d.mood],mv=(MV[d.mood]||[])[d.mv||0]||[r.t,r.x],ids=FLOW[d.mood];
+  const say=`<button class="btn white small" data-act="listen" data-fk="listen" style="align-self:flex-start" aria-pressed="${!!ui.speaking}">${ui.speaking?'■ Stop':'🔊 Listen'}</button>`;
+  const wrap=b=>`<section class="card say flow" style="background:${m.bg};border-color:transparent" aria-live="polite">${say}${b}</section>`;
+  if(f.st==='intro'){
+    if(ids[0]==='journal')return wrap(`<p class="big">${mv[0].replace('{n}',nm())}</p><p>${flowTail(d.mood)}</p><textarea id="flowNote" style="min-height:90px" placeholder="Write here, or use the microphone on your keyboard…" aria-label="Write about today">${esc(f.note||'')}</textarea><p class="small">Or tap what fits:</p><div class="chips">${CHIPS.map(c=>`<button class="chip" data-act="fchip" data-a="${esc(c)}" data-fk="fc-${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="btnrow"><button class="btn small" data-act="fsave" data-fk="fsave">Save to my Journal</button><button class="btn small ghost" data-act="fclose">Not now</button></div>`);
+    return wrap(`<p class="big">${mv[0].replace('{n}',nm())}</p><p>${flowTail(d.mood)}</p><div class="btnrow"><button class="btn small" data-act="fstart" data-fk="fstart">Let's try</button><button class="btn small ghost" data-act="fclose">Not now</button></div>`);
+  }
+  if(f.st==='ex'){
+    const id=ids[f.i],n=ids.length;
+    return wrap(`<p class="small" style="font-weight:800">Exercise ${f.i+1} of ${n}: ${EXN[id]}</p>${exHtml(id)}<button class="btn" data-act="fnext" data-fk="fnext">${f.i<n-1?'Finish · next exercise':'Finish'}</button>`);
+  }
+  if(f.st==='crisis')return wrap(`${crisisCard()}<button class="btn small ghost" data-act="fclose">Close</button>`);
+  return wrap(`<p class="big">Well done 💜</p><p>${flowEnd(d.mood)}</p>${d.mood<=2?`<p class="why"><b>Why this helps:</b> ${r.w}</p>`:''}${d.mood>=4&&f.last?`<button class="btn small ghost" data-act="ftomorrow" data-fk="ftom">${f.tom?'Added to tomorrow ✓':'Do more of this tomorrow'}</button>`:''}<button class="btn small" data-act="fclose" data-fk="fdone">Done</button>`);
+}
 function vHome(){
   const d=peek();
   if(d.hard)return vHard(d);
   const h=new Date().getHours();
-  const hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const hi=h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const date=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  const moods=MOODS.map((m,i)=>`<button class="mood ${d.mood===i+1?'on':''}" style="background:${m.bg}" data-act="mood" data-v="${i+1}" data-fk="mood${i+1}" aria-pressed="${d.mood===i+1}"><span class="e" aria-hidden="true">${m.e}</span>${m.l}</button>`).join('');
-  let resp='';
-  if(d.mood){
-    const r=MR[d.mood],m=MOODS[d.mood-1];
-    const mv=(MV[d.mood]||[])[d.mv||0]||[r.t,r.x];resp=`<section class="card say" style="background:${m.bg};border-color:transparent" aria-live="polite"><p class="big">${mv[0].replace('{n}',nm())}</p><p>${mv[1]}</p><p class="why"><b>Why this helps:</b> ${r.w}</p><div class="btnrow">${r.a.map(a=>`<button class="btn small" data-act="${a[1]}" data-a="${a[2]||''}" data-tab="${a[2]||''}">${a[0]}</button>`).join('')}</div></section>`;
-    if(d.mood<=2){
-      const wh=d.why!=null?WHY[d.why]:null;
-      resp+=`<section class="card sky"><h2>What is weighing on you most?</h2><div class="chips">${WHY.map((w,i)=>`<button class="chip ${d.why===i?'on':''}" data-act="why" data-v="${i}" data-fk="why${i}" aria-pressed="${d.why===i}">${w.l}</button>`).join('')}</div>${wh?`<div class="say" aria-live="polite"><p>${wh.t}</p><p class="why"><b>Why this helps:</b> ${wh.w}</p><div class="btnrow"><button class="btn small" data-act="${wh.a[1]}" data-a="${wh.a[2]||''}" data-tab="${wh.a[2]||''}">${wh.a[0]}</button></div></div>`:''}</section>`;
-    }
-  }
-  const tips=[];
-  if(d.sleep!=null&&d.sleep<6)tips.push('Short night. Today try daylight within an hour of waking, caffeine only in the morning, and a regular bedtime tonight. If poor sleep goes on for weeks, tell your doctor.');
-  if(d.sleep!=null&&d.sleep>9)tips.push('Long sleep can come with low mood. A steady wake-up time, then daylight and a short walk, can help.');
-  if(d.energy!=null&&d.energy<=2)tips.push('Low energy: lower the bar. One five-minute task, then rest without guilt. Energy often follows action.');
-  if(d.func!=null&&d.func<=2)tips.push('A limited day is information, not failure. Keep tomorrow to three things.');
-  const en=[1,2,3,4,5].map(v=>`<button class="seg ${d.energy>=v?'on':''}" data-act="energy" data-v="${v}" data-fk="en${v}" aria-label="Energy ${v} of 5" aria-pressed="${d.energy===v}">${v}</button>`).join('');
-  const fn=FUNC.map((t,i)=>`<button class="opt ${d.func===i+1?'on':''}" data-act="func" data-v="${i+1}" data-fk="fn${i+1}" aria-pressed="${d.func===i+1}">${t}</button>`).join('');
-  const wins=d.wins||[];
-  const all=BASE_WINS.concat(S.custom.map(c=>[c.id,c.label]));
-  const wc=all.map(w=>{const on=wins.includes(w[0]);return `<button class="chip ${on?'on':''}" data-act="win" data-id="${esc(w[0])}" data-fk="w-${esc(w[0])}" aria-pressed="${on}">${on?'<span class="check">'+CHECK+'</span>':''}${esc(w[1])}</button>`}).join('');
-  return `<section class="hero"><p class="small">${hi} · ${date}</p><h1>Hi ${nm()} 🌸</h1><p>How is your day?</p></section>
-
-  <section class="card"><div class="grid5">${moods}</div></section>
-  ${resp}
-  <section class="card" style="background:linear-gradient(135deg,#FFE3EC,#E6DAFF);border-color:transparent;text-align:center"><p class="small" style="font-weight:800;letter-spacing:.04em">READ THESE TODAY 💜</p>${affNow().map(t=>`<p style="font-size:19px;line-height:28px;font-weight:800;color:#3A2A8A;margin:6px 0">${esc(t)}</p>`).join('')}<button class="btn small" data-act="affread" data-fk="affread" aria-pressed="${!!d.affread}" style="align-self:center;${d.affread?'background:var(--violet);color:#fff':''}">${d.affread?'I read them ✓':'I read them'}</button></section>
-  <section class="card mint"><h2>Body and day</h2>
-    <div class="row"><h3>Sleep last night</h3><div class="step"><button data-act="sleep" data-d="-0.5" data-fk="sm" aria-label="Less sleep">−</button><span class="val">${d.sleep==null?'–':d.sleep+' h'}</span><button data-act="sleep" data-d="0.5" data-fk="sp" aria-label="More sleep">+</button></div></div>
-    <h3>Energy <span class="small">(1 low, 5 high)</span></h3><div class="grid5">${en}</div>
-    <h3>How much did you manage today?</h3><div class="grid2">${fn}</div>
-    ${tips.map(t=>`<p class="tip" aria-live="polite">${t}</p>`).join('')}</section>
-  <section class="card butter"><h2>Small wins today</h2><p class="small">Tap what you did. Every one counts, however small.</p><div class="chips">${wc}</div>${homePlan()}<div class="row" style="gap:8px"><input type="text" id="winInput" maxlength="40" placeholder="Add your own…" aria-label="Add your own small win"><button class="btn small" data-act="addwin" style="flex-shrink:0">Add</button></div></section>
-  ${raniaCard()}`;
+  const line=h<12?'A new day. Take it gently.':h<18?'Be kind to yourself this afternoon.':'The day is almost done. You made it here.';
+  const moods=MOODS.map((m,i)=>`<button class="mood ${d.mood===i+1&&!ui.hidesel?'on':''}" style="background:${m.bg}" data-act="mood" data-v="${i+1}" data-fk="mood${i+1}" aria-pressed="${d.mood===i+1&&!ui.hidesel}"><span class="e" aria-hidden="true">${m.e}</span>${m.l}</button>`).join('');
+  const af=affNow()[0];
+  const nw=(d.wins||[]).length;
+  const any=(!ui.flow&&d.mood&&d.mood<=2)?`<button class="anytime" data-act="freopen" data-fk="freopen">Easy steps with me, anytime 💜</button>`:'';
+  return `<section class="welcome"><p class="small">${date}</p><h1>${hi}, ${nm()} 🌸</h1><p class="lead">${line}</p><p class="ask">How are you feeling right now?</p><div class="grid5" style="margin-top:12px">${moods}</div></section>
+  ${vFlow(d)}${any}
+  <section class="aff" aria-label="Today's reminder"><p class="lab">A reminder for today</p><p class="q">${esc(af)}</p><button class="heart ${d.affread?'on':''}" data-act="affread" data-fk="affread" aria-pressed="${!!d.affread}" aria-label="${d.affread?'Marked as read':'Mark as read'}">${d.affread?'💜 Read':'🤍 Tap when you have read it'}</button></section>
+  <button class="winsline" data-act="openwins" data-fk="openwins"><span>⭐ Small wins today: <b>${nw}</b>${nw?' ✓':''}</span><span aria-hidden="true">→</span></button>`;
 }
 function vHard(d){
   const ht=d.ht||[false,false,false];const n=ht.filter(Boolean).length;
   const msg=n===0?'Nothing else is needed today. Resting is okay too.':n<3?'That counts. Thank you for looking after yourself.':'That is more than enough. Well done. Rest now.';
   const tasks=HARD.map((t,i)=>`<button class="hardtask ${ht[i]?'on':''}" data-act="hardtask" data-i="${i}" data-fk="ht${i}" aria-pressed="${!!ht[i]}"><span class="check">${ht[i]?CHECK:''}</span><span>${t}</span></button>`).join('');
-  return `<div style="height:6px"></div><h1 style="font-size:36px;line-height:42px;color:#3A2A8A">Today, let's make things easier, ${nm()}.</h1><p class="sub">Only three small things. That is enough.</p><p class="sub" style="font-weight:800;color:#3A2A8A">${esc(affNow()[0])}</p>${tasks}<p class="sub" style="padding:4px 4px 0" aria-live="polite">${msg}</p><div style="flex:1;min-height:12px"></div><div class="btnrow"><button class="btn white" data-act="tool" data-a="breath">Breathe with me</button><button class="btn white" data-act="tab" data-tab="notes">Write or talk</button></div><button class="btn ghost" style="border-color:#3A2A8A;color:#3A2A8A" data-act="hard-off">I feel okay now</button>`;
+  return `<button class="btn ghost small" style="align-self:flex-start;border-color:#3A2A8A;color:#3A2A8A" data-act="hard-off" data-fk="hardback">← Back to Home</button><div style="height:6px"></div><h1 style="font-size:36px;line-height:42px;color:#3A2A8A">Today, let's make things easier, ${nm()}.</h1><p class="sub">Only three small things. That is enough.</p><p class="sub" style="font-weight:800;color:#3A2A8A">${esc(affNow()[0])}</p>${tasks}<p class="sub" style="padding:4px 4px 0" aria-live="polite">${msg}</p><div style="flex:1;min-height:12px"></div><div class="btnrow"><button class="btn white" data-act="tool" data-a="breath">Breathe with me</button><button class="btn white" data-act="tab" data-tab="notes">Write or talk</button></div><button class="btn ghost" style="border-color:#3A2A8A;color:#3A2A8A" data-act="hard-off">I feel okay now</button>`;
 }
 
 /* ---------- NOTES ---------- */
@@ -249,9 +317,9 @@ function localReply(text){for(const t of THEMES){if(t.re.test(text))return{text:
 function micLabel(){return ui.listening?'Listening… tap to stop':'Tap and talk'}
 function vNotesMain(){
   const old=S.notes.map(n=>`<article class="note"><span class="small" style="font-weight:800">${fmtTs(n.ts)}</span><p class="t">${esc(n.text)}</p>${n.crisis?crisisCard():''}${n.reply?`<div class="reply"><h3>A reply for you</h3><p>${esc(n.reply)}</p></div>`:''}<button class="link" data-act="delnote" data-id="${esc(n.id)}">Delete this note</button></article>`).join('');
-  const msgs=(S.chat||[]).map(m=>m.role==='me'
+  const msgs=(S.chat||[]).map((m,i)=>m.role==='me'
     ?`<div style="align-self:flex-end;max-width:86%;background:var(--violet);color:#fff;border-radius:20px 20px 6px 20px;padding:10px 14px;font-size:16px;line-height:23px;white-space:pre-wrap">${esc(m.text)}</div>`
-    :`<div style="align-self:flex-start;max-width:90%"><div style="background:#fff;border:2px solid var(--line);border-radius:20px 20px 20px 6px;padding:10px 14px;font-size:16px;line-height:23px;white-space:pre-wrap">${esc(m.text)}</div>${m.crisis?crisisCard():''}<span class="small">${esc(m.by||'')}</span></div>`).join('');
+    :`<div style="align-self:flex-start;max-width:90%"><div style="background:#fff;border:2px solid var(--line);border-radius:20px 20px 20px 6px;padding:10px 14px;font-size:16px;line-height:23px;white-space:pre-wrap">${esc(m.text)}</div>${m.crisis?crisisCard():''}<span class="small">${esc(m.by||'')}</span> <button class="link" data-act="chatlisten" data-i="${i}" data-fk="cl-${i}">🔊 Listen</button></div>`).join('');
   const typing=ui.busy==='chat'?`<div style="align-self:flex-start;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 14px" aria-live="polite">Typing…</div>`:'';
   const mic=dict?`<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button id="micBtn" class="mic ${ui.listening?'rec':''}" data-act="mic" aria-label="${micLabel()}" style="width:64px;height:64px">${MICSVG}</button><span id="micTxt" class="small" style="font-weight:800">${micLabel()}</span></div>`:'';
   const ai=smp?`<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:19px;color:var(--muted)"><input type="checkbox" id="aiSwitch" ${S.ai?'checked':''} style="width:22px;height:22px;flex-shrink:0;accent-color:#5B3FD6"><span>Chat with Claude, an AI companion. Only what you write here is sent, when you tap Send.</span></label>`:'';
@@ -283,30 +351,69 @@ function homePlan(){const T=dkey(),P=(S.plans||{})[T],Q=(S.plans||{})[tkey()];le
 function tkey(){const d=new Date();d.setDate(d.getDate()+1);return dkey(d)}
 function ens(k){S.plans=S.plans||{};return S.plans[k]=S.plans[k]||{top:['','',''],td:[false,false,false],items:[],nice:''}}
 function fmtTs(ts){return esc(new Date(ts).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}
-function vDump(){
-  const list=(S.dumps||[]).map(n=>{const mo=(S.days[dkey(new Date(n.ts))]||{}).mood;const em=mo?MOODS[mo-1].e:'📝';const open=ui.dopen===n.id;const ask=ui.ddel===n.id;return `<article class="note"><div style="display:flex;gap:8px;align-items:stretch"><button class="item" style="flex:1" data-act="dumpopen" data-id="${esc(n.id)}" data-fk="do-${esc(n.id)}" aria-expanded="${open}"><span style="display:flex;align-items:center;gap:12px"><span style="font-size:30px" aria-hidden="true">${em}</span><span>${fmtTs(n.ts)}<br><span class="small">${open?'Tap to close':'Tap to open'}</span></span></span></button><button class="btn small" style="flex-shrink:0;min-width:84px;${ask?'background:#C0392B;color:#fff':'background:#fff;color:#C0392B;border:2px solid #C0392B'}" data-act="${ask?'dumpdel':'dumpask'}" data-id="${esc(n.id)}" data-fk="dd-${esc(n.id)}">${ask?'Sure?':'Delete'}</button></div>${open?`<p class="t">${esc(n.text)}</p>`:''}</article>`}).join('');
-  return `<section class="card butter"><h2>Brain dump</h2><p class="small">Put everything that is in your head here, in any order. Worries, to-dos, random thoughts. Messy is fine. Nobody is grading this.</p><textarea id="dumpText" aria-label="Brain dump" placeholder="Everything on my mind…" style="min-height:160px">${esc(ui.dump)}</textarea><p class="small" style="text-align:center">To talk instead of typing, tap the microphone on your keyboard, next to the space bar.</p><button class="btn" data-act="dumpsave">Save my brain dump</button></section>
-  <h2 style="padding:4px 4px 0">Saved brain dumps</h2>${list||'<p class="small" style="padding:0 4px">Nothing here yet.</p>'}`;
+/* ---------- JOURNAL: three folders ---------- */
+const JF={dump:{name:'My Brain Dumps',desc:'Everything on your mind, in any order.',em:'🧠',cls:'butter',newl:'＋ New brain dump'},notes:{name:'Saved Notes',desc:'Notes you wrote, and your thought checks.',em:'📒',cls:'lilac',newl:'＋ Write or talk'},plans:{name:'My Plans',desc:'Plans for tomorrow and the days after.',em:'🌙',cls:'sky',newl:'＋ Plan tomorrow'}};
+function planHas(P){return !!P&&((P.top||[]).some(t=>(t||'').trim())||(P.items||[]).length>0||(P.nice||'').trim().length>0)}
+function dShort(ts){return new Date(ts).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+function jEntries(k){
+  if(k==='plans')return Object.keys(S.plans||{}).filter(x=>planHas(S.plans[x])).map(x=>{const P=S.plans[x],ts=new Date(x+'T12:00:00').getTime();const prev=(P.top||[]).filter(t=>t.trim()).concat((P.items||[]).map(i=>i.t)).join(' · ')||P.nice||'';return {id:x,ts,title:'Plan for '+dShort(ts),text:'',prev:prev.slice(0,110),em:'🌙',time:false,raw:P}}).sort((p,q)=>q.ts-p.ts);
+  const arr=k==='dump'?(S.dumps||[]):(S.notes||[]);
+  return arr.map(n=>{const mo=peek(dkey(new Date(n.ts))).mood;const base=k==='dump'?'Brain dump':/^Thought check/.test(n.text||'')?'Thought check':'Note';return {id:n.id,ts:n.ts,title:(n.title||'').trim()||(base+' · '+dShort(n.ts)),text:n.text||'',prev:(n.text||'').replace(/\s+/g,' ').slice(0,110),em:mo?MOODS[mo-1].e:(k==='dump'?'📝':'📒'),time:true,raw:n}}).sort((p,q)=>q.ts-p.ts);
 }
-function vTomorrow(){
-  const tk=tkey(),T=dkey(),P=ens(tk),TP=(S.plans||{})[T];
+function jBackBtn(label){return `<button class="btn ghost small" data-act="jback" data-fk="jback" style="align-self:flex-start">← ${label}</button>`}
+function jBack(){stopSpeak();if(ui.jed){ui.jed=false}else if(ui.je){ui.je=null;ui.jdel=null}else ui.jf=null;render();window.scrollTo(0,0)}
+function vPlanToday(){
+  const T=dkey(),TP=(S.plans||{})[T];if(!TP)return '';
   const tick=(on,act,k,i,txt)=>`<button class="item" style="${on?'background:var(--violet);color:#fff;border-color:var(--violet)':''}" data-act="${act}" data-k="${k}" data-i="${i}" data-fk="${act}-${k}-${i}" aria-pressed="${on}"><span>${esc(txt)}</span><span class="check" style="${on?'':'background:#fff'}">${on?CHECK:''}</span></button>`;
-  let today='';
-  if(TP){const tops=TP.top.map((t,i)=>t.trim()?tick(!!TP.td[i],'tmtop',T,i,t):'').join('');const its=TP.items.map((it,i)=>tick(it.done,'tmtoggle',T,i,it.t)).join('');
-    if(tops||its||(TP.nice||'').trim())today=`<section class="card mint"><h2>Today's plan</h2><p class="small">You prepared this yesterday. Tap what you have done.</p><div style="display:flex;flex-direction:column;gap:8px">${tops}${its}</div>${(TP.nice||'').trim()?`<p style="font-weight:800">Looking forward to: ${esc(TP.nice)}</p>`:''}</section>`}
+  const tops=TP.top.map((t,i)=>t.trim()?tick(!!TP.td[i],'tmtop',T,i,t):'').join(''),its=TP.items.map((it,i)=>tick(it.done,'tmtoggle',T,i,it.t)).join('');
+  if(!(tops||its||(TP.nice||'').trim()))return '';
+  return `<section class="card mint"><h2>Today's plan</h2><p class="small">You prepared this earlier. Tap what you have done.</p><div style="display:flex;flex-direction:column;gap:8px">${tops}${its}</div>${(TP.nice||'').trim()?`<p style="font-weight:800">Looking forward to: ${esc(TP.nice)}</p>`:''}</section>`;
+}
+function vPlanEditor(tk){
+  const P=ens(tk);
   const ins=[0,1,2].map(i=>`<input type="text" id="tmTop${i}" maxlength="80" value="${esc(P.top[i]||'')}" placeholder="${i+1}." aria-label="Important thing ${i+1}">`).join('');
   const items=P.items.map((it,i)=>`<div class="row" style="gap:8px"><span style="font-weight:700">${esc(it.t)}</span><button class="link" data-act="tmdel" data-k="${tk}" data-i="${i}" data-fk="tmdel-${i}">Remove</button></div>`).join('');
-  return `${today}<section class="card sky"><h2>Prepare your brain for tomorrow</h2><p class="small">Write it down now, so your mind can rest tonight.</p>
+  return `<section class="card sky"><h2>Plan for ${esc(dShort(new Date(tk+'T12:00:00').getTime()))}</h2><p class="small">Write it down now, so your mind can rest.</p>
   <p style="font-weight:800;margin:6px 0 0">The 3 most important things</p><div style="display:flex;flex-direction:column;gap:8px">${ins}</div>
   <p style="font-weight:800;margin:10px 0 0">Do not forget</p>${items||'<p class="small">Nothing added yet.</p>'}<div class="row" style="gap:8px"><input type="text" id="tmItem" maxlength="80" placeholder="Add something…" aria-label="Add something not to forget"><button class="btn small" data-act="tmadd" data-k="${tk}" style="flex-shrink:0">Add</button></div>
   <p style="font-weight:800;margin:10px 0 0">One thing I am looking forward to</p><input type="text" id="tmNice" maxlength="80" value="${esc(P.nice||'')}" placeholder="Something nice…" aria-label="Something I am looking forward to">
-  <p class="small" style="text-align:center;margin-top:8px">It is saved as you type. Tomorrow-you has a plan, so you can rest now. 🌙</p></section>`;
+  <p class="small" style="text-align:center;margin-top:8px">It is saved as you type. 🌙</p></section>`;
+}
+function vJHome(){
+  const cnt={dump:jEntries('dump').length,notes:jEntries('notes').length,plans:jEntries('plans').length};
+  return `<section class="hero" style="background:linear-gradient(135deg,#B23AB0,#E0577F)"><h1>Journal</h1><p>Your private space.</p></section>
+  <div class="folders">${['dump','notes','plans'].map(k=>{const F=JF[k];return `<button class="folder card ${F.cls}" data-act="jopen" data-f="${k}" data-fk="jf-${k}"><span class="fe" aria-hidden="true">${F.em}</span><span class="ft"><b>${F.name}</b><span class="small" style="color:#4A4263">${F.desc}</span></span><span class="cnt" aria-label="${cnt[k]} saved">${cnt[k]}</span></button>`}).join('')}</div>${raniaCard()}`;
+}
+function vJList(k){
+  const F=JF[k],E=jEntries(k);
+  const list=E.map(e=>`<button class="entry" data-act="jentry" data-id="${esc(e.id)}" data-fk="je-${esc(e.id)}"><span class="em" aria-hidden="true">${e.em}</span><span class="eb"><b class="ttl">${esc(e.title)}</b><span class="pv">${esc(e.prev)}</span><span class="small">${e.time?fmtTs(e.ts):esc(dShort(e.ts))}</span></span></button>`).join('');
+  return `${jBackBtn('Journal')}<h1 style="margin-top:4px">${F.name}</h1><p class="sub">${F.desc}</p><button class="btn" data-act="jnew" data-fk="jnew">${F.newl}</button>${k==='plans'?vPlanToday():''}<div style="display:flex;flex-direction:column;gap:10px">${list||'<p class="small" style="padding:0 4px">Nothing here yet.</p>'}</div>`;
+}
+function vJNew(k){
+  const F=JF[k];
+  if(k==='dump')return `${jBackBtn(F.name)}<section class="card butter"><h2>New brain dump</h2><p class="small">Put everything that is in your head here, in any order. Messy is fine. Nobody is grading this.</p><input type="text" id="jTitle" maxlength="60" placeholder="Title (optional)" value="${esc(ui.jtitle||'')}" aria-label="Title, optional"><textarea id="dumpText" aria-label="Brain dump" placeholder="Everything on my mind…" style="min-height:160px">${esc(ui.dump)}</textarea><p class="small" style="text-align:center">To talk instead of typing, tap the microphone on your keyboard, next to the space bar.</p><button class="btn" data-act="dumpsave">Save my brain dump</button></section>`;
+  if(k==='notes')return `${jBackBtn(F.name)}${vNotesMain()}`;
+  return `${jBackBtn(F.name)}${vPlanEditor(ui.pk||tkey())}<button class="btn" data-act="jback">Done</button>`;
+}
+function vJEntry(k,id){
+  const F=JF[k],e=jEntries(k).find(x=>x.id===id);
+  if(!e){ui.je=null;return vJList(k)}
+  const ask=ui.jdel===id;
+  const del=`<button class="btn ${ask?'danger':'ghost'}" data-act="jdel" data-id="${esc(id)}" data-fk="jdel">${ask?'Sure? Tap again to delete':'Delete'}</button>`;
+  if(k==='plans'){
+    if(ui.jed)return `${jBackBtn('Back')}${vPlanEditor(id)}<button class="btn" data-act="jcancel">Done</button>`;
+    const P=e.raw,tops=(P.top||[]).map((t,i)=>t.trim()?`<li>${P.td[i]?'✓ ':''}${esc(t)}</li>`:'').join(''),its=(P.items||[]).map(it=>`<li>${it.done?'✓ ':''}${esc(it.t)}</li>`).join('');
+    return `${jBackBtn(F.name)}<h1 style="margin-top:4px">${esc(e.title)}</h1><section class="card sky">${tops?`<h3>The 3 most important things</h3><ul class="plist">${tops}</ul>`:''}${its?`<h3>Do not forget</h3><ul class="plist">${its}</ul>`:''}${(P.nice||'').trim()?`<h3>Looking forward to</h3><p>${esc(P.nice)}</p>`:''}</section><div class="btnrow"><button class="btn" data-act="jedit" data-id="${esc(id)}">Edit</button>${del}</div>`;
+  }
+  if(ui.jed)return `${jBackBtn('Back')}<section class="card ${F.cls}"><h2>Edit</h2><input type="text" id="jTitle" maxlength="60" placeholder="Title (optional)" value="${esc(ui.jtitle||'')}" aria-label="Title, optional"><textarea id="jText" aria-label="Text" style="min-height:200px">${esc(ui.jtext||'')}</textarea><div class="btnrow"><button class="btn" data-act="jsave">Save changes</button><button class="btn ghost" data-act="jcancel">Cancel</button></div></section>`;
+  const n=e.raw;
+  return `${jBackBtn(F.name)}<h1 style="margin-top:4px">${esc(e.title)}</h1><p class="small"><span aria-hidden="true">${e.em}</span> ${fmtTs(e.ts)}</p><button class="btn white small" data-act="jlisten" data-id="${esc(id)}" data-fk="jlisten" style="align-self:flex-start" aria-pressed="${!!ui.speaking}">${ui.speaking?'■ Stop':'🔊 Listen'}</button><section class="card ${F.cls}"><p class="t" style="white-space:pre-wrap">${esc(e.text)}</p>${n.crisis?crisisCard():''}${n.reply?`<div class="reply"><h3>A reply for you</h3><p>${esc(n.reply)}</p></div>`:''}</section><div class="btnrow"><button class="btn" data-act="jedit" data-id="${esc(id)}">Edit</button>${del}</div>`;
 }
 function vNotes(){
-  const T=[['notes','Notes'],['dump','Brain dump'],['tomorrow','Tomorrow']];
-  const bar=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${T.map(x=>`<button class="seg ${ui.jt===x[0]?'on':''}" data-act="jt" data-v="${x[0]}" data-fk="jt-${x[0]}" aria-pressed="${ui.jt===x[0]}">${x[1]}</button>`).join('')}</div>`;
-  const body=ui.jt==='dump'?vDump():ui.jt==='tomorrow'?vTomorrow():vNotesMain();
-  return `<section class="hero" style="background:linear-gradient(135deg,#B23AB0,#E0577F)"><h1>Journal</h1><p>Your notes, your brain dump and tomorrow's plan, all in one place.</p></section>${bar}${body}`;
+  if(!ui.jf)return vJHome();
+  if(!ui.je)return vJList(ui.jf);
+  if(ui.je==='new')return vJNew(ui.jf);
+  return vJEntry(ui.jf,ui.je);
 }
 async function saveNote(){
   const text=(ui.draft||'').trim();if(!text){toast('Write or say something first.');return}
@@ -326,7 +433,7 @@ async function saveNote(){
 
 /* ---------- CALM tools ---------- */
 function vTools(){
-  const back=`<button class="btn ghost small" data-act="tool" data-a="" style="align-self:flex-start">← All tools</button>`;
+  const back=`<button class="btn ghost small" data-act="toolback" data-fk="toolback" style="align-self:flex-start">← Back</button>`;
   if(ui.tool==='breath'){const b=ui.br||{phase:'Ready when you are.',cls:'',running:false};return `${back}<h1>Breathe with me</h1><p class="sub">In for 4, hold for 4, out for 6. A longer breath out helps your body settle.</p><div id="bCircle" class="bring ${b.cls||''}"><span id="bLabel" aria-live="polite">${b.phase}</span></div><button class="btn" data-act="breathgo">${b.running?'Stop':'Start (about one minute)'}</button>`}
   if(ui.tool==='ground'){const P=['Name 5 things you can see.','Name 4 things you can feel or touch.','Name 3 things you can hear.','Name 2 things you can smell.','Name 1 thing you can taste, or one kind thing about yourself.','Feel your feet on the floor. Take one slow breath. Well done.'];return `${back}<h1>5-4-3-2-1</h1><p class="sub">A grounding exercise to bring you back to the present when your mind is racing.</p><section class="card sky" style="min-height:160px;justify-content:center;text-align:center"><p style="font-size:24px;line-height:31px;font-weight:900" aria-live="polite">${P[ui.gr]}</p><p class="small">${ui.gr<5?'Step '+(ui.gr+1)+' of 5':''}</p></section><div class="btnrow"><button class="btn ghost" data-act="grback" ${ui.gr===0?'disabled':''}>Back</button><button class="btn" data-act="grnext">${ui.gr<5?'Next':'Start again'}</button></div>`}
   if(ui.tool==='steps'){const cats=Object.keys(STEPS).map(c=>`<button class="chip ${ui.cat===c?'on':''}" data-act="cat" data-a="${c}" aria-pressed="${ui.cat===c}">${c}</button>`).join('');const items=STEPS[ui.cat].map((s,i)=>`<button class="item" data-act="addstep" data-a="${esc(s)}">${esc(s)}<span aria-hidden="true">＋</span></button>`).join('');return `${back}<h1>One tiny step</h1><p class="sub">Choose something so small it is almost easy. It will be added to today's small wins so you can tick it off.</p><div class="chips">${cats}</div><div style="display:flex;flex-direction:column;gap:8px">${items}</div><p class="why">Why this helps: planning one small activity is the core of behavioral activation, which has strong evidence for depression.</p>`}
@@ -419,8 +526,7 @@ function insights(days){
   if(!out.length)out.push('Nothing stood out this week from what you logged.');
   return out;
 }
-function vProgress(){
-  if(ui.phq)return vPhq();
+function vWeek(){
   const days=last7();
   const head='<div></div>'+days.map(x=>`<div class="dayh">${'SMTWTFS'[x.d.getDay()]}</div>`).join('');
   const metric=(label,get,level)=>`<div class="lbl">${label}</div>`+days.map(x=>mcell(get(peek(x.k)),level)).join('');
@@ -435,16 +541,48 @@ function vProgress(){
   const erase=ui.confirmErase?`<div class="card"><p><b>Erase everything saved in this browser?</b> This cannot be undone.</p><button class="btn danger" data-act="erase-yes">Yes, erase everything</button><button class="btn ghost" data-act="erase-no">Cancel</button></div>`:`<button class="link" data-act="erase">Erase all my data</button>`;
   return `<section class="hero" style="background:linear-gradient(135deg,#E0577F,#F08A3C)"><h1>Your week</h1><p>${range}</p></section>
   <section class="card"><div class="heat">${head}${metric('Mood',x=>x.mood,v=>v)}${metric('Sleep (h)',x=>x.sleep,sleepLevel)}${metric('Energy',x=>x.energy,v=>v)}${metric('Daily life',x=>x.func,v=>FLEV[v])}${medRow}${salRow}${qRow}${winRow}${hardRow}</div><p class="small">Mood and energy 1 to 5, daily life 1 to 4, sleep in hours, salah out of 5, Quran in pages. Darker is higher. A dash means nothing logged. H marks a hard day.</p>${hasSample?'<p class="small"><b>Sample days are included.</b></p>':''}</section>
-  <section class="card butter"><h2>Mood questionnaire (PHQ-9)</h2><p>${lp?`Last result: <b>${lp.score} of 27, ${band(lp.score).toLowerCase()}</b> on ${esc(new Date(lp.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}.`:'Nine short questions that doctors use to follow depression symptoms. It takes about two minutes. Many clinicians suggest repeating it every two weeks.'}</p><button class="btn" data-act="phqstart">${lp?'Take it again':'Start the questionnaire'}</button></section>
+  <section class="card butter"><h2>Mood questionnaire (PHQ-9)</h2><p>${lp?`Last result: <b>${lp.score} of 27, ${band(lp.score).toLowerCase()}</b> on ${esc(new Date(lp.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}.`:'Nine short questions that doctors use to follow depression symptoms. It takes about two minutes. Many clinicians suggest repeating it every two weeks.'}</p><button class="btn" data-act="phqstart">${lp?'Take it again':'Start the questionnaire'}</button>${S.phq.length?`<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px"><p class="small" style="font-weight:800">Your results</p>${S.phq.slice(-5).reverse().map(r=>`<div class="row" style="gap:8px"><span>${esc(new Date(r.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}: <b>${r.score} of 27</b></span><button class="link" data-act="phqdel" data-ts="${r.ts}" data-fk="pd${r.ts}">${ui.pdel===String(r.ts)?'Sure? Tap again':'Delete'}</button></div>`).join('')}</div>`:''}</section>
   <section class="disc"><h2>Worth discussing with your psychiatrist</h2><ul>${insights(days).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>
-  <button class="btn" data-act="download" ${dl?'':'hidden'}>Download report</button>
-  <button class="btn ghost" data-act="copy">Copy summary</button>
-  <button class="btn ghost" data-act="${hasSample?'unsample':'sample'}">${hasSample?'Remove sample days':'Show me with a sample week'}</button>
+  <button class="btn ghost" data-act="repopen" data-fk="repopen">Report for my psychiatrist</button>
+  ${hasSample?'<button class="link" data-act="unsample">Remove sample days</button>':''}
   <p class="small">This is a summary of what you logged. It is not a diagnosis or medical advice. Everything stays in this browser only.</p><section class="card"><h2>App lock</h2><p class="small">Your PIN keeps your notes private.</p><div class="btnrow"><button class="btn small" data-act="locknow">Lock now</button><button class="btn small ghost" data-act="lockchange">Change PIN</button></div></section>${erase}`;
+}
+
+function copyText(t){const fb=()=>{try{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e){return false}};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(()=>true,()=>fb())}catch(e){}return Promise.resolve(fb())}
+function repModal(){return `<div class="modal" role="dialog" aria-modal="true" aria-label="Save your report"><div class="sheet"><h2>Save a copy for your psychiatrist</h2><p>Your psychiatrist may want to see your results and your week. Save a copy to take to your next appointment.</p><button class="btn" data-act="repsave" data-fk="repsave">${dl?'Download report':'Copy report'}</button><button class="btn ghost" data-act="repclose" data-fk="repclose">Dismiss</button></div></div>`}
+function vProgress(){
+  if(ui.phq)return vPhq();
+  const P=[['life','Daily life'],['week','My week']];
+  let pg=ui.pg||'week';if(pg==='wins'&&!ui.wh)pg='week';
+  if(pg==='wins')return `<button class="btn ghost small" data-act="winsback" data-fk="winsback" style="align-self:flex-start">← Home</button>`+vWins();
+  const bar=`<div class="pills">${P.map(x=>`<button class="seg ${pg===x[0]?'on':''}" data-act="pg" data-v="${x[0]}" data-fk="pg-${x[0]}" aria-pressed="${pg===x[0]}">${x[1]}</button>`).join('')}</div>`;
+  return bar+(pg==='wins'?vWins():pg==='life'?vLife():vWeek());
+}
+function vWins(){
+  const d=peek(),wins=d.wins||[];
+  const all=BASE_WINS.concat(S.custom.map(c=>[c.id,c.label]));
+  const wc=all.map(w=>{const on=wins.includes(w[0]);return `<button class="chip ${on?'on':''}" data-act="win" data-id="${esc(w[0])}" data-fk="w-${esc(w[0])}" aria-pressed="${on}">${on?'<span class="check">'+CHECK+'</span>':''}${esc(w[1])}</button>`}).join('');
+  return `<section class="hero" style="background:linear-gradient(135deg,#F2B33D,#F08A3C)"><h1>Small wins</h1><p>Every one counts, however small.</p></section><section class="card butter"><h2>Today</h2><p class="small">Tap what you did.</p><div class="chips">${wc}</div>${homePlan()}<div class="row" style="gap:8px"><input type="text" id="winInput" maxlength="40" placeholder="Add your own…" aria-label="Add your own small win"><button class="btn small" data-act="addwin" style="flex-shrink:0">Add</button></div></section>`;
+}
+function vBody(d){
+  const en=[1,2,3,4,5].map(v=>`<button class="seg ${d.energy>=v?'on':''}" data-act="energy" data-v="${v}" data-fk="en${v}" aria-label="Energy ${v} of 5" aria-pressed="${d.energy===v}">${v}</button>`).join('');
+  const tips=[];
+  if(d.sleep!=null&&d.sleep<6)tips.push('Short night. Today try daylight within an hour of waking, caffeine only in the morning, and a regular bedtime tonight. If poor sleep goes on for weeks, tell your doctor.');
+  if(d.sleep!=null&&d.sleep>9)tips.push('Long sleep can come with low mood. A steady wake-up time, then daylight and a short walk, can help.');
+  if(d.energy!=null&&d.energy<=2)tips.push('Low energy: lower the bar. One five-minute task, then rest without guilt. Energy often follows action.');
+  const ex=(d.ex||[]).map(x=>EXN[x]).filter(Boolean);
+  return `<section class="card sky"><h2>Sleep and energy</h2><p class="small">Optional. Only if you feel like it.</p><div class="row"><h3>Sleep last night</h3><div class="step"><button data-act="sleep" data-d="-0.5" data-fk="sm" aria-label="Less sleep">−</button><span class="val">${d.sleep==null?'–':d.sleep+' h'}</span><button data-act="sleep" data-d="0.5" data-fk="sp" aria-label="More sleep">+</button></div></div><h3>Energy <span class="small">(1 low, 5 high)</span></h3><div class="grid5">${en}</div>${tips.map(t=>`<p class="tip" aria-live="polite">${t}</p>`).join('')}</section>${ex.length?`<section class="card"><h3>Done for yourself today</h3><p>${ex.join(', ')}</p></section>`:''}`;
+}
+function vLife(){
+  const d=peek();
+  const fn=FUNC.map((t,i)=>`<button class="opt ${d.func===i+1?'on':''}" data-act="func" data-v="${i+1}" data-fk="fn${i+1}" aria-pressed="${d.func===i+1}">${t}</button>`).join('');
+  const tip=d.func!=null&&d.func<=2?'<p class="tip" aria-live="polite">A limited day is information, not failure. Keep tomorrow to three things.</p>':'';
+  return `<section class="hero" style="background:linear-gradient(135deg,#2E9E78,#3E86C9)"><h1>Daily life</h1><p>No score, no pressure.</p></section><section class="card mint"><h2>How much did you manage today?</h2><p class="small">This only helps you and your psychiatrist see patterns over time.</p><div class="grid2">${fn}</div>${tip}</section>${vBody(d)}`;
 }
 function vPhq(){
   const p=ui.phq;
-  if(p.done){const s=p.score;return `<section class="hero" style="background:linear-gradient(135deg,#E0577F,#F08A3C)"><h1>Thank you, ${nm()}</h1><p>Your result</p></section><section class="card butter"><p style="font-size:34px;line-height:40px;font-weight:900">${s} <span style="font-size:18px">of 27</span></p><h2>${band(s)}</h2><p>${s<5?'Few symptoms in the last two weeks. Keep looking after yourself.':s<10?'Some symptoms. Keep using the tools that help, and keep tracking.':s<15?'Symptoms in this range are worth discussing with your psychiatrist or doctor soon.':'Symptoms in this range deserve attention. Please share this result with your psychiatrist or doctor soon.'}</p><p class="why">This is a screening questionnaire that clinicians use. It is <b>not a diagnosis</b>. Only a doctor can interpret it with you.</p></section>${(p.a[8]>0||s>=20)?crisisCard():''}<button class="btn" data-act="phqclose">Back to my week</button>`}
+  if(p.done){const s=p.score;return `<section class="hero" style="background:linear-gradient(135deg,#E0577F,#F08A3C)"><h1>Thank you, ${nm()}</h1><p>Your result</p></section><section class="card butter"><p style="font-size:34px;line-height:40px;font-weight:900">${s} <span style="font-size:18px">of 27</span></p><h2>${band(s)}</h2><p>${s<5?'Few symptoms in the last two weeks. Keep looking after yourself.':s<10?'Some symptoms. Keep using the tools that help, and keep tracking.':s<15?'Symptoms in this range are worth discussing with your psychiatrist or doctor soon.':'Symptoms in this range deserve attention. Please share this result with your psychiatrist or doctor soon.'}</p><p class="why">This is a screening questionnaire that clinicians use. It is <b>not a diagnosis</b>. Only a doctor can interpret it with you.</p></section>${(p.a[8]>0||s>=20)?crisisCard():''}<button class="btn" data-act="phqclose">Back to my week</button>${S.phq.length?`<button class="btn ghost" data-act="phqredo" data-fk="pdredo">Delete this result and start again</button><button class="btn ghost" data-act="phqdel" data-ts="${S.phq[S.phq.length-1].ts}" data-fk="pdlast">${ui.pdel===String(S.phq[S.phq.length-1].ts)?'Sure? Tap again to delete':'Delete this result'}</button>`:''}`}
   const i=p.i;
   return `<section class="hero" style="background:linear-gradient(135deg,#E0577F,#F08A3C)"><h1>Mood questionnaire</h1><p>Question ${i+1} of 9</p></section><section class="card butter"><p class="small">Over the last 2 weeks, how often have you been bothered by:</p><h2 style="font-size:20px;line-height:27px">${PHQ[i]}</h2><div style="display:flex;flex-direction:column;gap:8px">${PHQA.map((t,v)=>`<button class="opt ${p.a[i]===v?'on':''}" data-act="phqans" data-v="${v}" data-fk="pa${v}" aria-pressed="${p.a[i]===v}">${t}</button>`).join('')}</div></section><div class="btnrow"><button class="btn ghost" data-act="phqback">${i===0?'Cancel':'Back'}</button></div>`;
 }
@@ -509,11 +647,13 @@ async function lkPin(d){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){ui.hidAt=Date.now()}else if(S.lock&&ui.hidAt&&Date.now()-ui.hidAt>60000){ui.unlocked=false;ui.lk=null;render()}});
 function render(){
+  if(ui.speaking&&(ui.tab!=='home'||peek().mood!==ui.spkMood))stopSpeak();
   if(lkMode()){document.body.classList.remove('hardmode');view.innerHTML=vLock();document.getElementById('nav').style.display='none';return}
   const a=document.activeElement;const fk=a&&a.dataset&&a.dataset.fk;
   const hardNow=ui.tab==='home'&&peek().hard;
   document.body.classList.toggle('hardmode',!!hardNow);
   view.innerHTML=ui.tab==='notes'?vNotes():ui.tab==='tools'?vTools():ui.tab==='meds'?vMeds():ui.tab==='faith'?vFaith():ui.tab==='progress'?vProgress():vHome();
+  if(ui.rep&&!hardNow)view.innerHTML+=repModal();
   document.getElementById('nav').style.display=hardNow?'none':'flex';
   document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.tab===ui.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(fk){const n=view.querySelector('[data-fk="'+fk+'"]');if(n)n.focus()}
@@ -522,17 +662,47 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-act]');if(!t)return;
   const a=t.dataset.act,ds=t.dataset;
   if(a==='mic'){if(!dict)return;if(ui.listening){dict.stop().catch(()=>{})}else{dict.start().catch(()=>toast('Voice typing was not allowed. You can type instead.'))}return}
-  if(a==='tab'){stopBreath();ui.adh=null;ui.tab=ds.tab;ui.tool=null;ui.confirmErase=false;ui.phq=null;render();window.scrollTo(0,0);
+  if(a==='tab'){ui.wh=false;if(ds.tab==='notes'){ui.jf=null;ui.je=null;ui.jed=false;ui.jdel=null}stopBreath();ui.flow=null;ui.from=null;ui.pdel=null;ui.adh=null;ui.tab=ds.tab;ui.tool=null;ui.confirmErase=false;ui.phq=null;render();window.scrollTo(0,0);
     if(ds.a==='three'){}return}
-  if(a==='three'){ui.draft='Three good things today:\n1. \n2. \n3. ';ui.tab='notes';ui.jt='notes';render();window.scrollTo(0,0);return}
-  if(a==='tool'){stopBreath();ui.tab='tools';ui.tool=ds.a||null;ui.gr=0;ui.br=null;render();window.scrollTo(0,0);return}
+  if(a==='three'){ui.draft='Three good things today:\n1. \n2. \n3. ';ui.tab='notes';ui.jf='notes';ui.je='new';render();window.scrollTo(0,0);return}
+  if(a==='toolback'){stopBreath();if(ui.from&&ui.tool){ui.tab=ui.from;ui.from=null}ui.tool=null;render();window.scrollTo(0,0);return}
+  if(a==='tool'){stopBreath();if(ui.tab!=='tools')ui.from=ui.tab;ui.tab='tools';ui.tool=ds.a||null;ui.gr=0;ui.br=null;render();window.scrollTo(0,0);return}
+  if(a==='repopen'){ui.rep=true;render();return}
+  if(a==='repclose'){ui.rep=false;render();return}
+  if(a==='repsave'){if(dl){try{await dl.save({filename:'weekly-summary-'+dkey()+'.html',data:reportHtml()});toast('Report ready');ui.rep=false}catch(err){if(!err||err.code!=='declined')toast('Could not save the file')}}else{const ok=await copyText(reportText());toast(ok?'Report copied. Paste it into a message or note.':'Could not copy here');if(ok)ui.rep=false}render();return}
+  if(a==='fstart'){const f=ui.flow;if(f){f.st='ex';f.i=0;f.added=[];stopSpeak();stopBreath();ui.gr=0}render();window.scrollTo(0,0);return}
+  if(a==='fchip'){const f=ui.flow;if(f){const t=(f.note||'').trim();f.note=t?(t.replace(/[,.]$/,'')+', '+ds.a.toLowerCase()):ds.a}render();return}
+  if(a==='ftomorrow'){const f=ui.flow;if(f&&f.last&&!f.tom){const P=ens(tkey());const x=f.last.slice(0,80);P.nice=(P.nice||'').trim()?P.nice.trim()+'; '+x:x;f.tom=true;save();toast('Added to tomorrow, in your Journal.')}render();return}
+  if(a==='freopen'){const dd=day();if(dd.mood){ui.hidesel=false;ui.flow={mood:dd.mood,st:'ex',i:0,added:[],note:''};ui.gr=0}render();window.scrollTo(0,0);return}
+  if(a==='openwins'){ui.tab='progress';ui.pg='wins';ui.wh=true;ui.phq=null;render();window.scrollTo(0,0);return}
+  if(a==='winsback'){ui.wh=false;ui.tab='home';ui.pg='week';render();window.scrollTo(0,0);return}
+  if(a==='fclose'){stopSpeak();stopBreath();ui.flow=null;ui.hidesel=true;render();return}
+  if(a==='fstep'){const f=ui.flow;if(f){f.added=f.added||[];if(!f.added.includes(ds.a)){f.added.push(ds.a);S.custom.push({id:'c'+Date.now(),label:ds.a});save()}}render();return}
+  if(a==='fsave'){const f=ui.flow,t=((f&&f.note)||'').trim();if(!t){toast('Write something first.');return}const n={id:'n'+Date.now(),ts:Date.now(),text:t,by:'Written from Home'};S.notes.unshift(n);const dd=day();dd.ex=dd.ex||[];if(!dd.ex.includes('journal'))dd.ex.push('journal');f.last=t;f.note='';f.st=CRISIS_RE.test(t)?'crisis':'end';if(f.st==='crisis'){n.crisis=true}stopSpeak();save();render();return}
+  if(a==='fnext'){const f=ui.flow,dd=day();if(!f)return;const ids=FLOW[dd.mood]||[],id=ids[f.i];stopSpeak();stopBreath();
+    dd.ex=dd.ex||[];if(id&&!dd.ex.includes(id))dd.ex.push(id);
+    if(id==='thought'){const A=ui.tc.a.trim(),B=ui.tc.b.trim(),C=ui.tc.c.trim();if(A||B||C){S.notes.unshift({id:'n'+Date.now(),ts:Date.now(),text:'Thought check\nThe thought: '+A+'\nWhat is true, and what is not: '+B+'\nA kinder, balanced thought: '+C,reply:'Well done for slowing down and looking at your thought.',by:'Gentle guide in the app · CBT thought check'});ui.tc={a:'',b:'',c:''}}}
+    if(f.i<ids.length-1){f.i++;ui.gr=0}else f.st='end';save();render();window.scrollTo(0,0);return}
+  if(a==='phqredo'){S.phq.pop();ui.phq={i:0,a:[],done:false};ui.pdel=null;save();render();window.scrollTo(0,0);return}
+  if(a==='listen'){if(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined'){toast('Voice is not available on this phone.');return}if(ui.speaking){stopSpeak()}else{speak(ui.flow?flowSpeech():moodSpeech())}render();return}
+  if(a==='more'){ui.more=!ui.more;render();return}
+  if(a==='pg'){ui.wh=false;ui.pg=ds.v;render();window.scrollTo(0,0);return}
   if(a==='breathgo'){breathGo();return}
   if(a==='grnext'){ui.gr=ui.gr<5?ui.gr+1:0;render();return}
   if(a==='grback'){ui.gr=Math.max(0,ui.gr-1);render();return}
   if(a==='cat'){ui.cat=ds.a;render();return}
   if(a==='tcsave'){const A=ui.tc.a.trim(),B=ui.tc.b.trim(),C=ui.tc.c.trim();if(!A&&!B&&!C){toast('Write at least one box first.');return}S.notes.unshift({id:'n'+Date.now(),ts:Date.now(),text:'Thought check\nThe thought: '+A+'\nWhat is true, and what is not: '+B+'\nA kinder, balanced thought: '+C,reply:'Well done for slowing down and looking at your thought. That is exactly how this skill works. Come back to your kinder thought when the harsh one returns.',by:'Gentle guide in the app · CBT thought check'});ui.tc={a:'',b:'',c:''};save();ui.tool=null;ui.tab='notes';render();toast('Saved to your notes');return}
-  if(a==='jt'){ui.jt=ds.v;render();return}
-  if(a==='dumpsave'){const t=(ui.dump||'').trim();if(!t){toast('Write something first.');return}S.dumps.unshift({id:'d'+Date.now(),ts:Date.now(),text:t});ui.dump='';save();render();toast('Saved. Your head is a little lighter.');return}
+  if(a==='jopen'){ui.jf=ds.f;ui.je=null;ui.jed=false;ui.jdel=null;render();window.scrollTo(0,0);return}
+  if(a==='jlisten'){if(ui.speaking){stopSpeak();render();return}const e=jEntries(ui.jf).find(x=>x.id===ds.id);if(e){speak((e.title+'. '+e.text+(e.raw.reply?' ... A reply for you. '+e.raw.reply:'')))}render();return}
+  if(a==='chatlisten'){if(ui.speaking){stopSpeak();render();return}const m=(S.chat||[])[+ds.i];if(m)speak(m.text);render();return}
+  if(a==='jback'){jBack();return}
+  if(a==='jnew'){ui.je='new';ui.jed=false;ui.jtitle='';if(ui.jf==='plans')ui.pk=tkey();render();window.scrollTo(0,0);return}
+  if(a==='jentry'){ui.je=ds.id;ui.jed=false;ui.jdel=null;render();window.scrollTo(0,0);return}
+  if(a==='jedit'){const e=jEntries(ui.jf).find(x=>x.id===ds.id);if(e){if(ui.jf==='plans'){ui.pk=ds.id}else{ui.jtitle=(e.raw.title||'');ui.jtext=e.raw.text||''}ui.jed=true}render();window.scrollTo(0,0);return}
+  if(a==='jcancel'){ui.jed=false;render();window.scrollTo(0,0);return}
+  if(a==='jsave'){const arr=ui.jf==='dump'?S.dumps:S.notes,n=arr.find(x=>x.id===ui.je),t=(ui.jtext||'').trim();if(!n)return;if(!t){toast('The text cannot be empty.');return}n.text=t;const ti=(ui.jtitle||'').trim().slice(0,60);if(ti)n.title=ti;else delete n.title;save();ui.jed=false;toast('Saved');render();window.scrollTo(0,0);return}
+  if(a==='jdel'){if(ui.jdel!==ds.id){ui.jdel=ds.id;render();return}const k=ui.jf;if(k==='dump')S.dumps=S.dumps.filter(x=>x.id!==ds.id);else if(k==='notes')S.notes=S.notes.filter(x=>x.id!==ds.id);else if(S.plans)delete S.plans[ds.id];ui.jdel=null;ui.je=null;ui.jed=false;save();toast('Deleted');render();window.scrollTo(0,0);return}
+  if(a==='dumpsave'){const t=(ui.dump||'').trim();if(!t){toast('Write something first.');return}const ti=(ui.jtitle||'').trim().slice(0,60);const o={id:'d'+Date.now(),ts:Date.now(),text:t};if(ti)o.title=ti;S.dumps.unshift(o);ui.dump='';ui.jtitle='';ui.je=null;save();render();window.scrollTo(0,0);toast('Saved. Your head is a little lighter.');return}
   if(a==='dumpopen'){ui.dopen=ui.dopen===ds.id?null:ds.id;render();return}
   if(a==='dumpask'){ui.ddel=ds.id;render();return}
   if(a==='dumpdel'){ui.ddel=null;S.dumps=S.dumps.filter(n=>n.id!==ds.id);save();render();return}
@@ -556,8 +726,9 @@ document.addEventListener('click',async e=>{
   if(a==='delnote'){S.notes=S.notes.filter(n=>n.id!==ds.id);save();render();return}
   if(a==='medadd'){const n=(document.getElementById('medName').value||'').trim();if(!n){toast('Write the medicine name first.');return}S.meds.push({id:'m'+Date.now(),name:n.slice(0,40),time:(document.getElementById('medTime').value||'').trim().slice(0,20)});save();render();return}
   if(a==='meddel'){S.meds=S.meds.filter(m=>m.id!==ds.id);save();render();return}
+  if(a==='phqdel'){if(ui.pdel===ds.ts){S.phq=S.phq.filter(r=>String(r.ts)!==ds.ts);ui.pdel=null;if(ui.phq&&ui.phq.done)ui.phq=null;save();toast('Result deleted.')}else ui.pdel=ds.ts;render();return}
   if(a==='phqstart'){ui.phq={i:0,a:[],done:false};render();window.scrollTo(0,0);return}
-  if(a==='phqans'){const p=ui.phq;p.a[p.i]=+ds.v;if(p.i<8){p.i++}else{p.score=p.a.reduce((x,y)=>x+y,0);p.done=true;S.phq.push({ts:Date.now(),score:p.score,a:p.a.slice()});save()}render();window.scrollTo(0,0);return}
+  if(a==='phqans'){const p=ui.phq;p.a[p.i]=+ds.v;if(p.i<8){p.i++}else{p.score=p.a.reduce((x,y)=>x+y,0);p.done=true;S.phq.push({ts:Date.now(),score:p.score,a:p.a.slice()});save();ui.rep=true}render();window.scrollTo(0,0);return}
   if(a==='phqback'){const p=ui.phq;if(p.i===0)ui.phq=null;else p.i--;render();return}
   if(a==='phqclose'){ui.phq=null;render();return}
   if(a==='copy'){try{await navigator.clipboard.writeText(reportText());toast('Summary copied')}catch(err){toast('Could not copy here')}return}
@@ -565,7 +736,7 @@ document.addEventListener('click',async e=>{
   if(a==='erase'){ui.confirmErase=true;render();return}
   if(a==='erase-no'){ui.confirmErase=false;render();return}
   const d=day();
-  if(a==='mood'){d.mood=+ds.v;d.why=null;const L=MV[d.mood].length;let nv;do{nv=Math.floor(Math.random()*L)}while(L>1&&nv===d.mv);d.mv=nv;moodOverlay(d.mood)}
+  if(a==='mood'){ui.hidesel=false;d.mood=+ds.v;d.why=null;const L=MV[d.mood].length;let nv;do{nv=Math.floor(Math.random()*L)}while(L>1&&nv===d.mv);d.mv=nv;moodOverlay(d.mood);stopSpeak();stopBreath();ui.gr=0;ui.flow={mood:d.mood,st:'intro',i:0,added:[],note:''};speak(flowSpeech())}
   else if(a==='why')d.why=+ds.v;
   else if(a==='sleep'){d.sleep=d.sleep==null?7:Math.min(14,Math.max(0,d.sleep+ +ds.d))}
   else if(a==='energy')d.energy=+ds.v;
@@ -594,7 +765,7 @@ document.addEventListener('click',async e=>{
   else return;
   save();render();
 });
-document.addEventListener('input',e=>{const id=e.target.id;if(id==='noteText')ui.draft=e.target.value;else if(id==='dumpText')ui.dump=e.target.value;else if(/^tmTop[012]$/.test(id)){ens(tkey()).top[+id.slice(-1)]=e.target.value;save()}else if(id==='tmNice'){ens(tkey()).nice=e.target.value;save()}else if(id==='tcA')ui.tc.a=e.target.value;else if(id==='tcB')ui.tc.b=e.target.value;else if(id==='tcC')ui.tc.c=e.target.value});
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='noteText')ui.draft=e.target.value;if(id==='flowNote'&&ui.flow)ui.flow.note=e.target.value;else if(id==='dumpText')ui.dump=e.target.value;else if(/^tmTop[012]$/.test(id)){ens(ui.pk||tkey()).top[+id.slice(-1)]=e.target.value;save()}else if(id==='tmNice'){ens(ui.pk||tkey()).nice=e.target.value;save()}else if(id==='jTitle')ui.jtitle=e.target.value;else if(id==='jText')ui.jtext=e.target.value;else if(id==='tcA')ui.tc.a=e.target.value;else if(id==='tcB')ui.tc.b=e.target.value;else if(id==='tcC')ui.tc.c=e.target.value});
 document.addEventListener('change',e=>{if(e.target.id==='aiSwitch'){S.ai=e.target.checked;save()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='winInput'||e.target.id==='tmItem')){e.preventDefault();const b=document.querySelector(e.target.id==='tmItem'?'[data-act="tmadd"]':'[data-act="addwin"]');if(b)b.click()}});
 
@@ -611,6 +782,18 @@ async function initCaps(){
   }
   if(!ui.busy&&!(document.activeElement&&/TEXTAREA|INPUT/.test(document.activeElement.tagName)))render();
 }
+
+window.appBack=function(){
+  if(lkMode())return false;
+  if(ui.rep){ui.rep=false;render();return true}
+  if(ui.phq){const p=ui.phq;if(p.done||p.i===0)ui.phq=null;else p.i--;render();window.scrollTo(0,0);return true}
+  if(ui.tab==='tools'&&ui.tool){stopBreath();if(ui.from){ui.tab=ui.from;ui.from=null}ui.tool=null;render();window.scrollTo(0,0);return true}
+  if(ui.tab==='notes'&&(ui.jf||ui.je)){jBack();return true}
+  if(ui.adh){ui.adh=null;render();return true}
+  if(ui.tab!=='home'){stopBreath();ui.tab='home';ui.tool=null;ui.from=null;ui.confirmErase=false;render();window.scrollTo(0,0);return true}
+  if(peek().hard){day().hard=false;save();render();return true}
+  return false;
+};
 function start(d){
   if(d&&d.tab)ui.tab=d.tab;if(d&&d.draft)ui.draft=d.draft;if(d&&d.tc)ui.tc=d.tc;
   render();initCaps();
