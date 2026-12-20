@@ -18,6 +18,12 @@ jobs:
           mv index.html assets/www/index.html
           mv icon.png icon_fg.png icon_bg.png assets/
 
+      - name: Use the same signing key every time, so updates install over the old app
+        run: |
+          mkdir -p ~/.android
+          cp debug.keystore ~/.android/debug.keystore
+          sed -i "s/^version:.*/version: 1.0.0+${{ github.run_number }}/" pubspec.yaml
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -36,6 +42,7 @@ jobs:
       - name: Set the app name and allow internet (for fonts and links)
         run: |
           sed -i 's/android:label="[^"]*"/android:label="Love Amaya"/' android/app/src/main/AndroidManifest.xml
+          grep -q 'TTS_SERVICE' android/app/src/main/AndroidManifest.xml || sed -i 's#<application#<queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>\n    <application#' android/app/src/main/AndroidManifest.xml
           grep -q 'android.permission.INTERNET' android/app/src/main/AndroidManifest.xml || sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' android/app/src/main/AndroidManifest.xml
 
       - name: Turn off the Android lint check (it crashes on this build)
