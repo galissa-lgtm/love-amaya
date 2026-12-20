@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -41,13 +44,44 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   late final WebViewController _controller;
+  final FlutterTts _tts = FlutterTts();
+
+  Future<void> _initTts() async {
+    try {
+      await _tts.setLanguage('en-GB');
+      await _tts.setSpeechRate(0.42);
+      await _tts.setPitch(0.95);
+      await _tts.setVolume(1.0);
+      _tts.setCompletionHandler(_ttsDone);
+      _tts.setCancelHandler(_ttsDone);
+      _tts.setErrorHandler((msg) => _ttsDone());
+    } catch (_) {}
+  }
+
+  void _ttsDone() {
+    _controller.runJavaScript('window.ttsDone && window.ttsDone()');
+  }
+
+  Future<void> _onTts(String message) async {
+    try {
+      final data = jsonDecode(message) as Map<String, dynamic>;
+      if (data['c'] == 'speak') {
+        await _tts.speak(data['t'] as String);
+      } else if (data['c'] == 'stop') {
+        await _tts.stop();
+      }
+    } catch (_) {}
+  }
 
   @override
   void initState() {
     super.initState();
+    _initTts();
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0xFFFFF6EC))
+      ..addJavaScriptChannel('Tts',
+          onMessageReceived: (m) => _onTts(m.message))
       ..setNavigationDelegate(
         NavigationDelegate(
           onNavigationRequest: (request) {

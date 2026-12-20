@@ -226,9 +226,13 @@ const AFFM={"1": ["I do not have to fix anything today.", "It is okay that today
 
 /* ---------- VOICE (read aloud) ---------- */
 let spkId=0;
-function stopSpeak(){spkId++;try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel()}catch(e){}ui.speaking=false}
+const NTTS=()=>{try{return typeof Tts!=='undefined'&&Tts&&typeof Tts.postMessage==='function'}catch(e){return false}};
+let lastSpk=0;
+window.ttsDone=()=>{if(Date.now()-lastSpk<700)return;if(ui.speaking){ui.speaking=false;render()}};
+function stopSpeak(){spkId++;if(NTTS()){if(ui.speaking){try{Tts.postMessage(JSON.stringify({c:'stop'}))}catch(e){}}}else{try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel()}catch(e){}}ui.speaking=false}
 function pickVoice(){try{const v=(speechSynthesis.getVoices()||[]).filter(x=>/^en/i.test(x.lang));return v.find(x=>/google uk english female|google us english|female|samantha|karen|moira|serena|libby|sonia|jenny|aria/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v[0]||null}catch(e){return null}}
 function speak(text){
+  if(NTTS()){spkId++;lastSpk=Date.now();ui.speaking=true;ui.spkMood=peek().mood;try{Tts.postMessage(JSON.stringify({c:'speak',t:String(text).slice(0,3900)}))}catch(e){ui.speaking=false;toast('Reading aloud did not start.')}return}
   if(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined'){toast('Reading aloud is not available on this phone.');return}
   stopSpeak();const id=++spkId;
   const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
@@ -684,7 +688,7 @@ document.addEventListener('click',async e=>{
     if(id==='thought'){const A=ui.tc.a.trim(),B=ui.tc.b.trim(),C=ui.tc.c.trim();if(A||B||C){S.notes.unshift({id:'n'+Date.now(),ts:Date.now(),text:'Thought check\nThe thought: '+A+'\nWhat is true, and what is not: '+B+'\nA kinder, balanced thought: '+C,reply:'Well done for slowing down and looking at your thought.',by:'Gentle guide in the app · CBT thought check'});ui.tc={a:'',b:'',c:''}}}
     if(f.i<ids.length-1){f.i++;ui.gr=0}else f.st='end';save();render();window.scrollTo(0,0);return}
   if(a==='phqredo'){S.phq.pop();ui.phq={i:0,a:[],done:false};ui.pdel=null;save();render();window.scrollTo(0,0);return}
-  if(a==='listen'){if(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined'){toast('Voice is not available on this phone.');return}if(ui.speaking){stopSpeak()}else{speak(ui.flow?flowSpeech():moodSpeech())}render();return}
+  if(a==='listen'){if(!NTTS()&&(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined')){toast('Voice is not available on this phone.');return}if(ui.speaking){stopSpeak()}else{speak(ui.flow?flowSpeech():moodSpeech())}render();return}
   if(a==='more'){ui.more=!ui.more;render();return}
   if(a==='pg'){ui.wh=false;ui.pg=ds.v;render();window.scrollTo(0,0);return}
   if(a==='breathgo'){breathGo();return}
