@@ -227,12 +227,12 @@ const AFFM={"1": ["I do not have to fix anything today.", "It is okay that today
 /* ---------- VOICE (read aloud) ---------- */
 let spkId=0;
 const NTTS=()=>{try{return typeof Tts!=='undefined'&&Tts&&typeof Tts.postMessage==='function'}catch(e){return false}};
-let lastSpk=0;
+let lastSpk=0,spkT=0,moodTok=0;
 window.ttsDone=()=>{if(Date.now()-lastSpk<700)return;if(ui.speaking){ui.speaking=false;render()}};
-function stopSpeak(){spkId++;if(NTTS()){if(ui.speaking){try{Tts.postMessage(JSON.stringify({c:'stop'}))}catch(e){}}}else{try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel()}catch(e){}}ui.speaking=false}
+function stopSpeak(){spkId++;clearTimeout(spkT);if(NTTS()){if(ui.speaking){try{Tts.postMessage(JSON.stringify({c:'stop'}))}catch(e){}}}else{try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel()}catch(e){}}ui.speaking=false}
 function pickVoice(){try{const v=(speechSynthesis.getVoices()||[]).filter(x=>/^en/i.test(x.lang));return v.find(x=>/google uk english female|google us english|female|samantha|karen|moira|serena|libby|sonia|jenny|aria/i.test(x.name))||v.find(x=>/en[-_]GB/i.test(x.lang))||v[0]||null}catch(e){return null}}
-function speak(text){
-  if(NTTS()){spkId++;lastSpk=Date.now();ui.speaking=true;ui.spkMood=peek().mood;try{Tts.postMessage(JSON.stringify({c:'speak',t:String(text).slice(0,3900)}))}catch(e){ui.speaking=false;toast('Reading aloud did not start.')}return}
+function speak(text,keep){ui.spkKeep=!!keep;
+  if(NTTS()){const sid=++spkId;lastSpk=Date.now();clearTimeout(spkT);spkT=setTimeout(()=>{if(ui.speaking&&spkId===sid){ui.speaking=false;render()}},Math.max(4000,String(text).length*95+2500));ui.speaking=true;ui.spkMood=peek().mood;try{Tts.postMessage(JSON.stringify({c:'speak',t:String(text).slice(0,3900)}))}catch(e){ui.speaking=false;toast('Reading aloud did not start.')}return}
   if(typeof speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance==='undefined'){toast('Reading aloud is not available on this phone.');return}
   stopSpeak();const id=++spkId;
   const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
@@ -303,7 +303,7 @@ function vHome(){
   const nw=(d.wins||[]).length;
   const any=(!ui.flow&&d.mood&&d.mood<=2)?`<button class="anytime" data-act="freopen" data-fk="freopen">Easy steps with me, anytime 💜</button>`:'';
   return `<section class="welcome"><p class="small">${date}</p><h1>${hi}, ${nm()} 🌸</h1><p class="lead">${line}</p><p class="ask">How are you feeling right now?</p><div class="grid5" style="margin-top:12px">${moods}</div></section>
-  ${vFlow(d)}${any}
+  ${vFlow(d)}${any}${vPlanToday()}
   <section class="aff" aria-label="Today's reminder"><p class="lab">A reminder for today</p><p class="q">${esc(af)}</p><button class="heart ${d.affread?'on':''}" data-act="affread" data-fk="affread" aria-pressed="${!!d.affread}" aria-label="${d.affread?'Marked as read':'Mark as read'}">${d.affread?'💜 Read':'🤍 Tap when you have read it'}</button></section>
   <button class="winsline" data-act="openwins" data-fk="openwins"><span>⭐ Small wins today: <b>${nw}</b>${nw?' ✓':''}</span><span aria-hidden="true">→</span></button>`;
 }
@@ -323,7 +323,7 @@ function vNotesMain(){
   const old=S.notes.map(n=>`<article class="note"><span class="small" style="font-weight:800">${fmtTs(n.ts)}</span><p class="t">${esc(n.text)}</p>${n.crisis?crisisCard():''}${n.reply?`<div class="reply"><h3>A reply for you</h3><p>${esc(n.reply)}</p></div>`:''}<button class="link" data-act="delnote" data-id="${esc(n.id)}">Delete this note</button></article>`).join('');
   const msgs=(S.chat||[]).map((m,i)=>m.role==='me'
     ?`<div style="align-self:flex-end;max-width:86%;background:var(--violet);color:#fff;border-radius:20px 20px 6px 20px;padding:10px 14px;font-size:16px;line-height:23px;white-space:pre-wrap">${esc(m.text)}</div>`
-    :`<div style="align-self:flex-start;max-width:90%"><div style="background:#fff;border:2px solid var(--line);border-radius:20px 20px 20px 6px;padding:10px 14px;font-size:16px;line-height:23px;white-space:pre-wrap">${esc(m.text)}</div>${m.crisis?crisisCard():''}<span class="small">${esc(m.by||'')}</span> <button class="link" data-act="chatlisten" data-i="${i}" data-fk="cl-${i}">🔊 Listen</button></div>`).join('');
+    :`<div style="align-self:flex-start;max-width:90%"><div style="background:#fff;border:2px solid var(--line);border-radius:20px 20px 20px 6px;padding:10px 14px;font-size:16px;line-height:23px;white-space:pre-wrap">${esc(m.text)}</div>${m.crisis?crisisCard():''}<span class="small">${esc(m.by||'')}</span> <button class="link" data-act="chatlisten" data-i="${i}" data-fk="cl-${i}">🔊 Listen</button>${ui.speaking?' <button class="link" data-act="stopread" data-fk="cs-${i}">■ Stop</button>':''}</div>`).join('');
   const typing=ui.busy==='chat'?`<div style="align-self:flex-start;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 14px" aria-live="polite">Typing…</div>`:'';
   const mic=dict?`<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button id="micBtn" class="mic ${ui.listening?'rec':''}" data-act="mic" aria-label="${micLabel()}" style="width:64px;height:64px">${MICSVG}</button><span id="micTxt" class="small" style="font-weight:800">${micLabel()}</span></div>`:'';
   const ai=smp?`<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:19px;color:var(--muted)"><input type="checkbox" id="aiSwitch" ${S.ai?'checked':''} style="width:22px;height:22px;flex-shrink:0;accent-color:#5B3FD6"><span>Chat with Claude, an AI companion. Only what you write here is sent, when you tap Send.</span></label>`:'';
@@ -411,7 +411,7 @@ function vJEntry(k,id){
   }
   if(ui.jed)return `${jBackBtn('Back')}<section class="card ${F.cls}"><h2>Edit</h2><input type="text" id="jTitle" maxlength="60" placeholder="Title (optional)" value="${esc(ui.jtitle||'')}" aria-label="Title, optional"><textarea id="jText" aria-label="Text" style="min-height:200px">${esc(ui.jtext||'')}</textarea><div class="btnrow"><button class="btn" data-act="jsave">Save changes</button><button class="btn ghost" data-act="jcancel">Cancel</button></div></section>`;
   const n=e.raw;
-  return `${jBackBtn(F.name)}<h1 style="margin-top:4px">${esc(e.title)}</h1><p class="small"><span aria-hidden="true">${e.em}</span> ${fmtTs(e.ts)}</p><button class="btn white small" data-act="jlisten" data-id="${esc(id)}" data-fk="jlisten" style="align-self:flex-start" aria-pressed="${!!ui.speaking}">${ui.speaking?'■ Stop':'🔊 Listen'}</button><section class="card ${F.cls}"><p class="t" style="white-space:pre-wrap">${esc(e.text)}</p>${n.crisis?crisisCard():''}${n.reply?`<div class="reply"><h3>A reply for you</h3><p>${esc(n.reply)}</p></div>`:''}</section><div class="btnrow"><button class="btn" data-act="jedit" data-id="${esc(id)}">Edit</button>${del}</div>`;
+  return `${jBackBtn(F.name)}<h1 style="margin-top:4px">${esc(e.title)}</h1><p class="small"><span aria-hidden="true">${e.em}</span> ${fmtTs(e.ts)}</p><div class="btnrow" style="justify-content:flex-start"><button class="btn white small" data-act="jlisten" data-id="${esc(id)}" data-fk="jlisten">🔊 Listen</button>${ui.speaking?'<button class="btn ghost small" data-act="stopread" data-fk="stopread">■ Stop</button>':''}</div><section class="card ${F.cls}"><p class="t" style="white-space:pre-wrap">${esc(e.text)}</p>${n.crisis?crisisCard():''}${n.reply?`<div class="reply"><h3>A reply for you</h3><p>${esc(n.reply)}</p></div>`:''}</section><div class="btnrow"><button class="btn" data-act="jedit" data-id="${esc(id)}">Edit</button>${del}</div>`;
 }
 function vNotes(){
   if(!ui.jf)return vJHome();
@@ -651,7 +651,7 @@ async function lkPin(d){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){ui.hidAt=Date.now()}else if(S.lock&&ui.hidAt&&Date.now()-ui.hidAt>60000){ui.unlocked=false;ui.lk=null;render()}});
 function render(){
-  if(ui.speaking&&(ui.tab!=='home'||peek().mood!==ui.spkMood))stopSpeak();
+  if(ui.speaking&&!ui.spkKeep&&(ui.tab!=='home'||peek().mood!==ui.spkMood))stopSpeak();
   if(lkMode()){document.body.classList.remove('hardmode');view.innerHTML=vLock();document.getElementById('nav').style.display='none';return}
   const a=document.activeElement;const fk=a&&a.dataset&&a.dataset.fk;
   const hardNow=ui.tab==='home'&&peek().hard;
@@ -666,7 +666,7 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-act]');if(!t)return;
   const a=t.dataset.act,ds=t.dataset;
   if(a==='mic'){if(!dict)return;if(ui.listening){dict.stop().catch(()=>{})}else{dict.start().catch(()=>toast('Voice typing was not allowed. You can type instead.'))}return}
-  if(a==='tab'){ui.wh=false;if(ds.tab==='notes'){ui.jf=null;ui.je=null;ui.jed=false;ui.jdel=null}stopBreath();ui.flow=null;ui.from=null;ui.pdel=null;ui.adh=null;ui.tab=ds.tab;ui.tool=null;ui.confirmErase=false;ui.phq=null;render();window.scrollTo(0,0);
+  if(a==='tab'){stopSpeak();ui.wh=false;if(ds.tab==='notes'){ui.jf=null;ui.je=null;ui.jed=false;ui.jdel=null}stopBreath();ui.flow=null;ui.from=null;ui.pdel=null;ui.adh=null;ui.tab=ds.tab;ui.tool=null;ui.confirmErase=false;ui.phq=null;render();window.scrollTo(0,0);
     if(ds.a==='three'){}return}
   if(a==='three'){ui.draft='Three good things today:\n1. \n2. \n3. ';ui.tab='notes';ui.jf='notes';ui.je='new';render();window.scrollTo(0,0);return}
   if(a==='toolback'){stopBreath();if(ui.from&&ui.tool){ui.tab=ui.from;ui.from=null}ui.tool=null;render();window.scrollTo(0,0);return}
@@ -697,8 +697,9 @@ document.addEventListener('click',async e=>{
   if(a==='cat'){ui.cat=ds.a;render();return}
   if(a==='tcsave'){const A=ui.tc.a.trim(),B=ui.tc.b.trim(),C=ui.tc.c.trim();if(!A&&!B&&!C){toast('Write at least one box first.');return}S.notes.unshift({id:'n'+Date.now(),ts:Date.now(),text:'Thought check\nThe thought: '+A+'\nWhat is true, and what is not: '+B+'\nA kinder, balanced thought: '+C,reply:'Well done for slowing down and looking at your thought. That is exactly how this skill works. Come back to your kinder thought when the harsh one returns.',by:'Gentle guide in the app · CBT thought check'});ui.tc={a:'',b:'',c:''};save();ui.tool=null;ui.tab='notes';render();toast('Saved to your notes');return}
   if(a==='jopen'){ui.jf=ds.f;ui.je=null;ui.jed=false;ui.jdel=null;render();window.scrollTo(0,0);return}
-  if(a==='jlisten'){if(ui.speaking){stopSpeak();render();return}const e=jEntries(ui.jf).find(x=>x.id===ds.id);if(e){speak((e.title+'. '+e.text+(e.raw.reply?' ... A reply for you. '+e.raw.reply:'')))}render();return}
-  if(a==='chatlisten'){if(ui.speaking){stopSpeak();render();return}const m=(S.chat||[])[+ds.i];if(m)speak(m.text);render();return}
+  if(a==='stopread'){stopSpeak();render();return}
+  if(a==='jlisten'){const e=jEntries(ui.jf).find(x=>x.id===ds.id);if(e){speak((e.title+'. '+e.text+(e.raw.reply?' ... A reply for you. '+e.raw.reply:'')),true)}render();return}
+  if(a==='chatlisten'){const m=(S.chat||[])[+ds.i];if(m)speak(m.text,true);render();return}
   if(a==='jback'){jBack();return}
   if(a==='jnew'){ui.je='new';ui.jed=false;ui.jtitle='';if(ui.jf==='plans')ui.pk=tkey();render();window.scrollTo(0,0);return}
   if(a==='jentry'){ui.je=ds.id;ui.jed=false;ui.jdel=null;render();window.scrollTo(0,0);return}
@@ -740,7 +741,7 @@ document.addEventListener('click',async e=>{
   if(a==='erase'){ui.confirmErase=true;render();return}
   if(a==='erase-no'){ui.confirmErase=false;render();return}
   const d=day();
-  if(a==='mood'){ui.hidesel=false;d.mood=+ds.v;d.why=null;const L=MV[d.mood].length;let nv;do{nv=Math.floor(Math.random()*L)}while(L>1&&nv===d.mv);d.mv=nv;moodOverlay(d.mood);stopSpeak();stopBreath();ui.gr=0;ui.flow={mood:d.mood,st:'intro',i:0,added:[],note:''};speak(flowSpeech())}
+  if(a==='mood'){ui.hidesel=false;d.mood=+ds.v;d.why=null;const L=MV[d.mood].length;let nv;do{nv=Math.floor(Math.random()*L)}while(L>1&&nv===d.mv);d.mv=nv;moodOverlay(d.mood);stopSpeak();stopBreath();ui.gr=0;ui.flow={mood:d.mood,st:'intro',i:0,added:[],note:''};const mt=++moodTok;setTimeout(()=>{if(mt===moodTok&&ui.flow&&ui.flow.st==='intro')speak(flowSpeech())},2500)}
   else if(a==='why')d.why=+ds.v;
   else if(a==='sleep'){d.sleep=d.sleep==null?7:Math.min(14,Math.max(0,d.sleep+ +ds.d))}
   else if(a==='energy')d.energy=+ds.v;
