@@ -49,7 +49,8 @@ jobs:
         run: |
           mkdir -p android/app/src/main/res/raw
           cp adhan.mp3 android/app/src/main/res/raw/adhan.mp3
-          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@raw/adhan" />' > android/app/src/main/res/raw/keep.xml
+          cp adhkar.mp3 android/app/src/main/res/raw/adhkar.mp3
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@raw/adhan,@raw/adhkar" />' > android/app/src/main/res/raw/keep.xml
           M=android/app/src/main/AndroidManifest.xml
           for p in POST_NOTIFICATIONS USE_EXACT_ALARM SCHEDULE_EXACT_ALARM RECEIVE_BOOT_COMPLETED VIBRATE WAKE_LOCK; do
             grep -q "android.permission.$p\"" $M || sed -i "s#<application#<uses-permission android:name=\"android.permission.$p\"/>\n    <application#" $M
