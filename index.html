@@ -377,7 +377,8 @@ function vPlanEditor(tk){
   const P=ens(tk);
   const ins=[0,1,2].map(i=>`<input type="text" id="tmTop${i}" maxlength="80" value="${esc(P.top[i]||'')}" placeholder="${i+1}." aria-label="Important thing ${i+1}">`).join('');
   const items=P.items.map((it,i)=>`<div class="row" style="gap:8px"><span style="font-weight:700">${esc(it.t)}</span><button class="link" data-act="tmdel" data-k="${tk}" data-i="${i}" data-fk="tmdel-${i}">Remove</button></div>`).join('');
-  return `<section class="card sky"><h2>Plan for ${esc(dShort(new Date(tk+'T12:00:00').getTime()))}</h2><p class="small">Write it down now, so your mind can rest.</p>
+  const tg=(tk===dkey()||tk===tkey())?`<div class="btnrow" style="justify-content:flex-start"><button class="btn small ${tk===dkey()?'':'ghost'}" data-act="plankey" data-v="today" aria-pressed="${tk===dkey()}">For today</button><button class="btn small ${tk===tkey()?'':'ghost'}" data-act="plankey" data-v="tomorrow" aria-pressed="${tk===tkey()}">For tomorrow</button></div>`:'';
+  return `<section class="card sky"><h2>Plan for ${esc(dShort(new Date(tk+'T12:00:00').getTime()))}</h2>${tg}<p class="small">Write it down now, so your mind can rest.</p>
   <p style="font-weight:800;margin:6px 0 0">The 3 most important things</p><div style="display:flex;flex-direction:column;gap:8px">${ins}</div>
   <p style="font-weight:800;margin:10px 0 0">Do not forget</p>${items||'<p class="small">Nothing added yet.</p>'}<div class="row" style="gap:8px"><input type="text" id="tmItem" maxlength="80" placeholder="Add something…" aria-label="Add something not to forget"><button class="btn small" data-act="tmadd" data-k="${tk}" style="flex-shrink:0">Add</button></div>
   <p style="font-weight:800;margin:10px 0 0">One thing I am looking forward to</p><input type="text" id="tmNice" maxlength="80" value="${esc(P.nice||'')}" placeholder="Something nice…" aria-label="Something I am looking forward to">
@@ -407,7 +408,7 @@ function vJEntry(k,id){
   if(k==='plans'){
     if(ui.jed)return `${jBackBtn('Back')}${vPlanEditor(id)}<button class="btn" data-act="jcancel">Done</button>`;
     const P=e.raw,tops=(P.top||[]).map((t,i)=>t.trim()?`<li>${P.td[i]?'✓ ':''}${esc(t)}</li>`:'').join(''),its=(P.items||[]).map(it=>`<li>${it.done?'✓ ':''}${esc(it.t)}</li>`).join('');
-    return `${jBackBtn(F.name)}<h1 style="margin-top:4px">${esc(e.title)}</h1><section class="card sky">${tops?`<h3>The 3 most important things</h3><ul class="plist">${tops}</ul>`:''}${its?`<h3>Do not forget</h3><ul class="plist">${its}</ul>`:''}${(P.nice||'').trim()?`<h3>Looking forward to</h3><p>${esc(P.nice)}</p>`:''}</section><div class="btnrow"><button class="btn" data-act="jedit" data-id="${esc(id)}">Edit</button>${del}</div>`;
+    return `${jBackBtn(F.name)}<h1 style="margin-top:4px">${esc(e.title)}</h1><section class="card sky">${tops?`<h3>The 3 most important things</h3><ul class="plist">${tops}</ul>`:''}${its?`<h3>Do not forget</h3><ul class="plist">${its}</ul>`:''}${(P.nice||'').trim()?`<h3>Looking forward to</h3><p>${esc(P.nice)}</p>`:''}</section><div class="btnrow"><button class="btn" data-act="jedit" data-id="${esc(id)}">Edit</button>${id!==dkey()&&id>dkey()?`<button class="btn ghost" data-act="planmove" data-id="${esc(id)}" data-fk="planmove">Move to today</button>`:''}${del}</div>`;
   }
   if(ui.jed)return `${jBackBtn('Back')}<section class="card ${F.cls}"><h2>Edit</h2><input type="text" id="jTitle" maxlength="60" placeholder="Title (optional)" value="${esc(ui.jtitle||'')}" aria-label="Title, optional"><textarea id="jText" aria-label="Text" style="min-height:200px">${esc(ui.jtext||'')}</textarea><div class="btnrow"><button class="btn" data-act="jsave">Save changes</button><button class="btn ghost" data-act="jcancel">Cancel</button></div></section>`;
   const n=e.raw;
@@ -700,8 +701,10 @@ document.addEventListener('click',async e=>{
   if(a==='stopread'){stopSpeak();render();return}
   if(a==='jlisten'){const e=jEntries(ui.jf).find(x=>x.id===ds.id);if(e){speak((e.title+'. '+e.text+(e.raw.reply?' ... A reply for you. '+e.raw.reply:'')),true)}render();return}
   if(a==='chatlisten'){const m=(S.chat||[])[+ds.i];if(m)speak(m.text,true);render();return}
+  if(a==='plankey'){ui.pk=ds.v==='today'?dkey():tkey();render();return}
+  if(a==='planmove'){const src=(S.plans||{})[ds.id],T=dkey();if(src){const dst=ens(T);if(!planHas(dst)){S.plans[T]=src}else{src.top.forEach((t,i)=>{if(!t.trim())return;const j=dst.top.findIndex(x=>!x.trim());if(j>=0){dst.top[j]=t;dst.td[j]=!!src.td[i]}else dst.items.push({t,done:!!src.td[i]})});src.items.forEach(it=>dst.items.push(it));if((src.nice||'').trim())dst.nice=(dst.nice||'').trim()?dst.nice.trim()+'; '+src.nice.trim():src.nice}if(S.plans[ds.id]===src&&S.plans[T]!==src)delete S.plans[ds.id];if(S.plans[T]===src&&ds.id!==T)delete S.plans[ds.id];ui.je=T;save();toast('Moved to today. It now shows on Home.')}render();window.scrollTo(0,0);return}
   if(a==='jback'){jBack();return}
-  if(a==='jnew'){ui.je='new';ui.jed=false;ui.jtitle='';if(ui.jf==='plans')ui.pk=tkey();render();window.scrollTo(0,0);return}
+  if(a==='jnew'){ui.je='new';ui.jed=false;ui.jtitle='';if(ui.jf==='plans')ui.pk=(new Date().getHours()<5)?dkey():tkey();render();window.scrollTo(0,0);return}
   if(a==='jentry'){ui.je=ds.id;ui.jed=false;ui.jdel=null;render();window.scrollTo(0,0);return}
   if(a==='jedit'){const e=jEntries(ui.jf).find(x=>x.id===ds.id);if(e){if(ui.jf==='plans'){ui.pk=ds.id}else{ui.jtitle=(e.raw.title||'');ui.jtext=e.raw.text||''}ui.jed=true}render();window.scrollTo(0,0);return}
   if(a==='jcancel'){ui.jed=false;render();window.scrollTo(0,0);return}
