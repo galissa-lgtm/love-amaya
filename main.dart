@@ -2,8 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:timezone/timezone.dart' as tz;
 import 'package:webview_flutter/webview_flutter.dart';
 
 void main() {
@@ -45,6 +47,98 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   late final WebViewController _controller;
   final FlutterTts _tts = FlutterTts();
+  final FlutterLocalNotificationsPlugin _fln = FlutterLocalNotificationsPlugin();
+
+  static const AndroidNotificationDetails _adhanAndroid =
+      AndroidNotificationDetails(
+    'adhan_v1',
+    'Adhan',
+    channelDescription: 'Plays the adhan at each prayer time',
+    importance: Importance.max,
+    priority: Priority.high,
+    playSound: true,
+    sound: RawResourceAndroidNotificationSound('adhan'),
+    audioAttributesUsage: AudioAttributesUsage.alarm,
+    category: AndroidNotificationCategory.alarm,
+    visibility: NotificationVisibility.public,
+    icon: '@mipmap/ic_launcher',
+  );
+
+  static const AndroidNotificationDetails _adhkarAndroid =
+      AndroidNotificationDetails(
+    'adhkar_v1',
+    'Adhkar reminders',
+    channelDescription: 'Morning and evening adhkar reminders',
+    importance: Importance.high,
+    priority: Priority.high,
+    playSound: true,
+    icon: '@mipmap/ic_launcher',
+  );
+
+  Future<void> _initNotif() async {
+    try {
+      await _fln.initialize(const InitializationSettings(
+          android: AndroidInitializationSettings('@mipmap/ic_launcher')));
+      final a = _fln.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      await a?.createNotificationChannel(const AndroidNotificationChannel(
+        'adhan_v1',
+        'Adhan',
+        description: 'Plays the adhan at each prayer time',
+        importance: Importance.max,
+        playSound: true,
+        sound: RawResourceAndroidNotificationSound('adhan'),
+        audioAttributesUsage: AudioAttributesUsage.alarm,
+      ));
+      await a?.createNotificationChannel(const AndroidNotificationChannel(
+        'adhkar_v1',
+        'Adhkar reminders',
+        description: 'Morning and evening adhkar reminders',
+        importance: Importance.high,
+      ));
+    } catch (_) {}
+  }
+
+  Future<void> _onNotif(String message) async {
+    try {
+      final data = jsonDecode(message) as Map<String, dynamic>;
+      final a = _fln.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      final c = data['c'];
+      if (c == 'perm') {
+        final ok = await a?.requestNotificationsPermission();
+        _controller.runJavaScript(
+            'window.notifPerm && window.notifPerm(${ok == true})');
+      } else if (c == 'test') {
+        await _fln.show(
+          9999,
+          'Test adhan',
+          'This is how the adhan will sound.',
+          const NotificationDetails(android: _adhanAndroid),
+        );
+      } else if (c == 'schedule') {
+        await _fln.cancelAll();
+        final items = data['items'] as List;
+        for (final raw in items) {
+          final it = raw as Map<String, dynamic>;
+          final isAdhan = it['kind'] == 'adhan';
+          final when = tz.TZDateTime.fromMillisecondsSinceEpoch(
+              tz.UTC, (it['ts'] as num).toInt());
+          await _fln.zonedSchedule(
+            (it['id'] as num).toInt(),
+            it['title'] as String,
+            it['body'] as String,
+            when,
+            NotificationDetails(
+                android: isAdhan ? _adhanAndroid : _adhkarAndroid),
+            androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+            uiLocalNotificationDateInterpretation:
+                UILocalNotificationDateInterpretation.absoluteTime,
+          );
+        }
+      }
+    } catch (_) {}
+  }
 
   Future<void> _initTts() async {
     try {
@@ -77,11 +171,14 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     _initTts();
+    _initNotif();
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0xFFFFF6EC))
       ..addJavaScriptChannel('Tts',
           onMessageReceived: (m) => _onTts(m.message))
+      ..addJavaScriptChannel('Notif',
+          onMessageReceived: (m) => _onNotif(m.message))
       ..setNavigationDelegate(
         NavigationDelegate(
           onNavigationRequest: (request) {
