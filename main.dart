@@ -116,8 +116,9 @@ class _HomePageState extends State<HomePage> {
             'window.notifPerm && window.notifPerm(${ok == true})');
       } else if (c == 'test') {
         final isAdhkar = data['kind'] == 'adhkar';
+        final testId = isAdhkar ? 9998 : 9999;
         await _fln.show(
-          isAdhkar ? 9998 : 9999,
+          testId,
           (data['title'] as String?) ?? 'Test adhan',
           (data['body'] as String?) ?? 'This is how the adhan will sound.',
           NotificationDetails(
@@ -125,6 +126,10 @@ class _HomePageState extends State<HomePage> {
                   ? _adhkarDetails(timeout: 15000)
                   : _adhanDetails(timeout: 15000)),
         );
+        // Remove the test notification (and stop its sound) after 15 seconds.
+        Future.delayed(const Duration(seconds: 15), () {
+          _fln.cancel(testId);
+        });
       } else if (c == 'schedule') {
         await _fln.cancelAll();
         final items = data['items'] as List;

@@ -395,7 +395,7 @@ function vPlanEditor(tk){
 function vJHome(){
   const cnt={dump:jEntries('dump').length,notes:jEntries('notes').length,plans:jEntries('plans').length};
   return `<section class="hero" style="background:linear-gradient(135deg,#C2415A,#E0577F)"><h1>Journal</h1><p>Your private space.</p></section>
-  <div class="folders">${['dump','notes','plans'].map(k=>{const F=JF[k];return `<button class="folder card ${F.cls}" data-act="jopen" data-f="${k}" data-fk="jf-${k}"><span class="fe" aria-hidden="true">${F.em}</span><span class="ft"><b>${F.name}</b><span class="small" style="color:#5A4650">${F.desc}</span></span><span class="cnt" aria-label="${cnt[k]} saved">${cnt[k]}</span></button>`}).join('')}</div>${raniaCard()}<p class="small" style="text-align:center;opacity:.7">Love Amaya · version 21 Dec, 22:40</p>`;
+  <div class="folders">${['dump','notes','plans'].map(k=>{const F=JF[k];return `<button class="folder card ${F.cls}" data-act="jopen" data-f="${k}" data-fk="jf-${k}"><span class="fe" aria-hidden="true">${F.em}</span><span class="ft"><b>${F.name}</b><span class="small" style="color:#5A4650">${F.desc}</span></span><span class="cnt" aria-label="${cnt[k]} saved">${cnt[k]}</span></button>`}).join('')}</div>${raniaCard()}<p class="small" style="text-align:center;opacity:.7">Love Amaya · version 21 Dec, 23:05</p>`;
 }
 function vJList(k){
   const F=JF[k],E=jEntries(k);
@@ -499,8 +499,7 @@ function vFaith(){
   const tiles=sets.map(x=>`<button class="tile card ${x[2]}" data-act="adh" data-id="${x[0]}" data-fk="adh-${x[0]}" aria-expanded="${ui.adh===x[0]}"><b>${x[1]}</b><span class="small" style="color:#5A4650">${(ad[x[0]]||[]).length}/${ADHKAR[x[0]].length} done · tap to ${ui.adh===x[0]?'close':'open'}</span></button>`).join('');
   let list='';
   if(ui.adh){const set=ui.adh;const done=ad[set]||[];list=`<section class="card ${set==='sabah'?'sky':'rose'}"><h2>${set==='sabah'?'Adhkar as-Sabah':'Adhkar al-Masa'}</h2><div style="display:flex;flex-direction:column;gap:8px">${ADHKAR[set].map(a=>{const on=done.includes(a.id);if(a.c){const n=(d.adhc||{})[a.id]||0;return `<div class="item" style="${on?'background:var(--violet);color:#fff;border-color:var(--violet)':''}"><span class="ar" lang="ar" dir="rtl" style="font-size:21px;line-height:2;text-align:right;display:block;flex:1">${esc(a.ar)}${a.o?' …':''}</span><span style="display:flex;flex-direction:column;align-items:center;gap:4px"><button class="rd" data-act="adhcount" data-set="${set}" data-id="${a.id}" data-c="${a.c}" data-fk="ac-${a.id}" aria-label="Count. ${n} of ${a.c}">${n}/${a.c}</button>${n?`<button class="link" style="${on?'color:#fff':''}" data-act="adhcreset" data-set="${set}" data-id="${a.id}" data-fk="ar-${a.id}">Reset</button>`:''}</span></div>`}return `<button class="item" style="${on?'background:var(--violet);color:#fff;border-color:var(--violet)':''}" data-act="adhtick" data-set="${set}" data-id="${a.id}" data-fk="at-${a.id}" aria-pressed="${on}"><span class="ar" lang="ar" dir="rtl" style="font-size:21px;line-height:2;text-align:right;display:block">${esc(a.ar)}${a.o?' …':''}</span><span class="check" style="${on?'':'background:#fff'}">${on?CHECK:''}</span></button>`}).join('')}</div><button class="btn small" data-act="adhall" data-id="${set}">Mark all done</button></section>`}
-  const nt=NNOT(),np=nprefs();
-  const notifCard=nt?`<section class="card"><h2>Reminders</h2><p class="small">The adhan plays at each prayer time. Adhkar reminders come 20 minutes after Fajr and 30 minutes before Maghrib.</p><div class="chips"><button class="chip ${np.adhan?'on':''}" data-act="nadhan" data-fk="nadhan" aria-pressed="${!!np.adhan}">${np.adhan?'<span class="check">'+CHECK+'</span>':''}Adhan</button><button class="chip ${np.adhkar?'on':''}" data-act="nadhkar" data-fk="nadhkar" aria-pressed="${!!np.adhkar}">${np.adhkar?'<span class="check">'+CHECK+'</span>':''}Adhkar</button></div><div class="btnrow" style="justify-content:flex-start"><button class="btn ghost small" data-act="nperm" data-fk="nperm">Allow notifications</button><button class="btn ghost small" data-act="ntest" data-fk="ntest">Test the adhan</button><button class="btn ghost small" data-act="ntest2" data-fk="ntest2">Test adhkar reminder</button></div><p class="small">If the adhan does not come on time, open the phone settings, find Love Amaya, then Battery, and choose Unrestricted.</p></section>`:'';
+  const notifCard=(NNOT()&&!nsetup().done)?vNotifSetup():'';
   return `<section class="hero" style="background:linear-gradient(135deg,#0E7C6B,#8E1B38)"><h1>Faith</h1><p>Whatever you manage today is enough.</p></section>
   <section class="card butter"><div class="row"><h2>Salah</h2><span class="small" style="font-weight:800">${ns} of 5</span></div><p class="small">Dar es Salaam times (Muslim World League). ${nx?'Next: <b>'+nx[1]+' '+st.o[nx[0]].s+'</b>':'All five prayers for today have begun.'}</p><div class="chips">${sc}</div></section>
   ${notifCard}
@@ -561,7 +560,7 @@ function vWeek(){
   <section class="disc"><h2>Worth discussing with your psychiatrist</h2><ul>${insights(days).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>
   <button class="btn ghost" data-act="repopen" data-fk="repopen">Report for my psychiatrist</button>
   ${hasSample?'<button class="link" data-act="unsample">Remove sample days</button>':''}
-  <p class="small">This is a summary of what you logged. It is not a diagnosis or medical advice. Everything stays in this browser only.</p><section class="card"><h2>App lock</h2><p class="small">Your PIN keeps your notes private.</p><div class="btnrow"><button class="btn small" data-act="locknow">Lock now</button><button class="btn small ghost" data-act="lockchange">Change PIN</button></div></section>${erase}`;
+  <p class="small">This is a summary of what you logged. It is not a diagnosis or medical advice. Everything stays in this browser only.</p><section class="card"><h2>App lock</h2><p class="small">Your PIN keeps your notes private.</p><div class="btnrow"><button class="btn small" data-act="locknow">Lock now</button><button class="btn small ghost" data-act="lockchange">Change PIN</button></div></section>${vNotifSettings()}${erase}`;
 }
 
 function copyText(t){const fb=()=>{try{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e){return false}};
@@ -781,8 +780,10 @@ document.addEventListener('click',async e=>{
   else if(a==='nadhan'){nprefs().adhan=!nprefs().adhan;syncNotif()}
   else if(a==='nadhkar'){nprefs().adhkar=!nprefs().adhkar;syncNotif()}
   else if(a==='nperm'){const n=NNOT();if(n)n.postMessage(JSON.stringify({c:'perm'}));return}
-  else if(a==='ntest'){const n=NNOT();if(n){n.postMessage(JSON.stringify({c:'test'}));toast('Test sent. Wait a few seconds.')}return}
-  else if(a==='ntest2'){const n=NNOT();if(n){n.postMessage(JSON.stringify({c:'test',kind:'adhkar',title:"It's time for adhkar, "+nmr(),body:'Your morning adhkar \uD83E\uDD0D'}));toast('Test sent. Wait a few seconds.')}return}
+  else if(a==='ntest'){const n=NNOT();if(n){ui.nasked='adhan';ui.nno=null;n.postMessage(JSON.stringify({c:'test'}));toast('Test sent. Wait a few seconds.')}render();return}
+  else if(a==='nyes'){const ns=nsetup();ns[ds.v]=true;ui.nasked=null;ui.nno=null;if(ns.perm&&ns.adhan&&ns.adhkar){ns.done=true;toast('All set. Your reminders are ready.')}}
+  else if(a==='nno'){ui.nno=ds.v}
+  else if(a==='ntest2'){const n=NNOT();if(n){ui.nasked='adhkar';ui.nno=null;n.postMessage(JSON.stringify({c:'test',kind:'adhkar',title:"It's time for adhkar, "+nmr(),body:'Your morning adhkar \uD83E\uDD0D'}));toast('Test sent. Wait a few seconds.')}render();return}
   else if(a==='sample')addSample();
   else if(a==='unsample'){for(const k of Object.keys(S.days))if(S.days[k].sample)delete S.days[k]}
   else if(a==='erase-yes'){S={name:S.name||'Amira',days:{},custom:[],notes:[],meds:[],phq:[],dumps:[],plans:{},chat:[],lock:S.lock,ai:S.ai};ui.confirmErase=false;ui.draft='';toast('Everything erased')}
@@ -811,6 +812,18 @@ async function initCaps(){
 function NNOT(){try{return typeof Notif!=='undefined'&&Notif&&Notif.postMessage?Notif:null}catch(e){return null}}
 function nprefs(){if(!S.notif)S.notif={adhan:true,adhkar:true};return S.notif}
 function nmr(){return (S.name||'Amira')}
+function nsetup(){if(!S.notifSetup)S.notifSetup={perm:false,adhan:false,adhkar:false,done:false};return S.notifSetup}
+function vNotifSetup(){
+  const ns=nsetup(),q=ui.nasked;
+  const row=(ok,t)=>`<div class="row" style="gap:10px;justify-content:flex-start"><span class="check" style="${ok?'background:var(--violet);color:#fff;border-color:var(--violet)':'background:#fff'}">${ok?CHECK:''}</span><span style="font-weight:800">${t}</span></div>`;
+  const ask=k=>`<p style="font-weight:800;margin:4px 0 0">Did you hear it?</p><div class="btnrow" style="justify-content:flex-start"><button class="btn small" data-act="nyes" data-v="${k}" data-fk="nyes">Yes, I heard it</button><button class="btn small ghost" data-act="nno" data-v="${k}" data-fk="nno">No</button></div>${ui.nno===k?'<p class="small">Turn the volume up, then open the phone settings, Apps, Love Amaya, Notifications, and make sure they are on. Then try again.</p><button class="btn ghost small" data-act="'+(k==='adhan'?'ntest':'ntest2')+'" data-fk="nagain">Play it again</button>':''}`;
+  let b=row(ns.perm,'1. Allow notifications')+(ns.perm?'':'<button class="btn small" data-act="nperm" data-fk="nperm">Allow notifications</button>');
+  if(ns.perm){b+=row(ns.adhan,'2. Hear the adhan')+(ns.adhan?'':(q==='adhan'?ask('adhan'):'<button class="btn small" data-act="ntest" data-fk="ntest">Play the adhan test</button>'))}
+  if(ns.perm&&ns.adhan){b+=row(ns.adhkar,'3. Hear the adhkar reminder')+(ns.adhkar?'':(q==='adhkar'?ask('adhkar'):'<button class="btn small" data-act="ntest2" data-fk="ntest2">Play the adhkar test</button>'))}
+  return `<section class="card"><h2>Set up your reminders</h2><p class="small">Three quick steps, so the adhan and adhkar reminders reach you on time. This card goes away when you are done.</p><div style="display:flex;flex-direction:column;gap:10px">${b}</div><p class="small">Last, in the phone settings: Apps, Love Amaya, Battery, then choose Unrestricted.</p></section>`}
+function vNotifSettings(){
+  const nt=NNOT();if(!nt)return '';const np=nprefs();
+  return `<section class="card"><h2>Reminders</h2><p class="small">The adhan plays at each prayer time. Adhkar reminders come 20 minutes after Fajr and 30 minutes before Maghrib.</p><div class="chips"><button class="chip ${np.adhan?'on':''}" data-act="nadhan" data-fk="nadhan" aria-pressed="${!!np.adhan}">${np.adhan?'<span class="check">'+CHECK+'</span>':''}Adhan</button><button class="chip ${np.adhkar?'on':''}" data-act="nadhkar" data-fk="nadhkar" aria-pressed="${!!np.adhkar}">${np.adhkar?'<span class="check">'+CHECK+'</span>':''}Adhkar</button></div><div class="btnrow" style="justify-content:flex-start"><button class="btn ghost small" data-act="nperm" data-fk="nperm">Allow notifications</button><button class="btn ghost small" data-act="ntest" data-fk="ntest">Test the adhan</button><button class="btn ghost small" data-act="ntest2" data-fk="ntest2">Test adhkar reminder</button></div><p class="small">If the adhan does not come on time, open the phone settings, Apps, Love Amaya, Battery, and choose Unrestricted.</p></section>`}
 function buildSchedule(){
   const t=dsmToday(),p=nprefs(),items=[],now=Date.now();
   for(let i=0;i<14;i++){
@@ -826,7 +839,7 @@ function buildSchedule(){
   }
   return items}
 function syncNotif(){const n=NNOT();if(!n)return;try{n.postMessage(JSON.stringify({c:'schedule',items:buildSchedule()}))}catch(e){}}
-window.notifPerm=ok=>{toast(ok?'Notifications are on.':'Notifications are off. Please allow them in the phone settings.')};
+window.notifPerm=ok=>{if(ok){nsetup().perm=true;save();render()}toast(ok?'Notifications are on.':'Notifications are off. Please allow them in the phone settings.')};
 setTimeout(()=>{const n=NNOT();if(!n)return;if(!S.notifAsked){S.notifAsked=true;save();try{n.postMessage(JSON.stringify({c:'perm'}))}catch(e){}}syncNotif()},1500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNotif()});
 
