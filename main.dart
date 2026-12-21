@@ -110,11 +110,13 @@ class _HomePageState extends State<HomePage> {
         _controller.runJavaScript(
             'window.notifPerm && window.notifPerm(${ok == true})');
       } else if (c == 'test') {
+        final isAdhkar = data['kind'] == 'adhkar';
         await _fln.show(
-          9999,
-          'Test adhan',
-          'This is how the adhan will sound.',
-          const NotificationDetails(android: _adhanAndroid),
+          isAdhkar ? 9998 : 9999,
+          (data['title'] as String?) ?? 'Test adhan',
+          (data['body'] as String?) ?? 'This is how the adhan will sound.',
+          NotificationDetails(
+              android: isAdhkar ? _adhkarAndroid : _adhanAndroid),
         );
       } else if (c == 'schedule') {
         await _fln.cancelAll();
