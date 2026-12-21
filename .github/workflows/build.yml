@@ -45,6 +45,30 @@ jobs:
           grep -q 'TTS_SERVICE' android/app/src/main/AndroidManifest.xml || sed -i 's#<application#<queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>\n    <application#' android/app/src/main/AndroidManifest.xml
           grep -q 'android.permission.INTERNET' android/app/src/main/AndroidManifest.xml || sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' android/app/src/main/AndroidManifest.xml
 
+      - name: Add the adhan sound, notification permissions and settings
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          cp adhan.mp3 android/app/src/main/res/raw/adhan.mp3
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@raw/adhan" />' > android/app/src/main/res/raw/keep.xml
+          M=android/app/src/main/AndroidManifest.xml
+          for p in POST_NOTIFICATIONS USE_EXACT_ALARM SCHEDULE_EXACT_ALARM RECEIVE_BOOT_COMPLETED VIBRATE WAKE_LOCK; do
+            grep -q "android.permission.$p\"" $M || sed -i "s#<application#<uses-permission android:name=\"android.permission.$p\"/>\n    <application#" $M
+          done
+          grep -q 'ScheduledNotificationReceiver' $M || sed -i 's#</application>#    <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />\n    <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">\n      <intent-filter>\n        <action android:name="android.intent.action.BOOT_COMPLETED"/>\n        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>\n        <action android:name="android.intent.action.QUICKBOOT_POWERON"/>\n        <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>\n      </intent-filter>\n    </receiver>\n  </application>#' $M
+          f=android/app/build.gradle.kts
+          if [ -f "$f" ]; then
+            sed -i '/compileOptions {/a\        isCoreLibraryDesugaringEnabled = true' "$f"
+            sed -i '/release {/a\            isMinifyEnabled = false\n            isShrinkResources = false' "$f"
+            printf '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n' >> "$f"
+          else
+            f=android/app/build.gradle
+            sed -i '/compileOptions {/a\        coreLibraryDesugaringEnabled true' "$f"
+            sed -i '/release {/a\            minifyEnabled false\n            shrinkResources false' "$f"
+            printf '\ndependencies {\n    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.4"\n}\n' >> "$f"
+          fi
+          echo "----- manifest -----"; cat $M
+          echo "----- gradle -----"; cat "$f"
+
       - name: Turn off the Android lint check (it crashes on this build)
         run: |
           f=android/app/build.gradle.kts
