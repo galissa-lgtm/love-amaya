@@ -49,31 +49,34 @@ class _HomePageState extends State<HomePage> {
   final FlutterTts _tts = FlutterTts();
   final FlutterLocalNotificationsPlugin _fln = FlutterLocalNotificationsPlugin();
 
-  static const AndroidNotificationDetails _adhanAndroid =
+  AndroidNotificationDetails _adhanDetails({int? timeout}) =>
       AndroidNotificationDetails(
-    'adhan_v1',
-    'Adhan',
-    channelDescription: 'Plays the adhan at each prayer time',
-    importance: Importance.max,
-    priority: Priority.high,
-    playSound: true,
-    sound: RawResourceAndroidNotificationSound('adhan'),
-    audioAttributesUsage: AudioAttributesUsage.alarm,
-    category: AndroidNotificationCategory.alarm,
-    visibility: NotificationVisibility.public,
-    icon: '@mipmap/ic_launcher',
-  );
+        'adhan_v1',
+        'Adhan',
+        channelDescription: 'Plays the adhan at each prayer time',
+        importance: Importance.max,
+        priority: Priority.high,
+        playSound: true,
+        sound: const RawResourceAndroidNotificationSound('adhan'),
+        audioAttributesUsage: AudioAttributesUsage.alarm,
+        category: AndroidNotificationCategory.alarm,
+        visibility: NotificationVisibility.public,
+        icon: '@mipmap/ic_launcher',
+        timeoutAfter: timeout,
+      );
 
-  static const AndroidNotificationDetails _adhkarAndroid =
+  AndroidNotificationDetails _adhkarDetails({int? timeout}) =>
       AndroidNotificationDetails(
-    'adhkar_v1',
-    'Adhkar reminders',
-    channelDescription: 'Morning and evening adhkar reminders',
-    importance: Importance.high,
-    priority: Priority.high,
-    playSound: true,
-    icon: '@mipmap/ic_launcher',
-  );
+        'adhkar_v2',
+        'Adhkar reminders',
+        channelDescription: 'Morning and evening adhkar reminders',
+        importance: Importance.high,
+        priority: Priority.high,
+        playSound: true,
+        sound: const RawResourceAndroidNotificationSound('adhkar'),
+        icon: '@mipmap/ic_launcher',
+        timeoutAfter: timeout,
+      );
 
   Future<void> _initNotif() async {
     try {
@@ -91,10 +94,12 @@ class _HomePageState extends State<HomePage> {
         audioAttributesUsage: AudioAttributesUsage.alarm,
       ));
       await a?.createNotificationChannel(const AndroidNotificationChannel(
-        'adhkar_v1',
+        'adhkar_v2',
         'Adhkar reminders',
         description: 'Morning and evening adhkar reminders',
         importance: Importance.high,
+        playSound: true,
+        sound: RawResourceAndroidNotificationSound('adhkar'),
       ));
     } catch (_) {}
   }
@@ -116,7 +121,9 @@ class _HomePageState extends State<HomePage> {
           (data['title'] as String?) ?? 'Test adhan',
           (data['body'] as String?) ?? 'This is how the adhan will sound.',
           NotificationDetails(
-              android: isAdhkar ? _adhkarAndroid : _adhanAndroid),
+              android: isAdhkar
+                  ? _adhkarDetails(timeout: 15000)
+                  : _adhanDetails(timeout: 15000)),
         );
       } else if (c == 'schedule') {
         await _fln.cancelAll();
@@ -132,7 +139,9 @@ class _HomePageState extends State<HomePage> {
             it['body'] as String,
             when,
             NotificationDetails(
-                android: isAdhan ? _adhanAndroid : _adhkarAndroid),
+                android: isAdhan
+                    ? _adhanDetails(timeout: 300000)
+                    : _adhkarDetails(timeout: 1800000)),
             androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
             uiLocalNotificationDateInterpretation:
                 UILocalNotificationDateInterpretation.absoluteTime,
