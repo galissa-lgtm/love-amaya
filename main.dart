@@ -130,6 +130,20 @@ class _HomePageState extends State<HomePage> {
         Future.delayed(const Duration(seconds: 15), () {
           _fln.cancel(testId);
         });
+      } else if (c == 'testlater') {
+        // Works like a real prayer time: scheduled one minute from now.
+        final when = tz.TZDateTime.fromMillisecondsSinceEpoch(
+            tz.UTC, DateTime.now().millisecondsSinceEpoch + 60000);
+        await _fln.zonedSchedule(
+          9997,
+          (data['title'] as String?) ?? 'Test adhan',
+          (data['body'] as String?) ?? 'Scheduled test.',
+          when,
+          NotificationDetails(android: _adhanDetails(timeout: 15000)),
+          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+          uiLocalNotificationDateInterpretation:
+              UILocalNotificationDateInterpretation.absoluteTime,
+        );
       } else if (c == 'schedule') {
         await _fln.cancelAll();
         final items = data['items'] as List;

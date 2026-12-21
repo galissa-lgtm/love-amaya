@@ -325,7 +325,15 @@ function vHard(d){
 /* ---------- NOTES ---------- */
 const OPEN=['Thank you for sharing this.','I hear you.','I am here with you.','Thank you for writing this down.'];
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function localReply(text){for(const t of THEMES){if(t.re.test(text))return{text:pick(OPEN)+' '+t.t,by:'Gentle guide in the app · '+t.g}}return{text:"Thank you for writing this down, "+(S.name||'Amira')+". Putting feelings into words is a helpful step, because it makes them a little easier to look at. What do you need most right now: rest, company, or one small step forward? If you want, write a few more lines.",by:'Gentle guide in the app'}}
+const ASKP=["Let's keep it very small. Drink a glass of water, then sit somewhere with light, by a window if you can, and breathe slowly for one minute: in for 4, out for 6. Afterwards, tell me how your body feels.","One small step is enough right now. Stand up, stretch your arms up high, and walk to another room and back. Movement changes how the body feels, even a little. Then come back and write one line about how it felt.","You do not have to fix the whole day. Pick the smallest task you can see, like washing one cup or putting one thing away, and do only that. When it is done, tick it as a small win in the app.","Maybe you do not have to carry this alone. A short message to someone safe, even just \"thinking of you\", can lighten the weight. You can use the button on Home to talk to your sister Rania.","Let's try grounding. Look around and name 5 things you can see, 4 you can touch and 3 you can hear. It brings your mind back to this moment. Then tell me what you noticed."];
+const DOWNP=["I am sorry it feels heavy right now. Low mood makes everything look darker than it may be. You do not have to do much: rest if you need to, and when you are ready, one tiny step. Would you like me to suggest one?","Feeling down is hard, and it is okay to say it out loud. You are not weak for feeling this way. What is making today heavier: tiredness, worry, or something that happened?","Thank you for telling me honestly. On heavy days the goal is not to feel great, only to be kind to yourself and do very little, gently. Have you had water and something to eat today?"];
+const FALLP=["Thank you for writing this down, @. Putting feelings into words is a helpful step, because it makes them a little easier to look at. What do you need most right now: rest, company, or one small step forward?","I am listening, @. Tell me a little more: what is the hardest part of this right now?","Thank you for sharing that with me. It matters. Would it help more to talk it through, or to find one small thing to do?","I hear you. You do not have to find the right words. Write whatever comes, and I will stay with you."];
+function localReply(text){
+  const k=(ui.rc=(ui.rc||Math.floor(Math.random()*5))+1),nmv=S.name||'Amira';
+  if(/what (should|can|do|shall) i|what now|what next|help me|nifanye nini|nifanyeje|nisaidie|nisaidieje/i.test(text))return{text:ASKP[k%ASKP.length],by:'Gentle guide in the app · One small step'};
+  for(const t of THEMES){if(t.re.test(text))return{text:pick(OPEN)+' '+t.t,by:'Gentle guide in the app · '+t.g}}
+  if(/feel(ing)?\s+(down|low|sad|empty|heavy|flat|bad|tired)|\bsad\b|\bdown\b|depress|\bcry|huzuni|nalia|nimechoka|moyo mzito/i.test(text))return{text:DOWNP[k%DOWNP.length],by:'Gentle guide in the app'};
+  return{text:FALLP[k%FALLP.length].replace('@',nmv),by:'Gentle guide in the app'}}
 function micLabel(){return ui.listening?'Listening… tap to stop':'Tap and talk'}
 function vNotesMain(){
   const old=S.notes.map(n=>`<article class="note"><span class="small" style="font-weight:800">${fmtTs(n.ts)}</span><p class="t">${esc(n.text)}</p>${n.crisis?crisisCard():''}${n.reply?`<div class="reply"><h3>A reply for you</h3><p>${esc(n.reply)}</p></div>`:''}<button class="link" data-act="delnote" data-id="${esc(n.id)}">Delete this note</button></article>`).join('');
@@ -364,7 +372,7 @@ function tkey(){const d=new Date();d.setDate(d.getDate()+1);return dkey(d)}
 function ens(k){S.plans=S.plans||{};return S.plans[k]=S.plans[k]||{top:['','',''],td:[false,false,false],items:[],nice:''}}
 function fmtTs(ts){return esc(new Date(ts).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}
 /* ---------- JOURNAL: three folders ---------- */
-const JF={dump:{name:'My Brain Dumps',desc:'Everything on your mind, in any order.',em:'🧠',cls:'butter',newl:'＋ New brain dump'},notes:{name:'Saved Notes',desc:'Notes you wrote, and your thought checks.',em:'📒',cls:'lilac',newl:'＋ Write or talk'},plans:{name:'My Plans',desc:'Plans for tomorrow and the days after.',em:'🌙',cls:'sky',newl:'＋ Plan tomorrow'}};
+const JF={dump:{name:'My Brain Dumps',desc:'Everything on your mind, in any order.',em:'🧠',cls:'butter',newl:'＋ New brain dump'},notes:{name:'Saved Notes',desc:'Notes you wrote, and your thought checks.',em:'📒',cls:'lilac',newl:'＋ Write a note'},plans:{name:'My Plans',desc:'Plans for tomorrow and the days after.',em:'🌙',cls:'sky',newl:'＋ Plan tomorrow'}};
 function planHas(P){return !!P&&((P.top||[]).some(t=>(t||'').trim())||(P.items||[]).length>0||(P.nice||'').trim().length>0)}
 function dShort(ts){return new Date(ts).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
 function jEntries(k){
@@ -374,12 +382,16 @@ function jEntries(k){
 }
 function jBackBtn(label){return `<button class="btn ghost small" data-act="jback" data-fk="jback" style="align-self:flex-start">← ${label}</button>`}
 function jBack(){stopSpeak();if(ui.jed){ui.jed=false}else if(ui.je){ui.je=null;ui.jdel=null}else ui.jf=null;render();window.scrollTo(0,0)}
+function planDoneCheck(k){const P=(S.plans||{})[k];if(!P)return;const total=P.top.filter(t=>t.trim()).length+P.items.length,dn=P.top.filter((t,i)=>t.trim()&&P.td[i]).length+P.items.filter(x=>x.done).length;if(total>0&&dn===total){ui.pcel=Date.now();setTimeout(()=>{try{render()}catch(e){}},3100)}else ui.pcel=0}
 function vPlanToday(){
   const T=dkey(),TP=(S.plans||{})[T];if(!TP)return '';
   const tick=(on,act,k,i,txt)=>`<button class="item" style="${on?'background:var(--violet);color:#fff;border-color:var(--violet)':''}" data-act="${act}" data-k="${k}" data-i="${i}" data-fk="${act}-${k}-${i}" aria-pressed="${on}"><span>${esc(txt)}</span><span class="check${on?' ticked':''}" style="${on?'color:var(--violet)':'background:#fff'}">${on?CHECK:''}</span></button>`;
   const tops=TP.top.map((t,i)=>t.trim()?tick(!!TP.td[i],'tmtop',T,i,t):'').join(''),its=TP.items.map((it,i)=>tick(it.done,'tmtoggle',T,i,it.t)).join('');
   if(!(tops||its||(TP.nice||'').trim()))return '';
-  return `<section class="card mint"><h2>Today's plan</h2><p class="small">You prepared this earlier. Tap what you have done.</p><div style="display:flex;flex-direction:column;gap:8px">${tops}${its}</div>${(TP.nice||'').trim()?`<p style="font-weight:800">Looking forward to: ${esc(TP.nice)}</p>`:''}</section>`;
+  const total=TP.top.filter(t=>t.trim()).length+TP.items.length,dn=TP.top.filter((t,i)=>t.trim()&&TP.td[i]).length+TP.items.filter(x=>x.done).length;
+  const alld=total>0&&dn===total;
+  if(alld&&!(ui.pcel&&Date.now()-ui.pcel<3000))return `<div class="winsline" style="cursor:default"><span>✅ Today's plan: all done</span></div>`;
+  return `<section class="card mint"><h2>Today's plan</h2><p class="small">${alld?'All done. Well done!':'You prepared this earlier. Tap what you have done.'}</p><div style="display:flex;flex-direction:column;gap:8px">${tops}${its}</div>${(TP.nice||'').trim()?`<p style="font-weight:800">Looking forward to: ${esc(TP.nice)}</p>`:''}</section>`;
 }
 function vPlanEditor(tk){
   const P=ens(tk);
@@ -395,16 +407,17 @@ function vPlanEditor(tk){
 function vJHome(){
   const cnt={dump:jEntries('dump').length,notes:jEntries('notes').length,plans:jEntries('plans').length};
   return `<section class="hero" style="background:linear-gradient(135deg,#C2415A,#E0577F)"><h1>Journal</h1><p>Your private space.</p></section>
-  <div class="folders">${['dump','notes','plans'].map(k=>{const F=JF[k];return `<button class="folder card ${F.cls}" data-act="jopen" data-f="${k}" data-fk="jf-${k}"><span class="fe" aria-hidden="true">${F.em}</span><span class="ft"><b>${F.name}</b><span class="small" style="color:#5A4650">${F.desc}</span></span><span class="cnt" aria-label="${cnt[k]} saved">${cnt[k]}</span></button>`}).join('')}</div>${raniaCard()}<p class="small" style="text-align:center;opacity:.7">Love Amaya · version 21 Dec, 23:05</p>`;
+  <div class="folders">${['dump','notes','plans'].map(k=>{const F=JF[k];return `<button class="folder card ${F.cls}" data-act="jopen" data-f="${k}" data-fk="jf-${k}"><span class="fe" aria-hidden="true">${F.em}</span><span class="ft"><b>${F.name}</b><span class="small" style="color:#5A4650">${F.desc}</span></span><span class="cnt" aria-label="${cnt[k]} saved">${cnt[k]}</span></button>`}).join('')}</div>${raniaCard()}<p class="small" style="text-align:center;opacity:.7">Love Amaya · version 21 Dec, 23:55</p>`;
 }
 function vJList(k){
   const F=JF[k],E=jEntries(k);
   const list=E.map(e=>`<button class="entry" data-act="jentry" data-id="${esc(e.id)}" data-fk="je-${esc(e.id)}"><span class="em" aria-hidden="true">${e.em}</span><span class="eb"><b class="ttl">${esc(e.title)}</b><span class="pv">${esc(e.prev)}</span><span class="small">${e.time?fmtTs(e.ts):esc(dShort(e.ts))}</span></span></button>`).join('');
-  return `${jBackBtn('Journal')}<h1 style="margin-top:4px">${F.name}</h1><p class="sub">${F.desc}</p><button class="btn" data-act="jnew" data-fk="jnew">${F.newl}</button>${k==='plans'?vPlanToday():''}<div style="display:flex;flex-direction:column;gap:10px">${list||'<p class="small" style="padding:0 4px">Nothing here yet.</p>'}</div>`;
+  return `${jBackBtn('Journal')}<h1 style="margin-top:4px">${F.name}</h1><p class="sub">${F.desc}</p>${k==='notes'?`<button class="btn" data-act="jnew" data-m="write" data-fk="jnew-w">＋ Write a private note</button><button class="btn ghost" data-act="jnew" data-m="talk" data-fk="jnew-t">＋ Talk to me</button>`:`<button class="btn" data-act="jnew" data-fk="jnew">${F.newl}</button>`}${k==='plans'?vPlanToday():''}<div style="display:flex;flex-direction:column;gap:10px">${list||'<p class="small" style="padding:0 4px">Nothing here yet.</p>'}</div>`;
 }
 function vJNew(k){
   const F=JF[k];
   if(k==='dump')return `${jBackBtn(F.name)}<section class="card butter"><h2>New brain dump</h2><p class="small">Put everything that is in your head here, in any order. Messy is fine. Nobody is grading this.</p><input type="text" id="jTitle" maxlength="60" placeholder="Title (optional)" value="${esc(ui.jtitle||'')}" aria-label="Title, optional"><textarea id="dumpText" aria-label="Brain dump" placeholder="Everything on my mind…" style="min-height:160px">${esc(ui.dump)}</textarea><p class="small" style="text-align:center">To talk instead of typing, tap the microphone on your keyboard, next to the space bar.</p><button class="btn" data-act="dumpsave">Save my brain dump</button></section>`;
+  if(k==='notes'&&ui.nm==='write')return `${jBackBtn(F.name)}<section class="card lilac"><h2>A private note</h2><p class="small">Only you can read this. Nobody answers it, and nothing is sent anywhere.</p><input type="text" id="jTitle" maxlength="60" placeholder="Title (optional)" value="${esc(ui.jtitle||'')}" aria-label="Title, optional"><textarea id="privText" aria-label="Private note" placeholder="Write whatever you like…" style="min-height:160px">${esc(ui.priv||'')}</textarea><p class="small" style="text-align:center">To talk instead of typing, tap the microphone on your keyboard, next to the space bar.</p><button class="btn" data-act="privsave" data-fk="privsave">Save my note</button></section>`;
   if(k==='notes')return `${jBackBtn(F.name)}${vNotesMain()}`;
   return `${jBackBtn(F.name)}${vPlanEditor(ui.pk||tkey())}<button class="btn" data-act="jback">Done</button>`;
 }
@@ -714,19 +727,20 @@ document.addEventListener('click',async e=>{
   if(a==='plankey'){const from=ui.pk||tkey(),to=ds.v==='today'?dkey():tkey();if(from!==to){const src=(S.plans||{})[from];if(src){if(planHas(src)){const dst=ens(to);if(!planHas(dst)){S.plans[to]=src}else{src.top.forEach((t,i)=>{if(!t.trim())return;const j=dst.top.findIndex(x=>!x.trim());if(j>=0){dst.top[j]=t;dst.td[j]=!!src.td[i]}else dst.items.push({t,done:!!src.td[i]})});src.items.forEach(it=>dst.items.push(it));if((src.nice||'').trim())dst.nice=(dst.nice||'').trim()?dst.nice.trim()+'; '+src.nice.trim():src.nice}}delete S.plans[from]}ui.pk=to;save()}render();return}
   if(a==='planmove'){const src=(S.plans||{})[ds.id],T=dkey();if(src){const dst=ens(T);if(!planHas(dst)){S.plans[T]=src}else{src.top.forEach((t,i)=>{if(!t.trim())return;const j=dst.top.findIndex(x=>!x.trim());if(j>=0){dst.top[j]=t;dst.td[j]=!!src.td[i]}else dst.items.push({t,done:!!src.td[i]})});src.items.forEach(it=>dst.items.push(it));if((src.nice||'').trim())dst.nice=(dst.nice||'').trim()?dst.nice.trim()+'; '+src.nice.trim():src.nice}if(S.plans[ds.id]===src&&S.plans[T]!==src)delete S.plans[ds.id];if(S.plans[T]===src&&ds.id!==T)delete S.plans[ds.id];ui.je=T;save();toast('Moved to today. It now shows on Home.')}render();window.scrollTo(0,0);return}
   if(a==='jback'){jBack();return}
-  if(a==='jnew'){ui.je='new';ui.jed=false;ui.jtitle='';if(ui.jf==='plans')ui.pk=(new Date().getHours()<5)?dkey():tkey();render();window.scrollTo(0,0);return}
+  if(a==='jnew'){ui.je='new';ui.jed=false;ui.jtitle='';ui.nm=ds.m||'talk';if(ui.jf==='plans')ui.pk=(new Date().getHours()<5)?dkey():tkey();render();window.scrollTo(0,0);return}
   if(a==='jentry'){ui.je=ds.id;ui.jed=false;ui.jdel=null;render();window.scrollTo(0,0);return}
   if(a==='jedit'){const e=jEntries(ui.jf).find(x=>x.id===ds.id);if(e){if(ui.jf==='plans'){ui.pk=ds.id}else{ui.jtitle=(e.raw.title||'');ui.jtext=e.raw.text||''}ui.jed=true}render();window.scrollTo(0,0);return}
   if(a==='jcancel'){ui.jed=false;render();window.scrollTo(0,0);return}
   if(a==='jsave'){const arr=ui.jf==='dump'?S.dumps:S.notes,n=arr.find(x=>x.id===ui.je),t=(ui.jtext||'').trim();if(!n)return;if(!t){toast('The text cannot be empty.');return}n.text=t;const ti=(ui.jtitle||'').trim().slice(0,60);if(ti)n.title=ti;else delete n.title;save();ui.jed=false;toast('Saved');render();window.scrollTo(0,0);return}
   if(a==='jdel'){if(ui.jdel!==ds.id){ui.jdel=ds.id;render();return}const k=ui.jf;if(k==='dump')S.dumps=S.dumps.filter(x=>x.id!==ds.id);else if(k==='notes')S.notes=S.notes.filter(x=>x.id!==ds.id);else if(S.plans)delete S.plans[ds.id];ui.jdel=null;ui.je=null;ui.jed=false;save();toast('Deleted');render();window.scrollTo(0,0);return}
+  if(a==='privsave'){const t=(ui.priv||'').trim();if(!t){toast('Write something first.');return}const ti=(ui.jtitle||'').trim().slice(0,60);const o={id:'n'+Date.now(),ts:Date.now(),text:t};if(ti)o.title=ti;S.notes.unshift(o);ui.priv='';ui.jtitle='';ui.je=null;save();render();window.scrollTo(0,0);toast('Saved. Only you can see this.');return}
   if(a==='dumpsave'){const t=(ui.dump||'').trim();if(!t){toast('Write something first.');return}const ti=(ui.jtitle||'').trim().slice(0,60);const o={id:'d'+Date.now(),ts:Date.now(),text:t};if(ti)o.title=ti;S.dumps.unshift(o);ui.dump='';ui.jtitle='';ui.je=null;save();render();window.scrollTo(0,0);toast('Saved. Your head is a little lighter.');return}
   if(a==='dumpopen'){ui.dopen=ui.dopen===ds.id?null:ds.id;render();return}
   if(a==='dumpask'){ui.ddel=ds.id;render();return}
   if(a==='dumpdel'){ui.ddel=null;S.dumps=S.dumps.filter(n=>n.id!==ds.id);save();render();return}
   if(a==='tmadd'){const el=document.getElementById('tmItem');const v=((el&&el.value)||'').trim().slice(0,80);if(!v){toast('Write it first.');return}ens(ds.k).items.push({t:v,done:false});save();render();return}
-  if(a==='tmtoggle'){const it=ens(ds.k).items[+ds.i];if(it){it.done=!it.done;if(it.done)praise()}save();render();return}
-  if(a==='tmtop'){const P=ens(ds.k);P.td[+ds.i]=!P.td[+ds.i];if(P.td[+ds.i])praise();save();render();return}
+  if(a==='tmtoggle'){const it=ens(ds.k).items[+ds.i];if(it){it.done=!it.done;if(it.done)praise()}planDoneCheck(ds.k);save();render();return}
+  if(a==='tmtop'){const P=ens(ds.k);P.td[+ds.i]=!P.td[+ds.i];if(P.td[+ds.i])praise();planDoneCheck(ds.k);save();render();return}
   if(a==='tmdel'){ens(ds.k).items.splice(+ds.i,1);save();render();return}
   if(a==='pin'){await lkPin(ds.d);return}
   if(a==='lksave'){const q=+document.getElementById('lkQ').value,ans=(document.getElementById('lkA').value||'').trim().toLowerCase();if(ans.length<2){toast('Write an answer first.');return}S.lock={h:ui.lk.h,q,a:await hsh(ans)};save();ui.unlocked=true;ui.lk=null;render();window.scrollTo(0,0);return}
@@ -781,6 +795,7 @@ document.addEventListener('click',async e=>{
   else if(a==='nadhkar'){nprefs().adhkar=!nprefs().adhkar;syncNotif()}
   else if(a==='nperm'){const n=NNOT();if(n)n.postMessage(JSON.stringify({c:'perm'}));return}
   else if(a==='ntest'){const n=NNOT();if(n){ui.nasked='adhan';ui.nno=null;n.postMessage(JSON.stringify({c:'test'}));toast('Test sent. Wait a few seconds.')}render();return}
+  else if(a==='ntest3'){const n=NNOT();if(n){n.postMessage(JSON.stringify({c:'testlater',title:'Test adhan',body:'This was scheduled one minute ago.'}));toast('Done. Lock your phone. The adhan comes in one minute.')}return}
   else if(a==='nyes'){const ns=nsetup();ns[ds.v]=true;ui.nasked=null;ui.nno=null;if(ns.perm&&ns.adhan&&ns.adhkar){ns.done=true;toast('All set. Your reminders are ready.')}}
   else if(a==='nno'){ui.nno=ds.v}
   else if(a==='ntest2'){const n=NNOT();if(n){ui.nasked='adhkar';ui.nno=null;n.postMessage(JSON.stringify({c:'test',kind:'adhkar',title:"It's time for adhkar, "+nmr(),body:'Your morning adhkar \uD83E\uDD0D'}));toast('Test sent. Wait a few seconds.')}render();return}
@@ -790,7 +805,7 @@ document.addEventListener('click',async e=>{
   else return;
   save();render();
 });
-document.addEventListener('input',e=>{const id=e.target.id;if(id==='noteText')ui.draft=e.target.value;if(id==='flowNote'&&ui.flow)ui.flow.note=e.target.value;else if(id==='dumpText')ui.dump=e.target.value;else if(/^tmTop[012]$/.test(id)){ens(ui.pk||tkey()).top[+id.slice(-1)]=e.target.value;save()}else if(id==='tmNice'){ens(ui.pk||tkey()).nice=e.target.value;save()}else if(id==='jTitle')ui.jtitle=e.target.value;else if(id==='jText')ui.jtext=e.target.value;else if(id==='tcA')ui.tc.a=e.target.value;else if(id==='tcB')ui.tc.b=e.target.value;else if(id==='tcC')ui.tc.c=e.target.value});
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='privText')ui.priv=e.target.value;if(id==='noteText')ui.draft=e.target.value;if(id==='flowNote'&&ui.flow)ui.flow.note=e.target.value;else if(id==='dumpText')ui.dump=e.target.value;else if(/^tmTop[012]$/.test(id)){ens(ui.pk||tkey()).top[+id.slice(-1)]=e.target.value;save()}else if(id==='tmNice'){ens(ui.pk||tkey()).nice=e.target.value;save()}else if(id==='jTitle')ui.jtitle=e.target.value;else if(id==='jText')ui.jtext=e.target.value;else if(id==='tcA')ui.tc.a=e.target.value;else if(id==='tcB')ui.tc.b=e.target.value;else if(id==='tcC')ui.tc.c=e.target.value});
 document.addEventListener('change',e=>{if(e.target.id==='aiSwitch'){S.ai=e.target.checked;save()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='winInput'||e.target.id==='tmItem')){e.preventDefault();const b=document.querySelector(e.target.id==='tmItem'?'[data-act="tmadd"]':'[data-act="addwin"]');if(b)b.click()}});
 
@@ -823,7 +838,7 @@ function vNotifSetup(){
   return `<section class="card"><h2>Set up your reminders</h2><p class="small">Three quick steps, so the adhan and adhkar reminders reach you on time. This card goes away when you are done.</p><div style="display:flex;flex-direction:column;gap:10px">${b}</div><p class="small">Last, in the phone settings: Apps, Love Amaya, Battery, then choose Unrestricted.</p></section>`}
 function vNotifSettings(){
   const nt=NNOT();if(!nt)return '';const np=nprefs();
-  return `<section class="card"><h2>Reminders</h2><p class="small">The adhan plays at each prayer time. Adhkar reminders come 20 minutes after Fajr and 30 minutes before Maghrib.</p><div class="chips"><button class="chip ${np.adhan?'on':''}" data-act="nadhan" data-fk="nadhan" aria-pressed="${!!np.adhan}">${np.adhan?'<span class="check">'+CHECK+'</span>':''}Adhan</button><button class="chip ${np.adhkar?'on':''}" data-act="nadhkar" data-fk="nadhkar" aria-pressed="${!!np.adhkar}">${np.adhkar?'<span class="check">'+CHECK+'</span>':''}Adhkar</button></div><div class="btnrow" style="justify-content:flex-start"><button class="btn ghost small" data-act="nperm" data-fk="nperm">Allow notifications</button><button class="btn ghost small" data-act="ntest" data-fk="ntest">Test the adhan</button><button class="btn ghost small" data-act="ntest2" data-fk="ntest2">Test adhkar reminder</button></div><p class="small">If the adhan does not come on time, open the phone settings, Apps, Love Amaya, Battery, and choose Unrestricted.</p></section>`}
+  return `<section class="card"><h2>Reminders</h2><p class="small">The adhan plays at each prayer time. Adhkar reminders come 20 minutes after Fajr and 30 minutes before Maghrib.</p><div class="chips"><button class="chip ${np.adhan?'on':''}" data-act="nadhan" data-fk="nadhan" aria-pressed="${!!np.adhan}">${np.adhan?'<span class="check">'+CHECK+'</span>':''}Adhan</button><button class="chip ${np.adhkar?'on':''}" data-act="nadhkar" data-fk="nadhkar" aria-pressed="${!!np.adhkar}">${np.adhkar?'<span class="check">'+CHECK+'</span>':''}Adhkar</button></div><div class="btnrow" style="justify-content:flex-start"><button class="btn ghost small" data-act="nperm" data-fk="nperm">Allow notifications</button><button class="btn ghost small" data-act="ntest" data-fk="ntest">Test the adhan</button><button class="btn ghost small" data-act="ntest2" data-fk="ntest2">Test adhkar reminder</button><button class="btn ghost small" data-act="ntest3" data-fk="ntest3">Test in 1 minute</button></div><p class="small">"Test in 1 minute" works like a real prayer time. Press it, lock the phone, and the adhan should come after one minute.</p><p class="small">If the adhan does not come on time, open the phone settings, Apps, Love Amaya, Battery, and choose Unrestricted.</p></section>`}
 function buildSchedule(){
   const t=dsmToday(),p=nprefs(),items=[],now=Date.now();
   for(let i=0;i<14;i++){
