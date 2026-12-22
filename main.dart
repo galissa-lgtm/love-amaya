@@ -78,10 +78,33 @@ class _HomePageState extends State<HomePage> {
         timeoutAfter: timeout,
       );
 
+  AndroidNotificationDetails _planDetails() => const AndroidNotificationDetails(
+        'plan_v1',
+        'Plan reminders',
+        channelDescription: 'Quiet reminders to write a plan',
+        importance: Importance.low,
+        priority: Priority.low,
+        playSound: false,
+        enableVibration: false,
+        icon: '@mipmap/ic_launcher',
+        timeoutAfter: 3600000,
+      );
+
+  void _tappedPlan() {
+    try {
+      _controller.runJavaScript('window.notifTap && window.notifTap()');
+    } catch (_) {}
+  }
+
   Future<void> _initNotif() async {
     try {
-      await _fln.initialize(const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher')));
+      await _fln.initialize(
+        const InitializationSettings(
+            android: AndroidInitializationSettings('@mipmap/ic_launcher')),
+        onDidReceiveNotificationResponse: (r) {
+          if (r.payload == 'plan') _tappedPlan();
+        },
+      );
       final a = _fln.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
       await a?.createNotificationChannel(const AndroidNotificationChannel(
@@ -100,6 +123,14 @@ class _HomePageState extends State<HomePage> {
         importance: Importance.high,
         playSound: true,
         sound: RawResourceAndroidNotificationSound('adhkar'),
+      ));
+      await a?.createNotificationChannel(const AndroidNotificationChannel(
+        'plan_v1',
+        'Plan reminders',
+        description: 'Quiet reminders to write a plan',
+        importance: Importance.low,
+        playSound: false,
+        enableVibration: false,
       ));
     } catch (_) {}
   }
@@ -150,6 +181,7 @@ class _HomePageState extends State<HomePage> {
         for (final raw in items) {
           final it = raw as Map<String, dynamic>;
           final isAdhan = it['kind'] == 'adhan';
+          final isPlan = it['kind'] == 'plan';
           final when = tz.TZDateTime.fromMillisecondsSinceEpoch(
               tz.UTC, (it['ts'] as num).toInt());
           await _fln.zonedSchedule(
@@ -158,12 +190,15 @@ class _HomePageState extends State<HomePage> {
             it['body'] as String,
             when,
             NotificationDetails(
-                android: isAdhan
-                    ? _adhanDetails(timeout: 300000)
-                    : _adhkarDetails(timeout: 1800000)),
+                android: isPlan
+                    ? _planDetails()
+                    : isAdhan
+                        ? _adhanDetails(timeout: 300000)
+                        : _adhkarDetails(timeout: 1800000)),
             androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
             uiLocalNotificationDateInterpretation:
                 UILocalNotificationDateInterpretation.absoluteTime,
+            payload: isPlan ? 'plan' : null,
           );
         }
       }
@@ -211,6 +246,15 @@ class _HomePageState extends State<HomePage> {
           onMessageReceived: (m) => _onNotif(m.message))
       ..setNavigationDelegate(
         NavigationDelegate(
+          onPageFinished: (_) async {
+            try {
+              final d = await _fln.getNotificationAppLaunchDetails();
+              if (d?.didNotificationLaunchApp == true &&
+                  d?.notificationResponse?.payload == 'plan') {
+                _tappedPlan();
+              }
+            } catch (_) {}
+          },
           onNavigationRequest: (request) {
             final url = request.url;
             // Links such as WhatsApp or a website open outside the app.
